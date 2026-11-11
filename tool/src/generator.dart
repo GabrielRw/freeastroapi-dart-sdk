@@ -194,7 +194,33 @@ String doc(List<String?> paragraphs, String indent) {
 
 // ---------------------------------------------------------------- types
 
-enum K { int, double, string, bool, any, jsonMap, model, ext, list, map, disc }
+enum K {
+  int,
+  double,
+  string,
+  bool,
+  any,
+  jsonMap,
+  model,
+  ext,
+  list,
+  map,
+  disc,
+  union
+}
+
+/// Operations that may have side effects (a paid report job, a hosted model
+/// call...). Their 408/5xx/network failures are only retried when the caller
+/// sends an idempotency key or opts in with `RequestOptions(retry: true)`.
+const sideEffectingOperations = {
+  'v1_natal_calculate',
+  'v1_ai_generate',
+  'v2_vedic_chat',
+  'v2_western_chat',
+  'v2_vedic_qa',
+  'v1_western_transits_timeline',
+  'v1_western_transits_insights',
+};
 
 /// A resolved Dart type and how to convert it from and to JSON.
 class DType {
@@ -204,7 +230,8 @@ class DType {
       this.item,
       this.base,
       this.discProperty,
-      this.discMapping});
+      this.discMapping,
+      this.unionMembers});
 
   static const any = DType(K.any, nullable: true);
 
@@ -216,6 +243,10 @@ class DType {
   final String? discProperty;
   final Map<String, String>? discMapping;
 
+  /// Members of an undiscriminated union: model name and the keys that
+  /// identify it.
+  final List<({String ref, List<String> keys})>? unionMembers;
+
   bool get isAny => kind == K.any;
 
   DType withNullable(bool value) => isAny
@@ -226,7 +257,8 @@ class DType {
           item: item,
           base: base,
           discProperty: discProperty,
-          discMapping: discMapping);
+          discMapping: discMapping,
+          unionMembers: unionMembers);
 
   String get name => switch (kind) {
         K.int => 'int',
@@ -238,7 +270,7 @@ class DType {
         K.model || K.ext => ref!,
         K.list => 'List<${item!.slot}>',
         K.map => 'Map<String, ${item!.slot}>',
-        K.disc => 'Object',
+        K.disc || K.union => 'Object',
       };
 
   /// The type with its nullability, as written in declarations.
@@ -267,16 +299,39 @@ class DType {
         K.map => 'asMap<${item!.slot}>($expr, ${item!.elementFn(depth + 1)})',
         K.disc => 'decodeDiscriminated($expr, ${dartString(discProperty!)}, '
             '{${discMapping!.entries.map((e) => '${dartString(e.key)}: ${e.value}.fromJson').join(', ')}})',
+        K.union =>
+          'decodeUnion($expr, [${unionMembers!.map((m) => '(keys: {${m.keys.map(dartString).join(', ')}}, decode: ${m.ref}.fromJson)').join(', ')}])',
       };
+
+  /// The value a required, non-null field falls back to when a response
+  /// omits it or sends `null`.
+  String fallback() => switch (kind) {
+        K.int => '0',
+        K.double => '0.0',
+        K.string => "''",
+        K.bool => 'false',
+        K.any => 'null',
+        K.jsonMap || K.disc || K.union => '<String, dynamic>{}',
+        K.model => '$ref.fromJson(const <String, dynamic>{})',
+        K.ext => base == K.int ? '$ref(0)' : "$ref('')",
+        K.list => '<${item!.slot}>[]',
+        K.map => '<String, ${item!.slot}>{}',
+      };
+
+  /// Decodes a possibly missing or null JSON value [expr] into this
+  /// non-nullable type, falling back to [fallback].
+  String decodeRequired(String expr, int depth) =>
+      'req($expr, ${fn(depth)}, () => ${fallback()})';
 
   /// A `T Function(Object)` converting a non-null JSON value.
   String fn(int depth) => tearOff ?? '(v$depth) => ${decode('v$depth', depth)}';
 
-  /// A `T? Function(Object?)` for list items and map values.
+  /// A `T? Function(Object?)` for list items and map values. A `null` item
+  /// where the schema says non-null decodes to [fallback].
   String elementFn(int depth) {
     if (isAny) return '(v$depth) => v$depth';
     if (nullable) return '(v$depth) => opt(v$depth, ${fn(depth + 1)})';
-    return fn(depth);
+    return '(v$depth) => ${decodeRequired('v$depth', depth + 1)}';
   }
 
   /// Converts [expr] (of type [name], non-null) to JSON, or `null` when the
@@ -467,6 +522,8 @@ class _Generator {
       final disc = _discriminated(schema, members);
       if (disc != null) return disc.withNullable(nullable);
       final types = members.map((m) => resolve(m, stack)).toList();
+      final models = _union(members, types);
+      if (models != null) return models.withNullable(nullable);
       if (types.every(
           (t) => !t.nullable && (t.kind == K.int || t.kind == K.double))) {
         return DType(K.double, nullable: nullable);
@@ -564,6 +621,64 @@ class _Generator {
     }
     return DType(K.disc, discProperty: property, discMapping: mapping);
   }
+
+  /// An `anyOf` of distinct models without a discriminator, told apart by
+  /// the required keys only one member has.
+  DType? _union(List<Object?> members, List<DType> types) {
+    if (types.any((t) => t.kind != K.model || t.nullable)) return null;
+    if (types.map((t) => t.ref).toSet().length != types.length) return null;
+    final schemas = [
+      for (final member in members)
+        components[((member as Map)[r'$ref'] as String).split('/').last]!
+            .schema,
+    ];
+    final result = <({String ref, List<String> keys})>[];
+    for (var i = 0; i < types.length; i++) {
+      final required = ((schemas[i]['required'] as List?) ?? const [])
+          .cast<String>()
+          .toList();
+      final others = <String>{
+        for (var j = 0; j < schemas.length; j++)
+          if (j != i) ..._map(schemas[j]['properties']).keys,
+      };
+      final othersRequired = <String>{
+        for (var j = 0; j < schemas.length; j++)
+          if (j != i)
+            ...((schemas[j]['required'] as List?) ?? const []).cast<String>(),
+      };
+      var keys = required.where((k) => !others.contains(k)).toList();
+      if (keys.isEmpty) {
+        keys = required.where((k) => !othersRequired.contains(k)).toList();
+      }
+      result.add((ref: types[i].ref!, keys: keys));
+    }
+    return DType(K.union, unionMembers: result);
+  }
+
+  /// Whether decoding an empty [dartName] object would recurse forever
+  /// through required model fields (each defaults to an empty model).
+  bool _requiredCycle(String dartName, [Set<String> stack = const {}]) {
+    if (stack.contains(dartName)) return true;
+    // A model without a reachable cycle has none whatever the stack is.
+    if (_acyclic.contains(dartName)) return false;
+    final component =
+        components.values.firstWhere((c) => c.dartName == dartName);
+    final props = _map(component.schema['properties']);
+    final required = (component.schema['required'] as List?) ?? const [];
+    for (final key in required) {
+      if (!props.containsKey(key)) continue;
+      final type = resolve(props[key]);
+      if (type.kind == K.model &&
+          !type.nullable &&
+          _requiredCycle(type.ref!, {...stack, dartName})) {
+        return true;
+      }
+    }
+    _acyclic.add(dartName);
+    return false;
+  }
+
+  final Set<String> _acyclic = {};
 
   // ---------------------------------------------------------- samples
 
@@ -737,7 +852,10 @@ class _Generator {
     if (types.length == 1) {
       return _Response(_isTextType(media.single) ? 'text' : 'bytes', types);
     }
-    return _Response('content', types);
+    final jsonType =
+        types.firstWhere((t) => _isJsonType(_mediaType(t)), orElse: () => '');
+    return _Response('content', types,
+        schema: jsonType.isEmpty ? null : _map(content[jsonType])['schema']);
   }
 
   void assignNames() {
@@ -923,7 +1041,13 @@ class _Generator {
         name = '${name}2';
       }
       final prop = _map(entry.value);
-      final type = resolve(prop);
+      var type = resolve(prop);
+      if (type.kind == K.model &&
+          !type.nullable &&
+          required.contains(entry.key) &&
+          _requiredCycle(type.ref!, {c.dartName})) {
+        type = type.withNullable(true);
+      }
       fields.add((
         key: entry.key,
         name: name,
@@ -971,6 +1095,13 @@ class _Generator {
     out.writeln('  });');
     out.writeln();
     out.writeln('  /// Decodes a [$n] from a JSON object.');
+    out.writeln('  ///');
+    out.writeln('  /// Never fails on a missing or `null` required field: it '
+        'takes an empty');
+    out.writeln(
+        '  /// value of its type (`0`, `\'\'`, `false`, an empty list or '
+        'object).');
+    out.writeln('  /// Unknown fields are kept in [additionalProperties].');
     out.writeln('  factory $n.fromJson(Map<String, dynamic> json) => $n(');
     for (final f in fields) {
       final source = 'json[${dartString(f.key)}]';
@@ -980,7 +1111,7 @@ class _Generator {
       } else if (optional(f)) {
         expr = 'opt($source, ${f.type.fn(0)})';
       } else {
-        expr = f.type.decode(source, 0);
+        expr = f.type.decodeRequired(source, 0);
       }
       out.writeln('        ${f.name}: $expr,');
     }
@@ -1107,7 +1238,11 @@ class _Generator {
       final value = p.type.kind == K.string ? p.dartName : "'\$${p.dartName}'";
       path = path.replaceAll('{${p.name}}', '\${Uri.encodeComponent($value)}');
     }
-    final call = <String>["'${o.method}'", "'$path'"];
+    final call = <String>[
+      "'${o.method}'",
+      "'$path'",
+      'operationId: ${dartString(o.id)}',
+    ];
     final query = params.where((p) => p.location == 'query').toList();
     if (query.isNotEmpty) {
       call.add(
@@ -1164,7 +1299,12 @@ class _Generator {
       'text' => 'Returns the `${o.response.contentTypes.single}` body as text.',
       'bytes' => 'Returns the raw `${o.response.contentTypes.single}` bytes.',
       'content' => 'Returns the body with its content type; the API answers '
-          'with one of ${o.response.contentTypes.map((t) => '`$t`').join(', ')}.',
+          'with one of ${o.response.contentTypes.map((t) => '`$t`').join(', ')}.'
+          '${_contentJsonDoc(o)}',
+      'json' when _responseType(o)!.kind == K.union =>
+        'Returns one of ${_responseType(o)!.unionMembers!.map((m) => '[${m.ref}]').join(', ')} '
+            '(told apart by the keys only it has), or the decoded JSON object '
+            'when none matches.',
       'json' when _responseType(o)!.isAny =>
         'The API does not document this response yet; it is returned as '
             'decoded JSON (maps, lists, strings, numbers).',
@@ -1191,6 +1331,14 @@ class _Generator {
     out.writeln('  Future<${_returnType(o)}> ${o.name}($signature) =>');
     out.writeln('      _transport.$invoke(${call.join(', ')},);');
     return out.toString();
+  }
+
+  /// How to decode the JSON alternative of a mixed-media response.
+  String _contentJsonDoc(_Operation o) {
+    final type = o.response.schema == null ? null : resolve(o.response.schema);
+    if (type == null || type.kind != K.model) return '';
+    return ' When it is JSON (`content.isJson`), decode it with '
+        '`${type.ref}.fromJson(content.json as Map<String, dynamic>)`.';
   }
 
   String renderResources() {
@@ -1297,7 +1445,7 @@ class _Generator {
       ..writeln(
           '  const FreeAstroOperation({required this.operationId, required this.method, '
           'required this.path, required this.accessor, required this.responseKind, '
-          'this.deprecated = false});')
+          'this.deprecated = false, this.sideEffecting = false});')
       ..writeln()
       ..writeln(
           '  /// The OpenAPI `operationId`, for example `v1_natal_calculate`.')
@@ -1321,7 +1469,30 @@ class _Generator {
       ..writeln()
       ..writeln('  /// Whether the API marks the operation as deprecated.')
       ..writeln('  final bool deprecated;')
+      ..writeln()
+      ..writeln(
+          '  /// Whether calling the operation can have side effects (it is in')
+      ..writeln('  /// [freeAstroSideEffectingOperations]).')
+      ..writeln('  final bool sideEffecting;')
       ..writeln('}')
+      ..writeln()
+      ..writeln('/// Operations that can have side effects: they may create a '
+          'paid report')
+      ..writeln(
+          '/// job or call a hosted model. A 408, 5xx, network failure or '
+          'timeout of')
+      ..writeln('/// these is only retried when the request carries an '
+          '`Idempotency-Key`')
+      ..writeln('/// (`RequestOptions.idempotencyKey` or the method\'s '
+          '`idempotencyKey`) or')
+      ..writeln(
+          '/// sets `RequestOptions(retry: true)`. Every other operation is '
+          'retried.')
+      ..writeln('const Set<String> freeAstroSideEffectingOperations = {')
+      ..writeln([
+        for (final id in sideEffectingOperations) '  ${dartString(id)},'
+      ].join('\n'))
+      ..writeln('};')
       ..writeln()
       ..writeln(
           '/// Every operation in the OpenAPI document this SDK was generated from.')
@@ -1330,7 +1501,8 @@ class _Generator {
       out.writeln(
           '  FreeAstroOperation(operationId: ${dartString(o.id)}, method: ${dartString(o.method)}, '
           'path: ${dartString(o.path)}, accessor: [${o.accessor.map(dartString).join(', ')}], '
-          'responseKind: ${dartString(o.response.mode)}${o.op['deprecated'] == true ? ', deprecated: true' : ''}),');
+          'responseKind: ${dartString(o.response.mode)}${o.op['deprecated'] == true ? ', deprecated: true' : ''}'
+          '${sideEffectingOperations.contains(o.id) ? ', sideEffecting: true' : ''}),');
     }
     out.writeln('];');
     return out.toString();

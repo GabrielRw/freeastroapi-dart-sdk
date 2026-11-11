@@ -56,6 +56,38 @@ Map<String, T> asMap<T>(Object? value, T Function(Object? item) item) {
 T? opt<T>(Object? value, T Function(Object value) decode) =>
     value == null ? null : decode(value);
 
+/// Decodes a field the schema marks as required and non-null.
+///
+/// Response schemas are partly inferred from samples, so a missing or `null`
+/// value falls back to [fallback] (an empty value of the field's type) instead
+/// of failing the whole response.
+T req<T>(Object? value, T Function(Object value) decode,
+        T Function() fallback) =>
+    value == null ? fallback() : decode(value);
+
+/// Decodes an `anyOf` of models without a discriminator: the first member
+/// whose distinguishing keys are all present (or, failing that, the first with
+/// any of them), otherwise the raw JSON object.
+Object decodeUnion(
+    Object? value,
+    List<
+            ({
+              Set<String> keys,
+              Object Function(Map<String, dynamic> json) decode
+            })>
+        members) {
+  final map = asJsonMap(value);
+  for (final member in members) {
+    if (member.keys.isNotEmpty && member.keys.every(map.containsKey)) {
+      return member.decode(map);
+    }
+  }
+  for (final member in members) {
+    if (member.keys.any(map.containsKey)) return member.decode(map);
+  }
+  return map;
+}
+
 /// Decodes a `oneOf` with a discriminator: the matching model when the
 /// discriminator value is known, otherwise the raw JSON object.
 Object decodeDiscriminated(Object? value, String property,

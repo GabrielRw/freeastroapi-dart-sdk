@@ -174,16 +174,34 @@ keeps fields the API added after this SDK version was built (and lets you send
 fields the SDK does not know yet). String enums are extension types, so
 `SkyEventsPreset.daily` autocompletes while unknown future values still decode.
 
-Some responses are not described by the spec yet; those methods return the
-decoded JSON (`dynamic`: maps and lists) and will become typed in a later
-release. If a response does not match its documented schema the client throws
-`FreeAstroDecodeException`, whose `body` holds the decoded JSON.
+Every JSON response is typed. Decoding is lenient, because some response
+schemas were inferred from samples: a missing or `null` required field takes an
+empty value of its type (`0`, `''`, `false`, an empty list or object) instead
+of throwing, unknown fields land in `additionalProperties`, and enum-like
+strings accept values the SDK does not know yet. Only a value of the wrong JSON
+type (a string where the spec says object, say) throws
+`FreeAstroDecodeException`, whose `body` holds the decoded JSON. Request models
+keep their required constructor parameters.
 
-Chart renders that can answer with several media types
-(`client.vedic.visual.chart`, `client.vedic.kpRender`) return
+The progression endpoints (`client.western.progressions.secondary` and the
+other progression types) return either the chart model or
+`ProgressionTableResponse`, depending on the requested mode, typed as `Object`:
+
+```dart
+final result = await client.western.progressions.secondary(request);
+if (result is ProgressionTableResponse) print(result.tables);
+```
+
+Chart renders that can answer with several media types (the
+`client.natal.chart*` and `client.natal.experimental` renders,
+`client.vedic.visual.chart`, `client.vedic.kpRender`) return
 `FreeAstroContent` with `bytes`, `contentType`, `text` and `isText`; with
 Flutter, show SVG with `flutter_svg` (`SvgPicture.string(content.text)`) and
-PNG with `Image.memory(content.bytes)`.
+PNG with `Image.memory(content.bytes)`. `client.space.chartSvg` returns the
+SVG as a `String`.
+`client.natal.report` also returns `FreeAstroContent`: the job status as JSON
+(`PsychologicalReportJobResponse.fromJson(content.json as Map<String, dynamic>)`)
+or, with `format: 'pdf'`, the finished PDF in `bytes`.
 
 ### Other endpoints
 
@@ -195,20 +213,34 @@ final raw = await client.requestRaw('GET', '/api/v1/some/file');
 
 ## Retries, timeouts and cancellation
 
-- `429` responses are retried for every method (the request was not processed),
-  honouring `Retry-After` up to 30 seconds.
-- `408`, `500`, `502`, `503`, `504`, network errors and timeouts are retried for
-  GET requests, and for POST requests that carry an `idempotencyKey` or set
-  `retry: true`.
-- Backoff is exponential with jitter (0.5 s, 1 s, 2 s... capped at 8 s);
-  `maxRetries` (default 2) bounds the number of retries.
+The same policy as every FreeAstroAPI SDK:
+
+- **429** is retried for every operation (the API rejected the request before
+  running it). The wait is the `Retry-After` header (seconds or an HTTP date)
+  or `retry_after_ms` from the error body. If it is longer than 30 seconds the
+  client does not wait: it throws `FreeAstroRateLimitException` with
+  `retryAfter` set so you can schedule the retry.
+- **408, 500, 502, 503, 504, network errors and timeouts** are retried for
+  every operation except the side-effecting ones listed in
+  `freeAstroSideEffectingOperations`: `v1_natal_calculate` (may create a paid
+  report job), `v1_ai_generate`, `v2_vedic_chat`, `v2_western_chat`,
+  `v2_vedic_qa`, `v1_western_transits_timeline` and
+  `v1_western_transits_insights`. Those are retried only when the request
+  carries an idempotency key (`RequestOptions(idempotencyKey: ...)` or the
+  method's own `idempotencyKey` argument, sent as `Idempotency-Key`) or sets
+  `RequestOptions(retry: true)`.
+- Other 4xx responses are never retried.
+- Backoff is exponential with full jitter: a random delay up to 0.5 s, 1 s,
+  2 s... capped at 8 s. `maxRetries` (default 2) bounds the number of retries;
+  `RequestOptions(maxRetries: ...)` overrides it per request and
+  `RequestOptions(retry: false)` disables retries.
 - `timeout` applies to each attempt; a timed-out or cancelled request is
   aborted, not left running.
 
 ```dart
 await client.natal.calculate(request,
     options: const RequestOptions(
-      idempotencyKey: 'chart-42',
+      idempotencyKey: 'chart-42', // makes 5xx/network retries safe
       timeout: Duration(seconds: 60),
       maxRetries: 4,
     ));
@@ -225,13 +257,13 @@ Every failure is a `FreeAstroException`:
 | `FreeAstroPermissionException` | 403: plan does not include the operation |
 | `FreeAstroNotFoundException` | 404 |
 | `FreeAstroConflictException` | 409 |
-| `FreeAstroRateLimitException` | 429; `retryAfter` |
+| `FreeAstroRateLimitException` | 429; `retryAfter` (from `Retry-After` or `retry_after_ms`) |
 | `FreeAstroServerException` | 5xx |
-| `FreeAstroApiException` | any other HTTP error (base of the above): `statusCode`, `message`, `code`, `body`, `requestId` |
+| `FreeAstroApiException` | any other HTTP error (base of the above): `statusCode`, `message`, `code`, `body`, `errorResponse`, `requestId` |
 | `FreeAstroTimeoutException` | no response within `timeout` |
 | `FreeAstroConnectionException` | network failure (base of the timeout exception) |
 | `FreeAstroAbortedException` | cancelled through `abortTrigger` |
-| `FreeAstroDecodeException` | success response that does not match its schema |
+| `FreeAstroDecodeException` | success response with a value of the wrong JSON type |
 
 ```dart
 try {
@@ -249,6 +281,11 @@ On native platforms the client sends `User-Agent: freeastroapi-dart/<version>`
 and the same value in `x-freeastro-client`. Browsers do not allow scripts to
 set `User-Agent`, and custom headers need a CORS preflight that the API has to
 allow, so on the web both are off by default (`sendClientHeaders: false`).
+
+The API's CORS policy allows `X-FreeAstro-Client` from the next backend
+release. Once that release is live you can opt in on the web with
+`FreeAstro(..., sendClientHeaders: true)` (browsers still drop
+`User-Agent`); the web default stays `false` for now.
 
 ## Development
 

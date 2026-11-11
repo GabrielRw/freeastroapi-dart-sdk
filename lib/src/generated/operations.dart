@@ -13,7 +13,8 @@ final class FreeAstroOperation {
       required this.path,
       required this.accessor,
       required this.responseKind,
-      this.deprecated = false});
+      this.deprecated = false,
+      this.sideEffecting = false});
 
   /// The OpenAPI `operationId`, for example `v1_natal_calculate`.
   final String operationId;
@@ -32,7 +33,26 @@ final class FreeAstroOperation {
 
   /// Whether the API marks the operation as deprecated.
   final bool deprecated;
+
+  /// Whether calling the operation can have side effects (it is in
+  /// [freeAstroSideEffectingOperations]).
+  final bool sideEffecting;
 }
+
+/// Operations that can have side effects: they may create a paid report
+/// job or call a hosted model. A 408, 5xx, network failure or timeout of
+/// these is only retried when the request carries an `Idempotency-Key`
+/// (`RequestOptions.idempotencyKey` or the method's `idempotencyKey`) or
+/// sets `RequestOptions(retry: true)`. Every other operation is retried.
+const Set<String> freeAstroSideEffectingOperations = {
+  'v1_natal_calculate',
+  'v1_ai_generate',
+  'v2_vedic_chat',
+  'v2_western_chat',
+  'v2_vedic_qa',
+  'v1_western_transits_timeline',
+  'v1_western_transits_insights',
+};
 
 /// Every operation in the OpenAPI document this SDK was generated from.
 const List<FreeAstroOperation> freeAstroOperations = [
@@ -41,7 +61,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v1/ai/generate',
       accessor: ['ai', 'generate'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v1_chinese_bazi',
       method: 'POST',
@@ -150,62 +171,63 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v1/natal/calculate',
       accessor: ['natal', 'calculate'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v1_natal_chart',
       method: 'POST',
       path: '/api/v1/natal/chart/',
       accessor: ['natal', 'chart'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_composite',
       method: 'POST',
       path: '/api/v1/natal/chart/composite',
       accessor: ['natal', 'chartComposite'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_progressions',
       method: 'POST',
       path: '/api/v1/natal/chart/progressions',
       accessor: ['natal', 'chartProgressions'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_secondary_progressions',
       method: 'POST',
       path: '/api/v1/natal/chart/secondary-progressions',
       accessor: ['natal', 'chartSecondaryProgressions'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_solar_return',
       method: 'POST',
       path: '/api/v1/natal/chart/solar-return',
       accessor: ['natal', 'chartSolarReturn'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_synastry',
       method: 'POST',
       path: '/api/v1/natal/chart/synastry',
       accessor: ['natal', 'chartSynastry'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_chart_transits',
       method: 'POST',
       path: '/api/v1/natal/chart/transits',
       accessor: ['natal', 'chartTransits'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_natal_experimental_solar_return',
       method: 'POST',
       path: '/api/v1/natal/experimental/solar-return',
       accessor: ['natal', 'experimental', 'solarReturn'],
-      responseKind: 'json',
+      responseKind: 'content',
       deprecated: true),
   FreeAstroOperation(
       operationId: 'v1_natal_experimental_transits',
       method: 'POST',
       path: '/api/v1/natal/experimental/transits',
       accessor: ['natal', 'experimental', 'transits'],
-      responseKind: 'json',
+      responseKind: 'content',
       deprecated: true),
   FreeAstroOperation(
       operationId: 'v1_natal_report_credits',
@@ -218,7 +240,7 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'GET',
       path: '/api/v1/natal/report/{job_id}',
       accessor: ['natal', 'report'],
-      responseKind: 'json'),
+      responseKind: 'content'),
   FreeAstroOperation(
       operationId: 'v1_numerology_alphabets',
       method: 'GET',
@@ -254,7 +276,7 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v1/space/chart/svg',
       accessor: ['space', 'chartSvg'],
-      responseKind: 'json'),
+      responseKind: 'text'),
   FreeAstroOperation(
       operationId: 'v1_transits_calculate',
       method: 'POST',
@@ -608,7 +630,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v1/western/transits/insights',
       accessor: ['western', 'transits', 'insights'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v1_western_transits_search',
       method: 'POST',
@@ -620,7 +643,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v1/western/transits/timeline',
       accessor: ['western', 'transits', 'timeline'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v1_western_transits_timeline_index_documents',
       method: 'POST',
@@ -662,7 +686,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v2/vedic/chat',
       accessor: ['vedic', 'chat'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v2_vedic_compatibility',
       method: 'POST',
@@ -752,7 +777,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v2/vedic/qa',
       accessor: ['vedic', 'qa'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v2_vedic_strength',
       method: 'POST',
@@ -788,7 +814,8 @@ const List<FreeAstroOperation> freeAstroOperations = [
       method: 'POST',
       path: '/api/v2/western/chat',
       accessor: ['western', 'chat'],
-      responseKind: 'json'),
+      responseKind: 'json',
+      sideEffecting: true),
   FreeAstroOperation(
       operationId: 'v2_western_electional_invest_money_search',
       method: 'POST',

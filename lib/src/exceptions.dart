@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:http_parser/http_parser.dart' show parseHttpDate;
 
+import 'generated/models.dart';
+
 /// Base class of every exception thrown by the FreeAstroAPI client.
 class FreeAstroException implements Exception {
   /// Creates an exception with a human-readable [message].
@@ -49,6 +51,17 @@ class FreeAstroApiException extends FreeAstroException {
 
   /// Response headers, with lower-case names.
   final Map<String, String> headers;
+
+  /// The body as the spec's `ErrorResponse` (`detail`, `error`, `docs`,
+  /// `retry_after_ms`, `limit_info`), or `null` when it is not a JSON object.
+  /// 422 bodies can instead have the `HTTPValidationError` shape; see
+  /// [FreeAstroValidationException.fieldErrors].
+  ErrorResponse? get errorResponse {
+    final data = body;
+    if (data is! Map) return null;
+    return ErrorResponse.fromJson(
+        data.map((key, value) => MapEntry('$key', value)));
+  }
 
   @override
   String toString() {
@@ -143,7 +156,10 @@ class FreeAstroRateLimitException extends FreeAstroApiException {
       super.headers,
       this.retryAfter});
 
-  /// How long the API asked to wait (`Retry-After`), when it said so.
+  /// How long the API asked to wait, from the `Retry-After` header (seconds
+  /// or an HTTP date) or `retry_after_ms` in the body, when it said so. The
+  /// client does not wait longer than 30 seconds: it throws this exception
+  /// instead, and you can schedule the retry yourself.
   final Duration? retryAfter;
 }
 
@@ -210,7 +226,12 @@ FreeAstroApiException exceptionFromResponse(
   }
   final payload = body is Map ? body : const <String, Object?>{};
   final message = _message(payload, statusCode, text);
-  final code = _firstString(payload, const ['code', 'error_code', 'type']);
+  final detail = payload['detail'];
+  final code = _firstString(payload, const ['code', 'error_code', 'error']) ??
+      (detail is Map
+          ? _firstString(detail, const ['error', 'code', 'error_code'])
+          : null) ??
+      _firstString(payload, const ['type']);
   final requestId = headers['x-request-id'] ??
       _firstString(payload, const ['request_id', 'trace_id']);
 
@@ -257,7 +278,8 @@ FreeAstroApiException exceptionFromResponse(
           requestId: requestId,
           code: code,
           headers: headers,
-          retryAfter: parseRetryAfter(headers['retry-after']));
+          retryAfter: parseRetryAfter(headers['retry-after']) ??
+              _retryAfterMs(payload['retry_after_ms']));
     case >= 500:
       return FreeAstroServerException(message,
           statusCode: statusCode,
@@ -275,6 +297,11 @@ FreeAstroApiException exceptionFromResponse(
   }
 }
 
+Duration? _retryAfterMs(Object? value) {
+  if (value is! num || value.isNaN || value.isInfinite) return null;
+  return value <= 0 ? Duration.zero : Duration(milliseconds: value.round());
+}
+
 String? _firstString(Map<Object?, Object?> payload, List<String> keys) {
   for (final key in keys) {
     final value = payload[key];
@@ -287,8 +314,13 @@ String _message(Map<Object?, Object?> payload, int statusCode, String text) {
   final direct = _firstString(
       payload, const ['detail', 'message', 'error', 'title', 'description']);
   if (direct != null) return direct;
-  // FastAPI validation errors: {"detail": [{"loc": [...], "msg": "..."}]}.
+  // Route errors: {"detail": {"error": "code", "message": "..."}}.
   final detail = payload['detail'];
+  if (detail is Map) {
+    final nested = _firstString(detail, const ['message', 'detail', 'error']);
+    if (nested != null) return nested;
+  }
+  // FastAPI validation errors: {"detail": [{"loc": [...], "msg": "..."}]}.
   if (detail is List && detail.isNotEmpty) {
     final parts = [
       for (final item in detail.take(5))

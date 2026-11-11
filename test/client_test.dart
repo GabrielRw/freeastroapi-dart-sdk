@@ -161,8 +161,7 @@ void main() {
         'minute': 30,
         'city': 'Paris',
       });
-      // The natal chart response is not described by the spec yet: raw JSON.
-      expect((chart as Map)['planets'], isEmpty);
+      expect(chart.planets, isEmpty);
     });
 
     test('path parameters are percent-encoded', () async {
@@ -270,6 +269,63 @@ void main() {
       expect(error.requestId, 'req-1');
     });
 
+    test('lenient decoding: missing, null, unknown fields and enum values',
+        () async {
+      final m = mock((_, __) => json({
+            // `timestamp` (required) is missing.
+            'phase': {
+              'name': 'Super Blue Moon', // not one of the documented values
+              'illumination': null, // required, non-null
+              'phase_angle_deg': 12.5,
+              'is_waxing': true,
+              'libration': 0.3, // unknown field
+            },
+            'next_phases': null, // required, non-null
+            'served_by': 'edge-1', // unknown field
+          }));
+      final moon = await m.client.moon.phase();
+      expect(moon.timestamp, '');
+      expect(moon.phase.name, 'Super Blue Moon');
+      expect(moon.phase.illumination, 0.0);
+      expect(moon.phase.ageDays, 0.0);
+      expect(moon.phase.phaseAngleDeg, 12.5);
+      expect(moon.phase.additionalProperties, {'libration': 0.3});
+      expect(moon.nextPhases, isEmpty);
+      expect(moon.additionalProperties, {'served_by': 'edge-1'});
+
+      final cities = await mock((_, __) => json({
+            'results': [
+              null,
+              {'name': 'Paris', 'lat': null},
+            ],
+          })).client.geo.search(q: 'Paris');
+      expect(cities.count, 0);
+      expect(cities.results, hasLength(2));
+      expect(cities.results.first.name, '');
+      expect(cities.results.last.name, 'Paris');
+      expect(cities.results.last.lat, 0.0);
+    });
+
+    test('undiscriminated unions decode to the model whose keys match',
+        () async {
+      final m = mock((_, attempt) => json(attempt == 1
+          ? {
+              'meta': <String, Object?>{},
+              'input': <String, Object?>{},
+              'progression_basis': <String, Object?>{},
+              'tables': <String, Object?>{},
+            }
+          : {'meta': <String, Object?>{}, 'progressed_chart': null}));
+      final request = SecondaryProgressionsRequest.fromJson(const {
+        'natal': {'year': 1990, 'month': 6, 'day': 15, 'city': 'Paris'},
+        'secondary_progression': {'target_date': '2026-01-01'},
+      });
+      final table = await m.client.western.progressions.secondary(request);
+      expect(table, isA<ProgressionTableResponse>());
+      final chart = await m.client.western.progressions.secondary(request);
+      expect(chart, isA<SecondaryProgressionsResponse>());
+    });
+
     test('extension-type enums accept unknown values', () {
       expect(SkyEventsPreset.values, contains(SkyEventsPreset.daily));
       const future = SkyEventsPreset('weekly');
@@ -340,6 +396,29 @@ void main() {
       expect(error.fieldErrors.single.location, 'query.q');
     });
 
+    test('gateway and route errors expose code, message and ErrorResponse',
+        () async {
+      final gateway = await failure(402, {
+        'error': 'quota_exceeded',
+        'detail': 'Monthly quota reached',
+        'docs': 'https://www.freeastroapi.com/docs/errors',
+        'limit_info': {'limit': 1000},
+      });
+      gateway as FreeAstroApiException;
+      expect(gateway.code, 'quota_exceeded');
+      expect(gateway.message, 'Monthly quota reached');
+      expect(gateway.errorResponse?.docs,
+          'https://www.freeastroapi.com/docs/errors');
+      expect(gateway.errorResponse?.limitInfo, {'limit': 1000});
+
+      final route = await failure(404, {
+        'detail': {'error': 'job_not_found', 'message': 'No such job'},
+      });
+      route as FreeAstroApiException;
+      expect(route.code, 'job_not_found');
+      expect(route.message, 'No such job');
+    });
+
     test('ErrorResponse bodies provide code and trace id', () async {
       final error = await failure(400, {
         'detail': 'Unknown city',
@@ -358,6 +437,15 @@ void main() {
       expect(error, isA<FreeAstroRateLimitException>());
       expect((error as FreeAstroRateLimitException).retryAfter,
           const Duration(seconds: 7));
+
+      final fromBody = await failure(429, {
+        'error': 'rate_limited',
+        'detail': 'Slow down',
+        'retry_after_ms': 1500
+      });
+      expect((fromBody as FreeAstroRateLimitException).retryAfter,
+          const Duration(milliseconds: 1500));
+      expect(fromBody.errorResponse?.retryAfterMs, 1500);
     });
 
     test('other statuses -> FreeAstroApiException; text bodies kept', () async {
@@ -381,6 +469,31 @@ void main() {
   });
 
   group('retries', () {
+    final down = json({'detail': 'down'}, status: 503);
+    Future<http.Response> flaky(http.Request _, int attempt) async =>
+        attempt == 1 ? down : json({'ok': true});
+    const chat = VedicChatRequest(message: 'Will I travel?');
+    const panchang = PanchangRequestV2(
+        year: 2026, month: 1, day: 14, hour: 6, minute: 0, city: 'Delhi');
+
+    test('the side-effecting operation list', () {
+      expect(freeAstroSideEffectingOperations, {
+        'v1_natal_calculate',
+        'v1_ai_generate',
+        'v2_vedic_chat',
+        'v2_western_chat',
+        'v2_vedic_qa',
+        'v1_western_transits_timeline',
+        'v1_western_transits_insights',
+      });
+      expect(
+          freeAstroOperations
+              .where((o) => o.sideEffecting)
+              .map((o) => o.operationId)
+              .toSet(),
+          freeAstroSideEffectingOperations);
+    });
+
     test('429 is retried, honouring Retry-After', () async {
       final m = mock((_, attempt) => attempt == 1
           ? json({'detail': 'busy'}, status: 429, headers: {'retry-after': '0'})
@@ -390,13 +503,52 @@ void main() {
       expect(m.requests, hasLength(2));
     });
 
-    test('POST is retried on 429 (the request was not processed)', () async {
+    test('429 on a side-effecting POST is retried (it was not processed)',
+        () async {
       final m = mock((_, attempt) => attempt == 1
           ? json({'detail': 'busy'}, status: 429, headers: {'retry-after': '0'})
           : json({'ok': true}));
       await m.client.natal
           .calculate(const NatalChartRequest(year: 1990, month: 6, day: 15));
       expect(m.requests, hasLength(2));
+    });
+
+    test('429 honours retry_after_ms from the body', () async {
+      final m = mock((_, attempt) => attempt == 1
+          ? json({'error': 'rate_limited', 'retry_after_ms': 50}, status: 429)
+          : json({'ok': true}));
+      final stopwatch = Stopwatch()..start();
+      await m.client.vedic.chat(chat);
+      expect(m.requests, hasLength(2));
+      expect(stopwatch.elapsedMilliseconds, greaterThanOrEqualTo(40));
+    });
+
+    test('a retry-after beyond 30 s is not waited for', () async {
+      final header = mock((_, __) => json({'detail': 'quota'},
+          status: 429, headers: {'retry-after': '3600'}));
+      final error = await header.client.geo
+          .search(q: 'Paris')
+          .then<Object?>((_) => null, onError: (Object e) => e);
+      expect(error, isA<FreeAstroRateLimitException>());
+      expect((error as FreeAstroRateLimitException).retryAfter,
+          const Duration(hours: 1));
+      expect(header.requests, hasLength(1));
+
+      final body = mock((_, __) => json(
+          {'error': 'rate_limited', 'retry_after_ms': 45000},
+          status: 429));
+      await expectLater(
+          body.client.geo.search(q: 'Paris'),
+          throwsA(isA<FreeAstroRateLimitException>().having(
+              (e) => e.retryAfter, 'retryAfter', const Duration(seconds: 45))));
+      expect(body.requests, hasLength(1));
+    });
+
+    test('503 on a calculation POST is retried', () async {
+      final m = mock(flaky);
+      await m.client.vedic.panchang(panchang);
+      expect(m.requests, hasLength(2));
+      expect(m.requests.first.method, 'POST');
     });
 
     test('GET is retried on 5xx with backoff, up to maxRetries', () async {
@@ -406,24 +558,69 @@ void main() {
       await expectLater(m.client.geo.search(q: 'Paris'),
           throwsA(isA<FreeAstroServerException>()));
       expect(m.requests, hasLength(3));
-      // 0.25-0.5 s then 0.5-1 s of jittered backoff.
-      expect(stopwatch.elapsedMilliseconds, greaterThanOrEqualTo(700));
+      // Full jitter: at most 0.5 s then 1 s.
+      expect(stopwatch.elapsedMilliseconds, lessThan(3000));
     });
 
-    test('POST is not retried on 5xx unless replay-safe', () async {
-      final m = mock((_, __) => json({'detail': 'down'}, status: 500));
-      const body = NatalChartRequest(year: 1990, month: 6, day: 15);
-      await expectLater(m.client.natal.calculate(body),
-          throwsA(isA<FreeAstroServerException>()));
-      expect(m.requests, hasLength(1));
+    test('408, 500, 502 and 504 are retried', () async {
+      for (final status in [408, 500, 502, 504]) {
+        final m = mock((_, attempt) => attempt == 1
+            ? json({'detail': 'x'}, status: status)
+            : json({'results': <Object?>[], 'count': 0}));
+        await m.client.geo.search(q: 'Paris');
+        expect(m.requests, hasLength(2), reason: '$status');
+      }
+    });
 
-      final retried = mock((_, attempt) => attempt == 1
-          ? json({'detail': 'down'}, status: 500)
-          : json({'ok': true}));
-      await retried.client.natal.calculate(body,
-          options: const RequestOptions(idempotencyKey: 'natal-1'));
-      expect(retried.requests, hasLength(2));
-      expect(retried.requests.last.headers['idempotency-key'], 'natal-1');
+    test('503 on v2_vedic_chat is not retried without an idempotency key',
+        () async {
+      final m = mock(flaky);
+      await expectLater(
+          m.client.vedic.chat(chat), throwsA(isA<FreeAstroServerException>()));
+      expect(m.requests, hasLength(1));
+    });
+
+    test('503 on v2_vedic_chat is retried with an idempotency key', () async {
+      final viaMethod = mock(flaky);
+      await viaMethod.client.vedic.chat(chat, idempotencyKey: 'chat-1');
+      expect(viaMethod.requests, hasLength(2));
+      expect(viaMethod.requests.last.headers['idempotency-key'], 'chat-1');
+
+      final viaOptions = mock(flaky);
+      await viaOptions.client.vedic
+          .chat(chat, options: const RequestOptions(idempotencyKey: 'chat-2'));
+      expect(viaOptions.requests, hasLength(2));
+      expect(viaOptions.requests.last.headers['idempotency-key'], 'chat-2');
+    });
+
+    test('retry: true opts a side-effecting operation in', () async {
+      final m = mock(flaky);
+      await m.client.natal.calculate(
+          const NatalChartRequest(year: 1990, month: 6, day: 15),
+          options: const RequestOptions(retry: true));
+      expect(m.requests, hasLength(2));
+    });
+
+    test('request() applies the policy by method and path', () async {
+      final sideEffecting = mock(flaky);
+      await expectLater(
+          sideEffecting.client
+              .request('POST', '/api/v1/ai/generate', body: {'prompt': 'x'}),
+          throwsA(isA<FreeAstroServerException>()));
+      expect(sideEffecting.requests, hasLength(1));
+
+      final other = mock(flaky);
+      await other.client.request('POST', '/api/v9/new-thing', body: {});
+      expect(other.requests, hasLength(2));
+    });
+
+    test('other 4xx are never retried', () async {
+      for (final status in [400, 401, 403, 404, 409, 422]) {
+        final m = mock((_, __) => json({'detail': 'x'}, status: status));
+        await expectLater(m.client.geo.search(q: 'Paris'),
+            throwsA(isA<FreeAstroApiException>()));
+        expect(m.requests, hasLength(1), reason: '$status');
+      }
     });
 
     test('retry: false and maxRetries: 0 disable retries', () async {
@@ -434,22 +631,28 @@ void main() {
               .search(q: 'Paris', options: const RequestOptions(retry: false)),
           throwsA(isA<FreeAstroRateLimitException>()));
       expect(m.requests, hasLength(1));
+
+      final none = mock(flaky);
+      await expectLater(
+          none.client.vedic
+              .panchang(panchang, options: const RequestOptions(maxRetries: 0)),
+          throwsA(isA<FreeAstroServerException>()));
+      expect(none.requests, hasLength(1));
     });
 
-    test('a Retry-After beyond 30 s is not waited for', () async {
-      final m = mock((_, __) => json({'detail': 'quota'},
-          status: 429, headers: {'retry-after': '3600'}));
-      await expectLater(m.client.geo.search(q: 'Paris'),
-          throwsA(isA<FreeAstroRateLimitException>()));
-      expect(m.requests, hasLength(1));
-    });
-
-    test('network failures of GET requests are retried', () async {
+    test('network failures are retried, except side-effecting ones', () async {
       final m = mock((_, attempt) => attempt == 1
           ? throw http.ClientException('reset')
           : json({'results': <Object?>[], 'count': 0}));
       await m.client.geo.search(q: 'Paris');
       expect(m.requests, hasLength(2));
+
+      final chatClient = mock((_, attempt) => attempt == 1
+          ? throw http.ClientException('reset')
+          : json({'ok': true}));
+      await expectLater(chatClient.client.vedic.chat(chat),
+          throwsA(isA<FreeAstroConnectionException>()));
+      expect(chatClient.requests, hasLength(1));
     });
   });
 

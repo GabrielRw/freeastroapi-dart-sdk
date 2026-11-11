@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'content.dart';
 import 'exceptions.dart';
 import 'generated/models.dart';
+import 'generated/operations.dart';
 import 'json.dart';
 import 'version.dart';
 
@@ -19,8 +20,9 @@ const String freeAstroDefaultBaseUrl = 'https://api.freeastroapi.com';
 /// `true` when compiled to JavaScript or WebAssembly for the browser.
 const bool _isWeb = bool.fromEnvironment('dart.library.js_interop');
 
-const Set<String> _replaySafeMethods = {'GET', 'HEAD', 'OPTIONS'};
-const Set<int> _retryableStatuses = {408, 429, 500, 502, 503, 504};
+/// Statuses retried for every operation that is safe to replay; 429 is
+/// retried for every operation.
+const Set<int> _retryableStatuses = {408, 500, 502, 503, 504};
 
 /// Per-request settings accepted by every operation through `options:`.
 final class RequestOptions {
@@ -43,17 +45,18 @@ final class RequestOptions {
   /// Retry budget for this request, overriding [FreeAstro.maxRetries].
   final int? maxRetries;
 
-  /// `false` disables retries for this request. `true` also retries network
-  /// failures, timeouts and 5xx responses of POST requests, which is only
-  /// safe when replaying the request is harmless.
+  /// `false` disables retries for this request. `true` also retries 408,
+  /// 5xx, network failures and timeouts of the side-effecting operations in
+  /// [freeAstroSideEffectingOperations], which is only safe when replaying
+  /// the request is harmless.
   ///
-  /// When `null`, every request is retried on 429, and GET requests (or
-  /// requests with an [idempotencyKey]) are also retried on 408/5xx and
-  /// network failures.
+  /// When `null`, every request is retried on 429, and on 408, 500, 502,
+  /// 503, 504, network failures and timeouts unless it is a side-effecting
+  /// operation sent without an [idempotencyKey].
   final bool? retry;
 
-  /// Sent as the `Idempotency-Key` header, which also makes the request safe
-  /// to retry.
+  /// Sent as the `Idempotency-Key` header, which also makes side-effecting
+  /// operations safe to retry.
   final String? idempotencyKey;
 
   /// Cancels the request when this future completes, throwing a
@@ -91,7 +94,9 @@ final class FreeAstro extends _Resources {
   /// [sendClientHeaders] controls the `User-Agent` and `x-freeastro-client`
   /// identification headers. It defaults to `false` on the web, where
   /// browsers forbid setting `User-Agent` and custom headers trigger a CORS
-  /// preflight that the API must allow.
+  /// preflight that the API must allow. The API allows `x-freeastro-client`
+  /// from its next release; web apps can pass `true` once that is live
+  /// (browsers still drop `User-Agent`).
   factory FreeAstro({
     required String apiKey,
     String baseUrl = freeAstroDefaultBaseUrl,
@@ -239,6 +244,7 @@ final class _Transport {
   Future<T> json<T>(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     bool hasBody = false,
@@ -248,6 +254,7 @@ final class _Transport {
     RequestOptions? options,
   }) async {
     final response = await _execute(method, path,
+        operationId: operationId,
         query: query,
         body: body,
         hasBody: hasBody,
@@ -282,6 +289,7 @@ final class _Transport {
   Future<String> text(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     bool hasBody = false,
@@ -290,6 +298,7 @@ final class _Transport {
     RequestOptions? options,
   }) async {
     final response = await _execute(method, path,
+        operationId: operationId,
         query: query,
         body: body,
         hasBody: hasBody,
@@ -302,6 +311,7 @@ final class _Transport {
   Future<Uint8List> bytes(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     bool hasBody = false,
@@ -310,6 +320,7 @@ final class _Transport {
     RequestOptions? options,
   }) async {
     final response = await _execute(method, path,
+        operationId: operationId,
         query: query,
         body: body,
         hasBody: hasBody,
@@ -322,6 +333,7 @@ final class _Transport {
   Future<FreeAstroContent> content(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     bool hasBody = false,
@@ -330,6 +342,7 @@ final class _Transport {
     RequestOptions? options,
   }) async {
     final response = await _execute(method, path,
+        operationId: operationId,
         query: query,
         body: body,
         hasBody: hasBody,
@@ -346,6 +359,7 @@ final class _Transport {
   Future<void> empty(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     bool hasBody = false,
@@ -353,6 +367,7 @@ final class _Transport {
     RequestOptions? options,
   }) async {
     await _execute(method, path,
+        operationId: operationId,
         query: query,
         body: body,
         hasBody: hasBody,
@@ -387,9 +402,27 @@ final class _Transport {
         _ => '$value',
       };
 
+  /// Whether [operationId] (or, for `FreeAstro.request`, the operation at
+  /// [method] [path]) is in [freeAstroSideEffectingOperations].
+  static bool _isSideEffecting(
+      String? operationId, String method, String path) {
+    if (operationId != null) {
+      return freeAstroSideEffectingOperations.contains(operationId);
+    }
+    final bare = path.split('?').first;
+    final normalized = bare.startsWith('/') ? bare : '/$bare';
+    for (final op in freeAstroOperations) {
+      if (op.sideEffecting && op.method == method && op.path == normalized) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   Future<_RawResponse> _execute(
     String method,
     String path, {
+    String? operationId,
     Map<String, Object?>? query,
     Object? body,
     required bool hasBody,
@@ -426,8 +459,8 @@ final class _Transport {
     final retry = options?.retry;
     final budget = retry == false ? 0 : (options?.maxRetries ?? maxRetries);
     final replaySafe = retry == true ||
-        _replaySafeMethods.contains(verb) ||
-        requestHeaders.containsKey('idempotency-key');
+        requestHeaders.containsKey('idempotency-key') ||
+        !_isSideEffecting(operationId, verb, path);
     final attemptTimeout = options?.timeout ?? timeout;
     final abortTrigger = options?.abortTrigger;
 
@@ -452,19 +485,23 @@ final class _Transport {
           response.statusCode, response.headers, response.bytes);
       final status = response.statusCode;
       final retryable =
-          _retryableStatuses.contains(status) && (status == 429 || replaySafe);
+          status == 429 || (_retryableStatuses.contains(status) && replaySafe);
       if (!canRetry || !retryable) throw error;
-      final retryAfter = parseRetryAfter(response.headers['retry-after']);
+      // Retry-After (seconds or an HTTP date) or `retry_after_ms` in the body.
+      final retryAfter = error is FreeAstroRateLimitException
+          ? error.retryAfter
+          : parseRetryAfter(response.headers['retry-after']);
       if (retryAfter != null && retryAfter > _maxRetryAfter) throw error;
       await _wait(retryAfter ?? _backoff(attempt), abortTrigger);
     }
   }
 
+  /// Exponential backoff (0.5 s, 1 s, 2 s... capped at 8 s) with full
+  /// jitter: a random delay between zero and that value.
   Duration _backoff(int attempt) {
-    final exponential = _baseDelay * math.pow(2, attempt).toInt();
+    final exponential = _baseDelay * math.pow(2, math.min(attempt, 16)).toInt();
     final capped = exponential > _maxDelay ? _maxDelay : exponential;
-    // Full jitter between 50% and 100% of the capped delay.
-    return capped * (0.5 + _random.nextDouble() / 2);
+    return capped * _random.nextDouble();
   }
 
   Future<void> _wait(Duration delay, Future<void>? abortTrigger) async {

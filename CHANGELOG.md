@@ -5,14 +5,26 @@
   (`client.natal.calculate`, `client.vedic.panchang`,
   `client.western.progressions.secondary`...). The latest API version gets
   the plain name and older versions a `V1`/`V2` suffix.
-- Generated models with `fromJson`/`toJson`, forward-compatible
-  `additionalProperties`, extension-type enums and discriminated unions.
-- Retries with exponential backoff and jitter on 429 (all methods) and on
-  408/5xx/network errors for replay-safe requests, honouring `Retry-After`.
+- Typed responses for every operation: each JSON response decodes into a
+  generated model (975 component schemas), the progression endpoints into the
+  chart or table model they answered with, SVG/PNG chart renders and the
+  report PDF into `FreeAstroContent`.
+- Lenient response decoding: a missing or `null` required field takes an empty
+  value of its type instead of throwing, unknown fields are kept in
+  `additionalProperties`, and unknown enum values decode as plain strings or
+  extension-type values. Request models keep their required parameters.
+- Typed errors: authentication, permission, not found, validation, conflict,
+  rate limit, server, connection, timeout, aborted and decode exceptions, all
+  carrying the status code, body, error `code`, request id and the body as the
+  spec's `ErrorResponse` (`errorResponse`).
+- One retry policy shared with the other FreeAstroAPI SDKs: up to 2 retries
+  with exponential backoff (0.5 s doubling to 8 s, full jitter); 429 retried
+  for every operation, honouring `Retry-After` and `retry_after_ms` up to
+  30 s; 408/500/502/503/504, network errors and timeouts retried for every
+  operation except those in `freeAstroSideEffectingOperations`, which need an
+  idempotency key or `RequestOptions(retry: true)`; other 4xx never retried.
 - Per-attempt timeouts and cancellation that abort the underlying request.
-- Typed exceptions: authentication, permission, not found, validation,
-  conflict, rate limit, server, connection, timeout, aborted and decode errors,
-  all carrying the status code, body and request id.
-- SVG/PNG chart renders returned as `FreeAstroContent`; text and binary
-  responses as `String` and `Uint8List`.
 - Works on every platform, including the web (no `dart:io` in the library).
+  On the web the `x-freeastro-client` identification header is off by default
+  (`sendClientHeaders: false`); the API allows it in CORS from the next
+  backend release, after which web apps can pass `sendClientHeaders: true`.

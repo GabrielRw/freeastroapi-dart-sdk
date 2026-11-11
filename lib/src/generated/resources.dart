@@ -72,16 +72,15 @@ final class AiResource {
   /// Generates a full astrological report using the Atomic Interpretation System.
   ///
   /// `POST /api/v1/ai/generate`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> generate(AtomicReportRequest body,
+  Future<AtomicReportResponse> generate(AtomicReportRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<AtomicReportResponse>(
         'POST',
         '/api/v1/ai/generate',
+        operationId: 'v1_ai_generate',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => AtomicReportResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -101,15 +100,14 @@ final class ChineseResource {
   /// - Solar Term indicators
   ///
   /// `POST /api/v1/chinese/bazi`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> bazi(BaziRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<BaziChartResponse> bazi(BaziRequest body, {RequestOptions? options}) =>
+      _transport.json<BaziChartResponse>(
         'POST',
         '/api/v1/chinese/bazi',
+        operationId: 'v1_chinese_bazi',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziChartResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -121,14 +119,17 @@ final class ChineseResource {
   /// `GET /api/v1/chinese/bazi/dictionary`
   ///
   /// - `lang`: Response language. Supported: en, zh-Hans, zh-CN, zh_hans.
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziDictionary({String? lang, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<Map<String, BaziDictionaryEntry>> baziDictionary(
+          {String? lang, RequestOptions? options}) =>
+      _transport.json<Map<String, BaziDictionaryEntry>>(
         'GET',
         '/api/v1/chinese/bazi/dictionary',
+        operationId: 'v1_chinese_bazi_dictionary',
         query: {'lang': lang},
-        decode: (json) => json,
+        decode: (json) => asMap<BaziDictionaryEntry>(
+            json,
+            (v1) => req(v1, (v2) => BaziDictionaryEntry.fromJson(asJsonMap(v2)),
+                () => BaziDictionaryEntry.fromJson(const <String, dynamic>{}))),
         options: options,
       );
 
@@ -138,15 +139,15 @@ final class ChineseResource {
   /// Used for professional timing and predictive analysis.
   ///
   /// `POST /api/v1/chinese/bazi/flow`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziFlow(BaziFlowRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<BaziFlowResponse> baziFlow(BaziFlowRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<BaziFlowResponse>(
         'POST',
         '/api/v1/chinese/bazi/flow',
+        operationId: 'v1_chinese_bazi_flow',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziFlowResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -155,16 +156,15 @@ final class ChineseResource {
   /// Analyze BaZi chart for constitution and health tendency themes.
   ///
   /// `POST /api/v1/chinese/bazi/health`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziHealth(BaziHealthRequest body,
+  Future<BaziHealthResponse> baziHealth(BaziHealthRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<BaziHealthResponse>(
         'POST',
         '/api/v1/chinese/bazi/health',
+        operationId: 'v1_chinese_bazi_health',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziHealthResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -174,16 +174,15 @@ final class ChineseResource {
   /// Based on Neijing 7/8 year cycles + DaYun/Annual modifier simulation.
   ///
   /// `POST /api/v1/chinese/bazi/lifespan`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziLifespan(BaziLifespanRequest body,
+  Future<BaziLifespanResponse> baziLifespan(BaziLifespanRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<BaziLifespanResponse>(
         'POST',
         '/api/v1/chinese/bazi/lifespan',
+        operationId: 'v1_chinese_bazi_lifespan',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziLifespanResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -192,16 +191,15 @@ final class ChineseResource {
   /// Compare two charts for compatibility.
   ///
   /// `POST /api/v1/chinese/bazi/synastry`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziSynastry(BaziSynastryRequest body,
+  Future<BaziSynastryResponse> baziSynastry(BaziSynastryRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<BaziSynastryResponse>(
         'POST',
         '/api/v1/chinese/bazi/synastry',
+        operationId: 'v1_chinese_bazi_synastry',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziSynastryResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -211,16 +209,16 @@ final class ChineseResource {
   /// Returns Civil, LMT, and True Solar (Relative & Absolute).
   ///
   /// `POST /api/v1/chinese/bazi/time-correction`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> baziTimeCorrection(BaziTimeCorrectionRequest body,
+  Future<BaziTimeCorrectionResponse> baziTimeCorrection(
+          BaziTimeCorrectionRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<BaziTimeCorrectionResponse>(
         'POST',
         '/api/v1/chinese/bazi/time-correction',
+        operationId: 'v1_chinese_bazi_time_correction',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => BaziTimeCorrectionResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -238,6 +236,7 @@ final class ChineseResource {
       _transport.json<ChineseCalendarResponse>(
         'GET',
         '/api/v1/chinese/calendar/${Uri.encodeComponent(date)}',
+        operationId: 'v1_chinese_calendar_date',
         query: {'lang': lang},
         decode: (json) => ChineseCalendarResponse.fromJson(asJsonMap(json)),
         options: options,
@@ -251,15 +250,14 @@ final class ChineseResource {
   /// `GET /api/v1/chinese/today`
   ///
   /// - `lang`: Response language. Supported: en, zh-Hans, zh-CN, zh_hans.
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> today(
+  Future<ChineseTodayResponse> today(
           {bool? includePinyin, String? lang, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<ChineseTodayResponse>(
         'GET',
         '/api/v1/chinese/today',
+        operationId: 'v1_chinese_today',
         query: {'include_pinyin': includePinyin, 'lang': lang},
-        decode: (json) => json,
+        decode: (json) => ChineseTodayResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -275,9 +273,7 @@ final class EphemerisResource {
   /// `GET /api/v1/ephemeris`
   ///
   /// - `dstPolicy` (`dst_policy`): Optional DST fold/gap policy. Omit to preserve legacy behavior.
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> get(
+  Future<EphemerisResponse> get(
           {required String start,
           String? end,
           String? step,
@@ -311,9 +307,10 @@ final class EphemerisResource {
           String? signDisplay,
           bool? showMotionMarkers,
           RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<EphemerisResponse>(
         'GET',
         '/api/v1/ephemeris',
+        operationId: 'v1_ephemeris',
         query: {
           'start': start,
           'end': end,
@@ -348,22 +345,22 @@ final class EphemerisResource {
           'sign_display': signDisplay,
           'show_motion_markers': showMotionMarkers
         },
-        decode: (json) => json,
+        decode: (json) => EphemerisResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
   /// Calculate Ephemeris.
   ///
   /// `POST /api/v1/ephemeris/calculate`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> calculate(EphemerisRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<EphemerisResponse> calculate(EphemerisRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<EphemerisResponse>(
         'POST',
         '/api/v1/ephemeris/calculate',
+        operationId: 'v1_ephemeris_calculate',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => EphemerisResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -394,6 +391,7 @@ final class GeoResource {
       _transport.json<CitySearchResponse>(
         'GET',
         '/api/v1/geo/search',
+        operationId: 'v1_geo_search',
         query: {'q': q, 'city': city, 'limit': limit, 'country': country},
         decode: (json) => CitySearchResponse.fromJson(asJsonMap(json)),
         options: options,
@@ -416,6 +414,7 @@ final class GeoResource {
       _transport.json<CitySearchResponse>(
         'GET',
         '/api/v2/geo/search',
+        operationId: 'v2_geo_search',
         query: {'q': q, 'limit': limit, 'country': country},
         decode: (json) => CitySearchResponse.fromJson(asJsonMap(json)),
         options: options,
@@ -433,22 +432,23 @@ final class HoroscopeDailyResource {
   /// Get daily horoscope for ALL signs. Optimized for caching/newsletters.
   ///
   /// `GET /api/v1/horoscope/daily/bulk`
-  Future<Map<String, dynamic>> bulk(
+  Future<HoroscopeDailyBulkResponse> bulk(
           {String? date,
           String? timezone,
           String? tzStr,
           String? locale,
           RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailyBulkResponse>(
         'GET',
         '/api/v1/horoscope/daily/bulk',
+        operationId: 'v1_horoscope_daily_bulk',
         query: {
           'date': date,
           'timezone': timezone,
           'tz_str': tzStr,
           'locale': locale
         },
-        decode: (json) => asJsonMap(json),
+        decode: (json) => HoroscopeDailyBulkResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -457,14 +457,17 @@ final class HoroscopeDailyResource {
   /// Get personalized daily horoscope using natal chart + transits.
   ///
   /// `POST /api/v1/horoscope/daily/personal`
-  Future<Map<String, dynamic>> personalV1(PersonalHoroscopeRequestV1 body,
+  Future<HoroscopeDailyPersonalResponse> personalV1(
+          PersonalHoroscopeRequestV1 body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailyPersonalResponse>(
         'POST',
         '/api/v1/horoscope/daily/personal',
+        operationId: 'v1_horoscope_daily_personal',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeDailyPersonalResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -480,7 +483,7 @@ final class HoroscopeDailyResource {
   /// - `tzStr` (`tz_str`): Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
   /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
   /// - `locale`: Deprecated alias for lang
-  Future<Map<String, dynamic>> signV1(
+  Future<HoroscopeDailySignResponse> signV1(
           {required String sign,
           String? date,
           String? timezone,
@@ -491,9 +494,10 @@ final class HoroscopeDailyResource {
           String? style,
           String? variant,
           RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailySignResponse>(
         'GET',
         '/api/v1/horoscope/daily/sign',
+        operationId: 'v1_horoscope_daily_sign',
         query: {
           'sign': sign,
           'date': date,
@@ -505,21 +509,24 @@ final class HoroscopeDailyResource {
           'style': style,
           'variant': variant
         },
-        decode: (json) => asJsonMap(json),
+        decode: (json) => HoroscopeDailySignResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
   /// Get Personal Horoscope.
   ///
   /// `POST /api/v2/horoscope/daily/personal`
-  Future<Map<String, dynamic>> personalV2(PersonalHoroscopeRequestV2 body,
+  Future<HoroscopeDailyPersonalV2Response> personalV2(
+          PersonalHoroscopeRequestV2 body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailyPersonalV2Response>(
         'POST',
         '/api/v2/horoscope/daily/personal',
+        operationId: 'v2_horoscope_daily_personal',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeDailyPersonalV2Response.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -530,16 +537,17 @@ final class HoroscopeDailyResource {
   /// - `sign`: Zodiac sign
   /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
   /// - `locale`: Deprecated alias for lang
-  Future<Map<String, dynamic>> signV2(
+  Future<HoroscopeDailySignV2Response> signV2(
           {required String sign,
           String? date,
           String? tzStr,
           String? lang,
           String? locale,
           RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailySignV2Response>(
         'GET',
         '/api/v2/horoscope/daily/sign',
+        operationId: 'v2_horoscope_daily_sign',
         query: {
           'sign': sign,
           'date': date,
@@ -547,21 +555,25 @@ final class HoroscopeDailyResource {
           'lang': lang,
           'locale': locale
         },
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeDailySignV2Response.fromJson(asJsonMap(json)),
         options: options,
       );
 
   /// Get Personal Horoscope.
   ///
   /// `POST /api/v3/horoscope/daily/personal`
-  Future<Map<String, dynamic>> personal(PersonalHoroscopeRequestV3 body,
+  Future<HoroscopeDailyPersonalV3Response> personal(
+          PersonalHoroscopeRequestV3 body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailyPersonalV3Response>(
         'POST',
         '/api/v3/horoscope/daily/personal',
+        operationId: 'v3_horoscope_daily_personal',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeDailyPersonalV3Response.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -579,7 +591,7 @@ final class HoroscopeDailyResource {
   /// - `tzStr` (`tz_str`): Timezone string
   /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
   /// - `locale`: Deprecated alias for lang
-  Future<Map<String, dynamic>> sign(
+  Future<HoroscopeDailySignV3Response> sign(
           {required String sign,
           String? date,
           String? timezone,
@@ -590,9 +602,10 @@ final class HoroscopeDailyResource {
           String? style,
           String? variant,
           RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeDailySignV3Response>(
         'GET',
         '/api/v3/horoscope/daily/sign',
+        operationId: 'v3_horoscope_daily_sign',
         query: {
           'sign': sign,
           'date': date,
@@ -604,7 +617,8 @@ final class HoroscopeDailyResource {
           'style': style,
           'variant': variant
         },
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeDailySignV3Response.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -618,14 +632,17 @@ final class HoroscopeWeeklyResource {
   /// Get Weekly Personal Horoscope.
   ///
   /// `POST /api/v3/horoscope/weekly/personal`
-  Future<Map<String, dynamic>> personal(WeeklyPersonalHoroscopeRequest body,
+  Future<HoroscopeWeeklyPersonalV3Response> personal(
+          WeeklyPersonalHoroscopeRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<HoroscopeWeeklyPersonalV3Response>(
         'POST',
         '/api/v3/horoscope/weekly/personal',
+        operationId: 'v3_horoscope_weekly_personal',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            HoroscopeWeeklyPersonalV3Response.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -694,6 +711,7 @@ final class MoonResource {
       _transport.json<MoonMonthResponse>(
         'GET',
         '/api/v1/moon/month',
+        operationId: 'v1_moon_month',
         query: {
           'year': year,
           'month': month,
@@ -758,6 +776,7 @@ final class MoonResource {
       _transport.json<MoonPhaseResponse>(
         'GET',
         '/api/v1/moon/phase',
+        operationId: 'v1_moon_phase',
         query: {
           'date': date,
           'city': city,
@@ -792,16 +811,17 @@ final class NatalExperimentalResource {
   ///
   /// `POST /api/v1/natal/experimental/solar-return`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
   @Deprecated('Deprecated by FreeAstroAPI.')
-  Future<dynamic> solarReturn(ExperimentalSolarReturnChartRequest body,
+  Future<FreeAstroContent> solarReturn(ExperimentalSolarReturnChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/experimental/solar-return',
+        operationId: 'v1_natal_experimental_solar_return',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -811,16 +831,17 @@ final class NatalExperimentalResource {
   ///
   /// `POST /api/v1/natal/experimental/transits`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
   @Deprecated('Deprecated by FreeAstroAPI.')
-  Future<dynamic> transits(ExperimentalTransitChartRequest body,
+  Future<FreeAstroContent> transits(ExperimentalTransitChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/experimental/transits',
+        operationId: 'v1_natal_experimental_transits',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 }
@@ -843,22 +864,21 @@ final class NatalResource {
   ///
   /// - `includeMinor` (`include_minor`): Include minor aspects (default: major only)
   /// - `includeStelliums` (`include_stelliums`): Include derived stellium groupings (3+ bodies in same sign/house). Default: false
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> calculate(NatalChartRequest body,
+  Future<NatalCalculateResponse> calculate(NatalChartRequest body,
           {bool? includeMinor,
           bool? includeStelliums,
           RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<NatalCalculateResponse>(
         'POST',
         '/api/v1/natal/calculate',
+        operationId: 'v1_natal_calculate',
         query: {
           'include_minor': includeMinor,
           'include_stelliums': includeStelliums
         },
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => NatalCalculateResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -868,15 +888,16 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chart(ExperimentalNatalChartRequest body,
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chart(ExperimentalNatalChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/',
+        operationId: 'v1_natal_chart',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -887,15 +908,17 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/composite`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartComposite(ExperimentalCompositeChartRequest body,
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartComposite(
+          ExperimentalCompositeChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/composite',
+        operationId: 'v1_natal_chart_composite',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -905,16 +928,17 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/progressions`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartProgressions(
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartProgressions(
           ExperimentalSecondaryProgressionsChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/progressions',
+        operationId: 'v1_natal_chart_progressions',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -924,16 +948,17 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/secondary-progressions`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartSecondaryProgressions(
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartSecondaryProgressions(
           ExperimentalSecondaryProgressionsChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/secondary-progressions',
+        operationId: 'v1_natal_chart_secondary_progressions',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -943,15 +968,17 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/solar-return`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartSolarReturn(ExperimentalSolarReturnChartRequest body,
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartSolarReturn(
+          ExperimentalSolarReturnChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/solar-return',
+        operationId: 'v1_natal_chart_solar_return',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -962,15 +989,16 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/synastry`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartSynastry(ExperimentalSynastryChartRequest body,
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartSynastry(ExperimentalSynastryChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/synastry',
+        operationId: 'v1_natal_chart_synastry',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
@@ -980,28 +1008,28 @@ final class NatalResource {
   ///
   /// `POST /api/v1/natal/chart/transits`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartTransits(ExperimentalTransitChartRequest body,
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> chartTransits(ExperimentalTransitChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'POST',
         '/api/v1/natal/chart/transits',
+        operationId: 'v1_natal_chart_transits',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
   /// Get Report Credits For Api Key.
   ///
   /// `GET /api/v1/natal/report-credits`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> reportCredits({RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<ReportCreditsResponse> reportCredits({RequestOptions? options}) =>
+      _transport.json<ReportCreditsResponse>(
         'GET',
         '/api/v1/natal/report-credits',
-        decode: (json) => json,
+        operationId: 'v1_natal_report_credits',
+        decode: (json) => ReportCreditsResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1012,20 +1040,21 @@ final class NatalResource {
   /// - `format`: Return JSON job status or the completed report as a PDF.
   /// - `includeProfileBrandingLogo` (`include_profile_branding_logo`): When format=pdf, include the profile branding logo owned by the authenticated API key. If omitted, the value stored on the report job is used.
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> report(
+  /// Returns the body with its content type; the API answers with one of `application/json`, `application/pdf`. When it is JSON (`content.isJson`), decode it with `PsychologicalReportJobResponse.fromJson(content.json as Map<String, dynamic>)`.
+  Future<FreeAstroContent> report(
           {required String jobId,
           String? format,
           bool? includeProfileBrandingLogo,
           RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.content(
         'GET',
         '/api/v1/natal/report/${Uri.encodeComponent(jobId)}',
+        operationId: 'v1_natal_report_job_id',
         query: {
           'format': format,
           'include_profile_branding_logo': includeProfileBrandingLogo
         },
-        decode: (json) => json,
+        accept: 'application/json, application/pdf',
         options: options,
       );
 
@@ -1035,15 +1064,15 @@ final class NatalResource {
   /// Returns a compact response with curated planets, houses, and useful summary fields.
   ///
   /// `POST /natal`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> simple(SimpleNatalRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<SimpleNatalResponse> simple(SimpleNatalRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<SimpleNatalResponse>(
         'POST',
         '/natal',
+        operationId: 'simple_natal',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => SimpleNatalResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -1061,6 +1090,7 @@ final class NumerologyResource {
       _transport.json<NumerologyAlphabetsResponse>(
         'GET',
         '/api/v1/numerology/alphabets',
+        operationId: 'v1_numerology_alphabets',
         decode: (json) => NumerologyAlphabetsResponse.fromJson(asJsonMap(json)),
         options: options,
       );
@@ -1072,6 +1102,7 @@ final class NumerologyResource {
       _transport.json<NumerologyMethodsResponse>(
         'GET',
         '/api/v1/numerology/methods',
+        operationId: 'v1_numerology_methods',
         decode: (json) => NumerologyMethodsResponse.fromJson(asJsonMap(json)),
         options: options,
       );
@@ -1086,6 +1117,7 @@ final class NumerologyResource {
       _transport.json<NumerologyProfileResponse>(
         'POST',
         '/api/v1/numerology/profile',
+        operationId: 'v1_numerology_profile',
         body: body,
         hasBody: true,
         decode: (json) => NumerologyProfileResponse.fromJson(asJsonMap(json)),
@@ -1128,6 +1160,7 @@ final class SkyEventsResource {
       _transport.json<SkyEventsResponse>(
         'GET',
         '/api/v1/sky-events',
+        operationId: 'v1_sky_events',
         query: {
           'date': date,
           'timezone': timezone,
@@ -1154,15 +1187,15 @@ final class SpaceResource {
   /// Space Chart.
   ///
   /// `POST /api/v1/space/chart`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chart(SpaceChartRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<SpaceChartResponse> chart(SpaceChartRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<SpaceChartResponse>(
         'POST',
         '/api/v1/space/chart',
+        operationId: 'v1_space_chart',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => SpaceChartResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1172,15 +1205,16 @@ final class SpaceResource {
   ///
   /// `POST /api/v1/space/chart/svg`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartSvg(SpaceChartSvgRequest body,
+  /// Returns the `image/svg+xml` body as text.
+  Future<String> chartSvg(SpaceChartSvgRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.text(
         'POST',
         '/api/v1/space/chart/svg',
+        operationId: 'v1_space_chart_svg',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        accept: 'image/svg+xml',
         options: options,
       );
 }
@@ -1198,17 +1232,16 @@ final class TransitsResource {
   /// `POST /api/v1/transits/calculate`
   ///
   /// - `includeMinor` (`include_minor`): Include minor aspects (default: major only)
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> calculate(TransitRequest body,
+  Future<TransitsCalculateResponse> calculate(TransitRequest body,
           {bool? includeMinor, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<TransitsCalculateResponse>(
         'POST',
         '/api/v1/transits/calculate',
+        operationId: 'v1_transits_calculate',
         query: {'include_minor': includeMinor},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => TransitsCalculateResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -1230,6 +1263,7 @@ final class VedicGocharResource {
       _transport.json<VedicGocharTimelineResponse>(
         'POST',
         '/api/v1/vedic/gochar/timeline',
+        operationId: 'v1_vedic_gochar_timeline',
         body: body,
         hasBody: true,
         decode: (json) => VedicGocharTimelineResponse.fromJson(asJsonMap(json)),
@@ -1247,6 +1281,7 @@ final class VedicGocharResource {
       _transport.json<VedicGocharTimelineInsightsResponse>(
         'POST',
         '/api/v1/vedic/gochar/timeline/insights',
+        operationId: 'v1_vedic_gochar_timeline_insights',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -1264,6 +1299,7 @@ final class VedicGocharResource {
       _transport.json<GocharTimelineV2Response>(
         'POST',
         '/api/v2/vedic/gochar/timeline',
+        operationId: 'v2_vedic_gochar_timeline',
         body: body,
         hasBody: true,
         decode: (json) => GocharTimelineV2Response.fromJson(asJsonMap(json)),
@@ -1281,6 +1317,7 @@ final class VedicGocharResource {
       _transport.json<VedicGocharTimelineInsightsV2Response>(
         'POST',
         '/api/v2/vedic/gochar/timeline/insights',
+        operationId: 'v2_vedic_gochar_timeline_insights',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -1306,6 +1343,7 @@ final class VedicTransitsResource {
       _transport.json<VedicTransitInsightsResponse>(
         'POST',
         '/api/v1/vedic/transits/insights',
+        operationId: 'v1_vedic_transits_insights',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -1345,6 +1383,7 @@ final class VedicHoroscopeResource {
       _transport.json<DailyRashifalBulkResponse>(
         'GET',
         '/api/v2/vedic/horoscope/daily/bulk',
+        operationId: 'v2_vedic_horoscope_daily_bulk',
         query: {
           'target_date': targetDate,
           'tz_str': tzStr,
@@ -1370,6 +1409,7 @@ final class VedicHoroscopeResource {
       _transport.json<DailyVedicHoroscopeV2Response>(
         'POST',
         '/api/v2/vedic/horoscope/daily/personal',
+        operationId: 'v2_vedic_horoscope_daily_personal',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -1404,6 +1444,7 @@ final class VedicHoroscopeResource {
       _transport.json<DailyRashifalSignResponse>(
         'GET',
         '/api/v2/vedic/horoscope/daily/sign',
+        operationId: 'v2_vedic_horoscope_daily_sign',
         query: {
           'sign': sign,
           'target_date': targetDate,
@@ -1436,6 +1477,7 @@ final class VedicMuhuratResource {
       _transport.json<VedicMuhuratSearchResponse>(
         'POST',
         '/api/v2/vedic/muhurat/personalized-search',
+        operationId: 'v2_vedic_muhurat_personalized_search',
         body: body,
         hasBody: true,
         decode: (json) => VedicMuhuratSearchResponse.fromJson(asJsonMap(json)),
@@ -1452,6 +1494,7 @@ final class VedicMuhuratResource {
       _transport.json<VedicMuhuratSearchResponse>(
         'POST',
         '/api/v2/vedic/muhurat/search',
+        operationId: 'v2_vedic_muhurat_search',
         body: body,
         hasBody: true,
         decode: (json) => VedicMuhuratSearchResponse.fromJson(asJsonMap(json)),
@@ -1477,6 +1520,7 @@ final class VedicVisualResource {
       _transport.content(
         'POST',
         '/api/v2/vedic/visual/chart',
+        operationId: 'v2_vedic_visual_chart',
         body: body,
         hasBody: true,
         accept: 'image/png, image/svg+xml',
@@ -1516,15 +1560,15 @@ final class VedicResource {
   /// Items execute sequentially to keep compute bounded and preserve per-item order.
   ///
   /// `POST /api/v1/vedic/batch`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> batch(VedicBatchRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicBatchResponse> batch(VedicBatchRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicBatchResponse>(
         'POST',
         '/api/v1/vedic/batch',
+        operationId: 'v1_vedic_batch',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicBatchResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1534,16 +1578,15 @@ final class VedicResource {
   /// Use feature toggles to customize response.
   ///
   /// `POST /api/v1/vedic/calculate`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> calculateV1(VedicChartRequest body,
+  Future<VedicCalculateResponse> calculateV1(VedicChartRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<VedicCalculateResponse>(
         'POST',
         '/api/v1/vedic/calculate',
+        operationId: 'v1_vedic_calculate',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicCalculateResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1553,15 +1596,15 @@ final class VedicResource {
   /// Lightweight endpoint for essential data only.
   ///
   /// `POST /api/v1/vedic/chart`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> chartV1(BaseChartRequestV1 body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicChartResponse> chartV1(BaseChartRequestV1 body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicChartResponse>(
         'POST',
         '/api/v1/vedic/chart',
+        operationId: 'v1_vedic_chart',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicChartResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1571,16 +1614,15 @@ final class VedicResource {
   /// Returns score out of 36.
   ///
   /// `POST /api/v1/vedic/compatibility`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> compatibilityV1(CompatibilityRequest body,
+  Future<VedicCompatibilityResponse> compatibilityV1(CompatibilityRequest body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<VedicCompatibilityResponse>(
         'POST',
         '/api/v1/vedic/compatibility',
+        operationId: 'v1_vedic_compatibility',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicCompatibilityResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1589,15 +1631,15 @@ final class VedicResource {
   /// Get Vimshottari Dasha timeline only.
   ///
   /// `POST /api/v1/vedic/dasha`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> dashaV1(DashaRequestV1 body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicDashaResponse> dashaV1(DashaRequestV1 body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicDashaResponse>(
         'POST',
         '/api/v1/vedic/dasha',
+        operationId: 'v1_vedic_dasha',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicDashaResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1611,6 +1653,7 @@ final class VedicResource {
       _transport.json<VedicDashaInsightsResponse>(
         'POST',
         '/api/v1/vedic/dasha/insights',
+        operationId: 'v1_vedic_dasha_insights',
         body: body,
         hasBody: true,
         decode: (json) => VedicDashaInsightsResponse.fromJson(asJsonMap(json)),
@@ -1623,15 +1666,15 @@ final class VedicResource {
   /// Computes Moon Nakshatra/Sign internally to avoid ID lookup errors.
   ///
   /// `POST /api/v1/vedic/match`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> matchV1(MatchRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicMatchResponse> matchV1(MatchRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicMatchResponse>(
         'POST',
         '/api/v1/vedic/match',
+        operationId: 'v1_vedic_match',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicMatchResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1640,16 +1683,15 @@ final class VedicResource {
   /// Get Panchang (daily almanac): Tithi, Nakshatra, Yoga, Karana, Rahu Kalam.
   ///
   /// `POST /api/v1/vedic/panchang`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> panchangV1(PanchangRequestV1 body,
+  Future<VedicPanchangResponse> panchangV1(PanchangRequestV1 body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<VedicPanchangResponse>(
         'POST',
         '/api/v1/vedic/panchang',
+        operationId: 'v1_vedic_panchang',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicPanchangResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1658,16 +1700,15 @@ final class VedicResource {
   /// Get planetary strength: Shadbala + Ashtakavarga.
   ///
   /// `POST /api/v1/vedic/strength`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> strengthV1(BaseChartRequestV1 body,
+  Future<VedicStrengthResponse> strengthV1(BaseChartRequestV1 body,
           {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<VedicStrengthResponse>(
         'POST',
         '/api/v1/vedic/strength',
+        operationId: 'v1_vedic_strength',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicStrengthResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1676,15 +1717,15 @@ final class VedicResource {
   /// Get divisional chart positions (D1, D9, D10, etc).
   ///
   /// `POST /api/v1/vedic/vargas`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> vargasV1(VargaRequest body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicVargasResponse> vargasV1(VargaRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicVargasResponse>(
         'POST',
         '/api/v1/vedic/vargas',
+        operationId: 'v1_vedic_vargas',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicVargasResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1693,15 +1734,15 @@ final class VedicResource {
   /// Get detected Yogas only (Manglik, Kala Sarpa, Raj Yogas, etc).
   ///
   /// `POST /api/v1/vedic/yogas`
-  ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> yogasV1(BaseChartRequestV1 body, {RequestOptions? options}) =>
-      _transport.json<dynamic>(
+  Future<VedicYogasResponse> yogasV1(BaseChartRequestV1 body,
+          {RequestOptions? options}) =>
+      _transport.json<VedicYogasResponse>(
         'POST',
         '/api/v1/vedic/yogas',
+        operationId: 'v1_vedic_yogas',
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => VedicYogasResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1715,6 +1756,7 @@ final class VedicResource {
       _transport.json<CalculateV2Response>(
         'POST',
         '/api/v2/vedic/calculate',
+        operationId: 'v2_vedic_calculate',
         body: body,
         hasBody: true,
         decode: (json) => CalculateV2Response.fromJson(asJsonMap(json)),
@@ -1730,6 +1772,7 @@ final class VedicResource {
       _transport.json<ChartV2Response>(
         'POST',
         '/api/v2/vedic/chart',
+        operationId: 'v2_vedic_chart',
         body: body,
         hasBody: true,
         decode: (json) => ChartV2Response.fromJson(asJsonMap(json)),
@@ -1748,6 +1791,7 @@ final class VedicResource {
       _transport.json<VedicChatResponse>(
         'POST',
         '/api/v2/vedic/chat',
+        operationId: 'v2_vedic_chat',
         headers: {
           if (idempotencyKey != null) 'Idempotency-Key': idempotencyKey
         },
@@ -1767,6 +1811,7 @@ final class VedicResource {
       _transport.json<CompatibilityV2Response>(
         'POST',
         '/api/v2/vedic/compatibility',
+        operationId: 'v2_vedic_compatibility',
         body: body,
         hasBody: true,
         decode: (json) => CompatibilityV2Response.fromJson(asJsonMap(json)),
@@ -1783,6 +1828,7 @@ final class VedicResource {
       _transport.json<DashaV2Response>(
         'POST',
         '/api/v2/vedic/dasha',
+        operationId: 'v2_vedic_dasha',
         body: body,
         hasBody: true,
         decode: (json) => DashaV2Response.fromJson(asJsonMap(json)),
@@ -1799,6 +1845,7 @@ final class VedicResource {
       _transport.json<VedicDashaInsightsResponse>(
         'POST',
         '/api/v2/vedic/dasha/insights',
+        operationId: 'v2_vedic_dasha_insights',
         body: body,
         hasBody: true,
         decode: (json) => VedicDashaInsightsResponse.fromJson(asJsonMap(json)),
@@ -1814,6 +1861,7 @@ final class VedicResource {
       _transport.json<KPChartResponse>(
         'POST',
         '/api/v2/vedic/kp',
+        operationId: 'v2_vedic_kp',
         body: body,
         hasBody: true,
         decode: (json) => KPChartResponse.fromJson(asJsonMap(json)),
@@ -1832,6 +1880,7 @@ final class VedicResource {
       _transport.content(
         'POST',
         '/api/v2/vedic/kp/render',
+        operationId: 'v2_vedic_kp_render',
         body: body,
         hasBody: true,
         accept: 'image/png, image/svg+xml',
@@ -1848,6 +1897,7 @@ final class VedicResource {
       _transport.json<CompatibilityV2Response>(
         'POST',
         '/api/v2/vedic/match',
+        operationId: 'v2_vedic_match',
         body: body,
         hasBody: true,
         decode: (json) => CompatibilityV2Response.fromJson(asJsonMap(json)),
@@ -1865,6 +1915,7 @@ final class VedicResource {
       _transport.json<PanchangV2Response>(
         'POST',
         '/api/v2/vedic/panchang',
+        operationId: 'v2_vedic_panchang',
         body: body,
         hasBody: true,
         decode: (json) => PanchangV2Response.fromJson(asJsonMap(json)),
@@ -1880,6 +1931,7 @@ final class VedicResource {
       _transport.json<VedicQAResponse>(
         'POST',
         '/api/v2/vedic/qa',
+        operationId: 'v2_vedic_qa',
         body: body,
         hasBody: true,
         decode: (json) => VedicQAResponse.fromJson(asJsonMap(json)),
@@ -1896,6 +1948,7 @@ final class VedicResource {
       _transport.json<StrengthV2Response>(
         'POST',
         '/api/v2/vedic/strength',
+        operationId: 'v2_vedic_strength',
         body: body,
         hasBody: true,
         decode: (json) => StrengthV2Response.fromJson(asJsonMap(json)),
@@ -1912,6 +1965,7 @@ final class VedicResource {
       _transport.json<VargasV2Response>(
         'POST',
         '/api/v2/vedic/vargas',
+        operationId: 'v2_vedic_vargas',
         body: body,
         hasBody: true,
         decode: (json) => VargasV2Response.fromJson(asJsonMap(json)),
@@ -1928,6 +1982,7 @@ final class VedicResource {
       _transport.json<YogasV2Response>(
         'POST',
         '/api/v2/vedic/yogas',
+        operationId: 'v2_vedic_yogas',
         body: body,
         hasBody: true,
         decode: (json) => YogasV2Response.fromJson(asJsonMap(json)),
@@ -1946,14 +2001,17 @@ final class WesternAstrocartographyResource {
   /// Score a single city across the five primary relocation-oriented focus areas.
   ///
   /// `POST /api/v1/western/astrocartography/city-check`
-  Future<Map<String, dynamic>> cityCheck(AstrocartographyCityCheckRequest body,
+  Future<AstrocartographyCityCheckResponse> cityCheck(
+          AstrocartographyCityCheckRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<AstrocartographyCityCheckResponse>(
         'POST',
         '/api/v1/western/astrocartography/city-check',
+        operationId: 'v1_western_astrocartography_city_check',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            AstrocartographyCityCheckResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1962,14 +2020,16 @@ final class WesternAstrocartographyResource {
   /// Compute astrocartography map lines for a natal chart.
   ///
   /// `POST /api/v1/western/astrocartography/lines`
-  Future<Map<String, dynamic>> lines(AstrocartographyLinesRequest body,
+  Future<AstrocartographyLinesResponse> lines(AstrocartographyLinesRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<AstrocartographyLinesResponse>(
         'POST',
         '/api/v1/western/astrocartography/lines',
+        operationId: 'v1_western_astrocartography_lines',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            AstrocartographyLinesResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1978,14 +2038,17 @@ final class WesternAstrocartographyResource {
   /// Compute classical in-mundo astrocartography parans for a natal chart.
   ///
   /// `POST /api/v1/western/astrocartography/parans`
-  Future<Map<String, dynamic>> parans(AstrocartographyParansRequest body,
+  Future<AstrocartographyParansResponse> parans(
+          AstrocartographyParansRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<AstrocartographyParansResponse>(
         'POST',
         '/api/v1/western/astrocartography/parans',
+        operationId: 'v1_western_astrocartography_parans',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            AstrocartographyParansResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -1994,15 +2057,17 @@ final class WesternAstrocartographyResource {
   /// Rank candidate cities for a focus-oriented astrocartography search.
   ///
   /// `POST /api/v1/western/astrocartography/recommendations`
-  Future<Map<String, dynamic>> recommendations(
+  Future<AstrocartographyRecommendationsResponse> recommendations(
           AstrocartographyRecommendationsRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<AstrocartographyRecommendationsResponse>(
         'POST',
         '/api/v1/western/astrocartography/recommendations',
+        operationId: 'v1_western_astrocartography_recommendations',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            AstrocartographyRecommendationsResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 
@@ -2011,15 +2076,17 @@ final class WesternAstrocartographyResource {
   /// Build a full relocated chart for the natal instant at a target city.
   ///
   /// `POST /api/v1/western/astrocartography/relocation`
-  Future<Map<String, dynamic>> relocation(
+  Future<AstrocartographyRelocationResponse> relocation(
           AstrocartographyRelocationRequest body,
           {RequestOptions? options}) =>
-      _transport.json<Map<String, dynamic>>(
+      _transport.json<AstrocartographyRelocationResponse>(
         'POST',
         '/api/v1/western/astrocartography/relocation',
+        operationId: 'v1_western_astrocartography_relocation',
         body: body,
         hasBody: true,
-        decode: (json) => asJsonMap(json),
+        decode: (json) =>
+            AstrocartographyRelocationResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 }
@@ -2040,6 +2107,7 @@ final class WesternDirectionsResource {
       _transport.json<PrimaryDirectionsResponse>(
         'POST',
         '/api/v1/western/directions/primary',
+        operationId: 'v1_western_directions_primary',
         body: body,
         hasBody: true,
         decode: (json) => PrimaryDirectionsResponse.fromJson(asJsonMap(json)),
@@ -2055,6 +2123,7 @@ final class WesternDirectionsResource {
       _transport.json<PrimaryDirectionsCalendarResponse>(
         'POST',
         '/api/v1/western/directions/primary/calendar',
+        operationId: 'v1_western_directions_primary_calendar',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2071,6 +2140,7 @@ final class WesternDirectionsResource {
       _transport.json<PrimaryDirectionsResponse>(
         'POST',
         '/api/v1/western/directions/primary/exact-aspects',
+        operationId: 'v1_western_directions_primary_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => PrimaryDirectionsResponse.fromJson(asJsonMap(json)),
@@ -2085,6 +2155,7 @@ final class WesternDirectionsResource {
       _transport.json<PrimaryDirectionsResponse>(
         'POST',
         '/api/v1/western/directions/primary/search',
+        operationId: 'v1_western_directions_primary_search',
         body: body,
         hasBody: true,
         decode: (json) => PrimaryDirectionsResponse.fromJson(asJsonMap(json)),
@@ -2108,6 +2179,7 @@ final class WesternNatalResource {
       _transport.json<NatalInsightsResponse>(
         'POST',
         '/api/v1/western/natal/insights',
+        operationId: 'v1_western_natal_insights',
         body: body,
         hasBody: true,
         decode: (json) => NatalInsightsResponse.fromJson(asJsonMap(json)),
@@ -2125,6 +2197,7 @@ final class WesternNatalResource {
       _transport.json<NatalInsightsIndexDocumentsResponse>(
         'POST',
         '/api/v1/western/natal/insights/index-documents',
+        operationId: 'v1_western_natal_insights_index_documents',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2151,6 +2224,7 @@ final class WesternProfectionsResource {
       _transport.json<AnnualProfectionResponse>(
         'POST',
         '/api/v1/western/profections/annual',
+        operationId: 'v1_western_profections_annual',
         query: {'include': include},
         body: body,
         hasBody: true,
@@ -2169,16 +2243,23 @@ final class WesternProgressionsResource {
   ///
   /// `POST /api/v1/western/progressions/converse-secondary`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> converseSecondary(ConverseSecondaryProgressionsRequest body,
+  /// Returns one of \[ProgressionChartResponse\], \[ProgressionTableResponse\] (told apart by the keys only it has), or the decoded JSON object when none matches.
+  Future<Object> converseSecondary(ConverseSecondaryProgressionsRequest body,
           {String? responseMode, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<Object>(
         'POST',
         '/api/v1/western/progressions/converse-secondary',
+        operationId: 'v1_western_progressions_converse_secondary',
         query: {'response_mode': responseMode},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => decodeUnion(json, [
+          (
+            keys: {'progressed_chart'},
+            decode: ProgressionChartResponse.fromJson
+          ),
+          (keys: {'tables'}, decode: ProgressionTableResponse.fromJson)
+        ]),
         options: options,
       );
 
@@ -2191,6 +2272,7 @@ final class WesternProgressionsResource {
       _transport.json<ProgressionCalendarResponse>(
         'POST',
         '/api/v1/western/progressions/converse-secondary/calendar',
+        operationId: 'v1_western_progressions_converse_secondary_calendar',
         body: body,
         hasBody: true,
         decode: (json) => ProgressionCalendarResponse.fromJson(asJsonMap(json)),
@@ -2206,6 +2288,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactAspectSearchResponse>(
         'POST',
         '/api/v1/western/progressions/converse-secondary/exact-aspects',
+        operationId: 'v1_western_progressions_converse_secondary_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => ExactAspectSearchResponse.fromJson(asJsonMap(json)),
@@ -2221,6 +2304,8 @@ final class WesternProgressionsResource {
       _transport.json<ExactIngressSearchResponse>(
         'POST',
         '/api/v1/western/progressions/converse-secondary/exact-ingresses',
+        operationId:
+            'v1_western_progressions_converse_secondary_exact_ingresses',
         body: body,
         hasBody: true,
         decode: (json) => ExactIngressSearchResponse.fromJson(asJsonMap(json)),
@@ -2231,16 +2316,23 @@ final class WesternProgressionsResource {
   ///
   /// `POST /api/v1/western/progressions/quaternary`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> quaternary(QuaternaryProgressionsRequest body,
+  /// Returns one of \[ProgressionChartResponse\], \[ProgressionTableResponse\] (told apart by the keys only it has), or the decoded JSON object when none matches.
+  Future<Object> quaternary(QuaternaryProgressionsRequest body,
           {String? responseMode, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<Object>(
         'POST',
         '/api/v1/western/progressions/quaternary',
+        operationId: 'v1_western_progressions_quaternary',
         query: {'response_mode': responseMode},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => decodeUnion(json, [
+          (
+            keys: {'progressed_chart'},
+            decode: ProgressionChartResponse.fromJson
+          ),
+          (keys: {'tables'}, decode: ProgressionTableResponse.fromJson)
+        ]),
         options: options,
       );
 
@@ -2253,6 +2345,7 @@ final class WesternProgressionsResource {
       _transport.json<ProgressionCalendarResponse>(
         'POST',
         '/api/v1/western/progressions/quaternary/calendar',
+        operationId: 'v1_western_progressions_quaternary_calendar',
         body: body,
         hasBody: true,
         decode: (json) => ProgressionCalendarResponse.fromJson(asJsonMap(json)),
@@ -2268,6 +2361,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactAspectSearchResponse>(
         'POST',
         '/api/v1/western/progressions/quaternary/exact-aspects',
+        operationId: 'v1_western_progressions_quaternary_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => ExactAspectSearchResponse.fromJson(asJsonMap(json)),
@@ -2283,6 +2377,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactIngressSearchResponse>(
         'POST',
         '/api/v1/western/progressions/quaternary/exact-ingresses',
+        operationId: 'v1_western_progressions_quaternary_exact_ingresses',
         body: body,
         hasBody: true,
         decode: (json) => ExactIngressSearchResponse.fromJson(asJsonMap(json)),
@@ -2293,16 +2388,23 @@ final class WesternProgressionsResource {
   ///
   /// `POST /api/v1/western/progressions/quotidian`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> quotidian(QuotidianProgressionsRequest body,
+  /// Returns one of \[ProgressionChartResponse\], \[ProgressionTableResponse\] (told apart by the keys only it has), or the decoded JSON object when none matches.
+  Future<Object> quotidian(QuotidianProgressionsRequest body,
           {String? responseMode, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<Object>(
         'POST',
         '/api/v1/western/progressions/quotidian',
+        operationId: 'v1_western_progressions_quotidian',
         query: {'response_mode': responseMode},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => decodeUnion(json, [
+          (
+            keys: {'progressed_chart'},
+            decode: ProgressionChartResponse.fromJson
+          ),
+          (keys: {'tables'}, decode: ProgressionTableResponse.fromJson)
+        ]),
         options: options,
       );
 
@@ -2315,6 +2417,7 @@ final class WesternProgressionsResource {
       _transport.json<ProgressionCalendarResponse>(
         'POST',
         '/api/v1/western/progressions/quotidian/calendar',
+        operationId: 'v1_western_progressions_quotidian_calendar',
         body: body,
         hasBody: true,
         decode: (json) => ProgressionCalendarResponse.fromJson(asJsonMap(json)),
@@ -2330,6 +2433,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactAspectSearchResponse>(
         'POST',
         '/api/v1/western/progressions/quotidian/exact-aspects',
+        operationId: 'v1_western_progressions_quotidian_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => ExactAspectSearchResponse.fromJson(asJsonMap(json)),
@@ -2345,6 +2449,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactIngressSearchResponse>(
         'POST',
         '/api/v1/western/progressions/quotidian/exact-ingresses',
+        operationId: 'v1_western_progressions_quotidian_exact_ingresses',
         body: body,
         hasBody: true,
         decode: (json) => ExactIngressSearchResponse.fromJson(asJsonMap(json)),
@@ -2361,18 +2466,25 @@ final class WesternProgressionsResource {
   /// - `include`: Optional CSV or repeated includes for payload expansion: natal_reference, movements, lifecycle, timeline, highlights.
   /// - `responseMode` (`response_mode`): Response shape. Default: `full`. Use `full` for the structured chart payload or `table` for lighter row-oriented tables.
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> secondary(SecondaryProgressionsRequest body,
+  /// Returns one of \[SecondaryProgressionsResponse\], \[ProgressionTableResponse\] (told apart by the keys only it has), or the decoded JSON object when none matches.
+  Future<Object> secondary(SecondaryProgressionsRequest body,
           {List<String>? include,
           String? responseMode,
           RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<Object>(
         'POST',
         '/api/v1/western/progressions/secondary',
+        operationId: 'v1_western_progressions_secondary',
         query: {'include': include, 'response_mode': responseMode},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => decodeUnion(json, [
+          (
+            keys: {'progressed_chart'},
+            decode: SecondaryProgressionsResponse.fromJson
+          ),
+          (keys: {'tables'}, decode: ProgressionTableResponse.fromJson)
+        ]),
         options: options,
       );
 
@@ -2385,6 +2497,7 @@ final class WesternProgressionsResource {
       _transport.json<ProgressionCalendarResponse>(
         'POST',
         '/api/v1/western/progressions/secondary/calendar',
+        operationId: 'v1_western_progressions_secondary_calendar',
         body: body,
         hasBody: true,
         decode: (json) => ProgressionCalendarResponse.fromJson(asJsonMap(json)),
@@ -2400,6 +2513,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactAspectSearchResponse>(
         'POST',
         '/api/v1/western/progressions/secondary/exact-aspects',
+        operationId: 'v1_western_progressions_secondary_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => ExactAspectSearchResponse.fromJson(asJsonMap(json)),
@@ -2415,6 +2529,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactIngressSearchResponse>(
         'POST',
         '/api/v1/western/progressions/secondary/exact-ingresses',
+        operationId: 'v1_western_progressions_secondary_exact_ingresses',
         body: body,
         hasBody: true,
         decode: (json) => ExactIngressSearchResponse.fromJson(asJsonMap(json)),
@@ -2425,16 +2540,23 @@ final class WesternProgressionsResource {
   ///
   /// `POST /api/v1/western/progressions/tertiary`
   ///
-  /// The API does not document this response yet; it is returned as decoded JSON (maps, lists, strings, numbers).
-  Future<dynamic> tertiary(TertiaryProgressionsRequest body,
+  /// Returns one of \[ProgressionChartResponse\], \[ProgressionTableResponse\] (told apart by the keys only it has), or the decoded JSON object when none matches.
+  Future<Object> tertiary(TertiaryProgressionsRequest body,
           {String? responseMode, RequestOptions? options}) =>
-      _transport.json<dynamic>(
+      _transport.json<Object>(
         'POST',
         '/api/v1/western/progressions/tertiary',
+        operationId: 'v1_western_progressions_tertiary',
         query: {'response_mode': responseMode},
         body: body,
         hasBody: true,
-        decode: (json) => json,
+        decode: (json) => decodeUnion(json, [
+          (
+            keys: {'progressed_chart'},
+            decode: ProgressionChartResponse.fromJson
+          ),
+          (keys: {'tables'}, decode: ProgressionTableResponse.fromJson)
+        ]),
         options: options,
       );
 
@@ -2447,6 +2569,7 @@ final class WesternProgressionsResource {
       _transport.json<ProgressionCalendarResponse>(
         'POST',
         '/api/v1/western/progressions/tertiary/calendar',
+        operationId: 'v1_western_progressions_tertiary_calendar',
         body: body,
         hasBody: true,
         decode: (json) => ProgressionCalendarResponse.fromJson(asJsonMap(json)),
@@ -2462,6 +2585,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactAspectSearchResponse>(
         'POST',
         '/api/v1/western/progressions/tertiary/exact-aspects',
+        operationId: 'v1_western_progressions_tertiary_exact_aspects',
         body: body,
         hasBody: true,
         decode: (json) => ExactAspectSearchResponse.fromJson(asJsonMap(json)),
@@ -2477,6 +2601,7 @@ final class WesternProgressionsResource {
       _transport.json<ExactIngressSearchResponse>(
         'POST',
         '/api/v1/western/progressions/tertiary/exact-ingresses',
+        operationId: 'v1_western_progressions_tertiary_exact_ingresses',
         body: body,
         hasBody: true,
         decode: (json) => ExactIngressSearchResponse.fromJson(asJsonMap(json)),
@@ -2501,6 +2626,7 @@ final class WesternReturnsResource {
       _transport.json<PlanetReturnResponse>(
         'POST',
         '/api/v1/western/returns/calculate',
+        operationId: 'v1_western_returns_calculate',
         body: body,
         hasBody: true,
         decode: (json) => PlanetReturnResponse.fromJson(asJsonMap(json)),
@@ -2524,6 +2650,7 @@ final class WesternSignsResource {
       _transport.json<SignResponse>(
         'POST',
         '/api/v1/western/signs/midheaven',
+        operationId: 'v1_western_signs_midheaven',
         body: body,
         hasBody: true,
         decode: (json) => SignResponse.fromJson(asJsonMap(json)),
@@ -2540,6 +2667,7 @@ final class WesternSignsResource {
       _transport.json<SignResponse>(
         'POST',
         '/api/v1/western/signs/moon',
+        operationId: 'v1_western_signs_moon',
         body: body,
         hasBody: true,
         decode: (json) => SignResponse.fromJson(asJsonMap(json)),
@@ -2556,6 +2684,7 @@ final class WesternSignsResource {
       _transport.json<SignResponse>(
         'POST',
         '/api/v1/western/signs/rising',
+        operationId: 'v1_western_signs_rising',
         body: body,
         hasBody: true,
         decode: (json) => SignResponse.fromJson(asJsonMap(json)),
@@ -2571,6 +2700,7 @@ final class WesternSignsResource {
       _transport.json<SignResponse>(
         'POST',
         '/api/v1/western/signs/sun',
+        operationId: 'v1_western_signs_sun',
         body: body,
         hasBody: true,
         decode: (json) => SignResponse.fromJson(asJsonMap(json)),
@@ -2596,6 +2726,7 @@ final class WesternSolarResource {
       _transport.json<SolarReturnResponse>(
         'POST',
         '/api/v1/western/solar/calculate',
+        operationId: 'v1_western_solar_calculate',
         body: body,
         hasBody: true,
         decode: (json) => SolarReturnResponse.fromJson(asJsonMap(json)),
@@ -2619,6 +2750,7 @@ final class WesternTransitsResource {
       _transport.json<TransitInsightsResponse>(
         'POST',
         '/api/v1/western/transits/insights',
+        operationId: 'v1_western_transits_insights',
         body: body,
         hasBody: true,
         decode: (json) => TransitInsightsResponse.fromJson(asJsonMap(json)),
@@ -2635,6 +2767,7 @@ final class WesternTransitsResource {
       _transport.json<TransitSearchResponse>(
         'POST',
         '/api/v1/western/transits/search',
+        operationId: 'v1_western_transits_search',
         body: body,
         hasBody: true,
         decode: (json) => TransitSearchResponse.fromJson(asJsonMap(json)),
@@ -2651,6 +2784,7 @@ final class WesternTransitsResource {
       _transport.json<TransitTimelineResponse>(
         'POST',
         '/api/v1/western/transits/timeline',
+        operationId: 'v1_western_transits_timeline',
         body: body,
         hasBody: true,
         decode: (json) => TransitTimelineResponse.fromJson(asJsonMap(json)),
@@ -2668,6 +2802,7 @@ final class WesternTransitsResource {
       _transport.json<TransitTimelineIndexDocumentsResponse>(
         'POST',
         '/api/v1/western/transits/timeline/index-documents',
+        operationId: 'v1_western_transits_timeline_index_documents',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2691,6 +2826,7 @@ final class WesternChartSimilarityResource {
       _transport.json<ChartSimilarityResponse>(
         'POST',
         '/api/v2/western/chart-similarity/famous-people',
+        operationId: 'v2_western_chart_similarity_famous_people',
         body: body,
         hasBody: true,
         decode: (json) => ChartSimilarityResponse.fromJson(asJsonMap(json)),
@@ -2713,6 +2849,7 @@ final class WesternElectionalResource {
       _transport.json<InvestMoneyElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/invest-money/search',
+        operationId: 'v2_western_electional_invest_money_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2729,6 +2866,7 @@ final class WesternElectionalResource {
       _transport.json<JobAuditionElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/job-audition/search',
+        operationId: 'v2_western_electional_job_audition_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2745,6 +2883,7 @@ final class WesternElectionalResource {
       _transport.json<LegalProceedingsElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/legal-proceedings/search',
+        operationId: 'v2_western_electional_legal_proceedings_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2761,6 +2900,7 @@ final class WesternElectionalResource {
       _transport.json<MakingContractsElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/making-contracts/search',
+        operationId: 'v2_western_electional_making_contracts_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2777,6 +2917,7 @@ final class WesternElectionalResource {
       _transport.json<MoveIntoNewHomeElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/move-into-new-home/search',
+        operationId: 'v2_western_electional_move_into_new_home_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2793,6 +2934,7 @@ final class WesternElectionalResource {
       _transport.json<PhysicalExaminationElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/physical-examination/search',
+        operationId: 'v2_western_electional_physical_examination_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2809,6 +2951,7 @@ final class WesternElectionalResource {
       _transport.json<PurchaseCarElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/purchase-car/search',
+        operationId: 'v2_western_electional_purchase_car_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2825,6 +2968,7 @@ final class WesternElectionalResource {
       _transport.json<PurchasePropertyElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/purchase-property/search',
+        operationId: 'v2_western_electional_purchase_property_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2841,6 +2985,7 @@ final class WesternElectionalResource {
       _transport.json<StartingJourneyElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/starting-journey/search',
+        operationId: 'v2_western_electional_starting_journey_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2857,6 +3002,7 @@ final class WesternElectionalResource {
       _transport.json<WeddingElectionSearchResponse>(
         'POST',
         '/api/v2/western/electional/wedding/search',
+        operationId: 'v2_western_electional_wedding_search',
         body: body,
         hasBody: true,
         decode: (json) =>
@@ -2948,6 +3094,7 @@ final class WesternResource {
       _transport.json<SynastryResponse>(
         'POST',
         '/api/v1/western/synastry',
+        operationId: 'v1_western_synastry',
         query: {
           'aspects': aspects,
           'overlays': overlays,
@@ -2986,6 +3133,7 @@ final class WesternResource {
       _transport.json<CouplesHoroscopeResponse>(
         'POST',
         '/api/v1/western/synastry/horoscope',
+        operationId: 'v1_western_synastry_horoscope',
         query: {
           'relationship_context': relationshipContext,
           'include_timing': includeTiming
@@ -3007,6 +3155,7 @@ final class WesternResource {
       _transport.json<SynastrySimplifiedResponse>(
         'POST',
         '/api/v1/western/synastry/simplified',
+        operationId: 'v1_western_synastry_simplified',
         body: body,
         hasBody: true,
         decode: (json) => SynastrySimplifiedResponse.fromJson(asJsonMap(json)),
@@ -3023,6 +3172,7 @@ final class WesternResource {
       _transport.json<SynastrySummaryResponse>(
         'POST',
         '/api/v1/western/synastry/summary',
+        operationId: 'v1_western_synastry_summary',
         body: body,
         hasBody: true,
         decode: (json) => SynastrySummaryResponse.fromJson(asJsonMap(json)),
@@ -3049,6 +3199,7 @@ final class WesternResource {
       _transport.json<SynastryCardsResponse>(
         'POST',
         '/api/v1/western/synastrycards',
+        operationId: 'v1_western_synastrycards',
         query: {
           'relationship_context': relationshipContext,
           'include_minor_cards': includeMinorCards
@@ -3071,6 +3222,7 @@ final class WesternResource {
       _transport.json<WesternChatResponse>(
         'POST',
         '/api/v2/western/chat',
+        operationId: 'v2_western_chat',
         headers: {
           if (idempotencyKey != null) 'Idempotency-Key': idempotencyKey
         },
@@ -3109,6 +3261,7 @@ final class WesternResource {
       _transport.json<SynastryResponse>(
         'POST',
         '/api/v2/western/synastry',
+        operationId: 'v2_western_synastry',
         query: {
           'aspects': aspects,
           'overlays': overlays,
@@ -3139,6 +3292,7 @@ final class WesternResource {
       _transport.json<CouplesHoroscopeV2Response>(
         'POST',
         '/api/v2/western/synastry/horoscope',
+        operationId: 'v2_western_synastry_horoscope',
         query: {'include_timing': includeTiming},
         body: body,
         hasBody: true,
@@ -3159,6 +3313,7 @@ final class WesternResource {
       _transport.json<SynastryCardsResponse>(
         'POST',
         '/api/v2/western/synastrycards',
+        operationId: 'v2_western_synastrycards',
         query: {
           'relationship_context': relationshipContext,
           'include_minor_cards': includeMinorCards

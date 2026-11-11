@@ -76,7 +76,29 @@ final operationCalls = <String, OperationCall>{
       'minute': 1,
       'city': 'x'
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'metadata': <String, dynamic>{
+        'key_count': 1,
+        'found_count': 1,
+        'missing_keys': <dynamic>['x']
+      },
+      'sections': <String, dynamic>{
+        'core_self': <dynamic>[<String, dynamic>{}],
+        'mind': <dynamic>[<String, dynamic>{}],
+        'love_relating': <dynamic>[<String, dynamic>{}],
+        'work_path': <dynamic>[<String, dynamic>{}],
+        'social_collective': <dynamic>[<String, dynamic>{}],
+        'karmic_healing': <dynamic>[<String, dynamic>{}]
+      },
+      'index': <String, dynamic>{
+        'placements': <dynamic>[
+          <String, dynamic>{'planet': 'x', 'key': 'x', 'type': 'x'}
+        ],
+        'aspects': <dynamic>[
+          <String, dynamic>{'p1': 'x', 'p2': 'x', 'type': 'x', 'key': 'x'}
+        ]
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -87,7 +109,74 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.chinese.bazi(BaziRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'day_master': <String, dynamic>{
+        'stem': 'x',
+        'info': <String, dynamic>{'name': 'x', 'element': 'x', 'polarity': 'x'}
+      },
+      'pillars': <dynamic>[
+        <String, dynamic>{
+          'label': 'x',
+          'gan': 'x',
+          'zhi': 'x',
+          'gan_info': <String, dynamic>{
+            'name': 'x',
+            'element': 'x',
+            'polarity': 'x'
+          },
+          'zhi_info': <String, dynamic>{
+            'name': 'x',
+            'element': 'x',
+            'polarity': 'x',
+            'zodiac': 'x',
+            'hidden': <dynamic>['x']
+          },
+          'nayin': 'x',
+          'life_stage': <String, dynamic>{'chinese': 'x', 'name': 'x'}
+        }
+      ],
+      'luck_cycle': <String, dynamic>{
+        'start_age_years': 1,
+        'is_forward': true,
+        'pillars': <dynamic>[
+          <String, dynamic>{
+            'start_age': 1,
+            'start_year': 1,
+            'end_year': 1,
+            'gan_zhi': 'x',
+            'gan': 'x',
+            'zhi': 'x'
+          }
+        ]
+      },
+      'elements': <String, dynamic>{
+        'scoring_model': 'x',
+        'weights': <String, dynamic>{'stem': 1, 'branch': 1, 'hidden_stem': 1},
+        'points': <String, dynamic>{
+          'Wood': 1,
+          'Fire': 1,
+          'Earth': 1,
+          'Metal': 1,
+          'Water': 1
+        },
+        'percentages': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'dominant': 'x'
+      },
+      'summary': <String, dynamic>{'lunar_date': 'x', 'zodiac': 'x'},
+      'interpretation_ruleset': 'x',
+      'metadata': <String, dynamic>{
+        'engine_version': 'x',
+        'ruleset': 'x',
+        'solar_term_source': 'x',
+        'life_stage_method': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -108,7 +197,27 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.chinese.baziFlow(BaziFlowRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'years': <dynamic>[
+        <String, dynamic>{
+          'year': 1,
+          'gan_zhi': 'x',
+          'gan': 'x',
+          'zhi': 'x',
+          'age': 1,
+          'months': <dynamic>[
+            <String, dynamic>{
+              'index': 1,
+              'gan_zhi': 'x',
+              'gan': 'x',
+              'zhi': 'x',
+              'interactions': <dynamic>[<String, dynamic>{}]
+            }
+          ],
+          'interactions': <dynamic>[<String, dynamic>{}]
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -119,7 +228,217 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.chinese.baziHealth(BaziHealthRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'bazi_context': <String, dynamic>{
+        'day_master': 'x',
+        'day_master_element': 'x',
+        'day_master_strength': 'x',
+        'favorable_elements': <dynamic>['x'],
+        'unfavorable_elements': <dynamic>['x'],
+        'rationale': <dynamic>['x'],
+        'balance_strategy': <String, dynamic>{
+          'priority_elements': <dynamic>['x'],
+          'reason': <dynamic>['x']
+        }
+      },
+      'constitution': <String, dynamic>{
+        'temperature': 'x',
+        'temperature_score': 1.5,
+        'temperature_scale': 'x',
+        'temperature_components': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'temperature_confidence': 1.5,
+        'moisture': 'x',
+        'moisture_score': 1.5,
+        'moisture_scale': 'x',
+        'moisture_components': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'moisture_confidence': 1.5,
+        'yin_yang_skew': 'x',
+        'yang_ratio': 1.5
+      },
+      'element_balance': <String, dynamic>{
+        'raw_absolute': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'raw_total': 1.5,
+        'raw_distribution': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'effective_pre_normalized': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'effective_distribution': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'effective_method': 'x',
+        'seasonal_adjustments': <String, dynamic>{
+          'month_branch': 'x',
+          'multipliers': <String, dynamic>{
+            'Wood': 1.5,
+            'Fire': 1.5,
+            'Earth': 1.5,
+            'Metal': 1.5,
+            'Water': 1.5
+          }
+        },
+        'rooting_scores': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'rooting_raw': <String, dynamic>{
+          'Wood': 1.5,
+          'Fire': 1.5,
+          'Earth': 1.5,
+          'Metal': 1.5,
+          'Water': 1.5
+        },
+        'dominant_elements': <dynamic>['x'],
+        'weak_elements': <dynamic>['x']
+      },
+      'susceptibility_themes': <dynamic>[
+        <String, dynamic>{
+          'theme': 'x',
+          'category': 'x',
+          'drivers': <dynamic>['x'],
+          'confidence': 1.5
+        }
+      ],
+      'stress_patterns': <String, dynamic>{
+        'patterns': <String, dynamic>{
+          'depletion_risk': <String, dynamic>{
+            'level': 'x',
+            'score': 1.5,
+            'drivers': <dynamic>[],
+            'description': 'x'
+          },
+          'overwork_risk': <String, dynamic>{
+            'level': 'x',
+            'score': 1.5,
+            'drivers': <dynamic>[],
+            'description': 'x'
+          },
+          'pressure_load': <String, dynamic>{
+            'level': 'x',
+            'score': 1.5,
+            'drivers': <dynamic>[],
+            'description': 'x'
+          },
+          'recovery_capacity': <String, dynamic>{
+            'level': 'x',
+            'score': 1.5,
+            'drivers': <dynamic>[],
+            'description': 'x'
+          }
+        },
+        'ten_god_distribution': <String, dynamic>{
+          'Friend': 1.5,
+          'Rob Wealth': 1.5,
+          'Eating God': 1.5,
+          'Hurting Officer': 1.5,
+          'Indirect Wealth': 1.5,
+          'Direct Wealth': 1.5,
+          '7 Killings': 1.5,
+          'Direct Officer': 1.5,
+          'Indirect Resource': 1.5,
+          'Direct Resource': 1.5
+        },
+        'dm_strength_context': 'x',
+        'overall_stress_index': 1.5
+      },
+      'tcm_correspondences': <dynamic>[
+        <String, dynamic>{
+          'element': 'x',
+          'system': 'x',
+          'tendency': 'x',
+          'themes': <dynamic>['x'],
+          'drivers': <dynamic>['x'],
+          'confidence': 1.5
+        }
+      ],
+      'instability_markers': <String, dynamic>{
+        'markers': <String, dynamic>{
+          'clashes': <dynamic>[
+            <String, dynamic>{
+              'type': 'x',
+              'pillars': <dynamic>[],
+              'elements': <dynamic>[],
+              'impact': 'x'
+            }
+          ],
+          'punishments': <dynamic>[
+            <String, dynamic>{
+              'type': 'x',
+              'pillars': <dynamic>[],
+              'branches': <dynamic>[],
+              'impact': 'x'
+            }
+          ],
+          'harms': <dynamic>[
+            <String, dynamic>{
+              'type': 'x',
+              'pillars': <dynamic>[],
+              'branches': <dynamic>[],
+              'impact': 'x'
+            }
+          ],
+          'self_punishments': <dynamic>[
+            <String, dynamic>{
+              'type': 'x',
+              'pillars': <dynamic>[],
+              'impact': 'x'
+            }
+          ]
+        },
+        'total_clashes': 1,
+        'total_punishments': 1,
+        'total_harms': 1,
+        'instability_index': 1.5,
+        'level': 'x'
+      },
+      'metadata': <String, dynamic>{
+        'version': 'x',
+        'framework': 'x',
+        'day_master': 'x',
+        'month_branch': 'x',
+        'birth_year': 1
+      },
+      'data_quality': <String, dynamic>{
+        'rooting_model': 'x',
+        'hidden_stems_weighting': 'x',
+        'transformations': 'x'
+      },
+      'disclaimer': 'x'
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -130,7 +449,34 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.chinese.baziLifespan(BaziLifespanRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'metadata': <String, dynamic>{
+        'max_age': 1,
+        'sex': 'x',
+        'cultivation_level': 1.5,
+        'algorithm': 'x'
+      },
+      'curve': <dynamic>[
+        <String, dynamic>{
+          'age': 1,
+          'year': 1,
+          'j0': 1.5,
+          'j_final': 1.5,
+          'jing_prenatal': 1.5,
+          'jing_postnatal': 1.5,
+          'qi': 1.5,
+          'qi_pre_heaven': 1.5,
+          'qi_post_heaven': 1.5,
+          'prenatal_integrity': 1.5,
+          'shen': 1.5,
+          'S': 1.5,
+          'D': 1.5,
+          'V': 1.5,
+          'H': 1.5,
+          'explain': 'x'
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -147,7 +493,63 @@ final operationCalls = <String, OperationCall>{
       'person_a': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'person_b': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'score': 1.5,
+      'score_breakdown': <String, dynamic>{
+        'day_master': 1.5,
+        'spouse_palace': 1.5,
+        'pillars': 1.5,
+        'elements': 1.5,
+        'hidden_bonus': 1.5
+      },
+      'overall_compatibility': 'x',
+      'day_master_analysis': <String, dynamic>{
+        'dm_a': 'x',
+        'dm_b': 'x',
+        'relation': 'x',
+        'score': 1.5,
+        'description': 'x',
+        'dynamic': 'x'
+      },
+      'spouse_palace_analysis': <String, dynamic>{
+        'branch_a': 'x',
+        'branch_b': 'x',
+        'interaction': 'x',
+        'score': 1.5,
+        'description': 'x',
+        'type': 'x'
+      },
+      'element_analysis': <String, dynamic>{
+        'score': 1.5,
+        'details': <dynamic>['x'],
+        'a_needs': 'x',
+        'b_needs': 'x'
+      },
+      'pillar_interactions': <dynamic>[
+        <String, dynamic>{
+          'pillar': 'x',
+          'weight': 1.5,
+          'branch_interaction': <String, dynamic>{
+            'type': 'x',
+            'label': 'x',
+            'score_modifier': 1.5
+          },
+          'stem_interaction': 'x',
+          'net_score': 1.5
+        }
+      ],
+      'hidden_interactions': <String, dynamic>{
+        'connections': <dynamic>['x'],
+        'count': 1
+      },
+      'conflict_scan': <String, dynamic>{
+        'clashes': 1,
+        'harms': 1,
+        'punishments': 1,
+        'destructions': 1
+      },
+      'conflict_summary': 'x'
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -159,7 +561,22 @@ final operationCalls = <String, OperationCall>{
     call: (client) => client.chinese.baziTimeCorrection(
         BaziTimeCorrectionRequest.fromJson(
             <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'civil_time': 'x',
+      'lmt': 'x',
+      'true_solar_relative': 'x',
+      'true_solar_absolute': 'x',
+      'equation_of_time_minutes': 1.5,
+      'longitude_correction_minutes': 1.5,
+      'standard_meridian': 1.5,
+      'resolved_timezone': 'x',
+      'dst_offset_hours': 1.5,
+      'modalities': <String, dynamic>{
+        'civil': 'x',
+        'true_solar': 'x',
+        'true_solar_absolute': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -302,7 +719,34 @@ final operationCalls = <String, OperationCall>{
     query: <String>[],
     body: null,
     call: (client) => client.chinese.today(),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'timestamp': 'x',
+      'pillars': <dynamic>[
+        <String, dynamic>{
+          'label': 'x',
+          'gan': 'x',
+          'zhi': 'x',
+          'info': <String, dynamic>{
+            'stem': <String, dynamic>{
+              'name': 'x',
+              'pinyin': 'x',
+              'element': 'x',
+              'polarity': 'x'
+            },
+            'branch': <String, dynamic>{
+              'name': 'x',
+              'pinyin': 'x',
+              'element': 'x',
+              'polarity': 'x',
+              'zodiac': 'x',
+              'hidden': <dynamic>[]
+            }
+          },
+          'gan_pinyin': 'x',
+          'zhi_pinyin': 'x'
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -312,7 +756,16 @@ final operationCalls = <String, OperationCall>{
     query: <String>['start'],
     body: null,
     call: (client) => client.ephemeris.get(start: 'x'),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'start': 'x',
+        'rows': 1,
+        'bodies': <dynamic>['x'],
+        'format': 'x',
+        'zodiac_type': 'x',
+        'timezone': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -323,7 +776,16 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'start': 'x'},
     call: (client) => client.ephemeris
         .calculate(EphemerisRequest.fromJson(<String, dynamic>{'start': 'x'})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'start': 'x',
+        'rows': 1,
+        'bodies': <dynamic>['x'],
+        'format': 'x',
+        'zodiac_type': 'x',
+        'timezone': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -355,7 +817,21 @@ final operationCalls = <String, OperationCall>{
     query: <String>[],
     body: null,
     call: (client) => client.horoscope.daily.bulk(),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'timezone': 'x',
+          'locale': 'x',
+          'date_resolved': 'x',
+          'orb_policy': 'x'
+        },
+        'cache': <String, dynamic>{'hit': true, 'ttl_seconds': 1.5},
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -370,7 +846,72 @@ final operationCalls = <String, OperationCall>{
         .personalV1(PersonalHoroscopeRequestV1.fromJson(<String, dynamic>{
       'birth': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'timezone': 'x',
+          'locale': 'x',
+          'date_resolved': 'x',
+          'orb_policy': 'x'
+        },
+        'cache': <String, dynamic>{'hit': true, 'ttl_seconds': 1.5},
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{'dimension': 'x', 'reason': 'x'}
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x',
+        'personal': <String, dynamic>{
+          'transits_top': <dynamic>[
+            <String, dynamic>{
+              'transit_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'natal_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'aspect': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'orb_deg': 1.5,
+              'score': 1.5,
+              'is_applying': true
+            }
+          ],
+          'focus_areas': <dynamic>['x'],
+          'confidence_score': 1.5
+        }
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -380,7 +921,59 @@ final operationCalls = <String, OperationCall>{
     query: <String>['sign'],
     body: null,
     call: (client) => client.horoscope.daily.signV1(sign: 'x'),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'timezone': 'x',
+          'lang': 'x',
+          'locale': 'x',
+          'date_resolved': 'x',
+          'orb_policy': 'x'
+        },
+        'cache': <String, dynamic>{'hit': true, 'ttl_seconds': 1.5},
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{'dimension': 'x', 'reason': 'x'}
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -401,14 +994,19 @@ final operationCalls = <String, OperationCall>{
         <String, dynamic>{
           'timestamp': 'x',
           'phase': <String, dynamic>{
-            'name': 'x',
+            'name': 'New Moon',
             'phase_angle_deg': 1.5,
             'illumination': 1.5,
             'age_days': 1.5,
             'distance_km': 1.5,
             'is_waxing': true
           },
-          'next_phases': <String, dynamic>{},
+          'next_phases': <String, dynamic>{
+            'new_moon': '2026-01-01T12:00:00Z',
+            'first_quarter': '2026-01-01T12:00:00Z',
+            'full_moon': '2026-01-01T12:00:00Z',
+            'last_quarter': '2026-01-01T12:00:00Z'
+          },
           'calendar_date': 'x'
         }
       ]
@@ -425,14 +1023,19 @@ final operationCalls = <String, OperationCall>{
     response: <String, dynamic>{
       'timestamp': 'x',
       'phase': <String, dynamic>{
-        'name': 'x',
+        'name': 'New Moon',
         'phase_angle_deg': 1.5,
         'illumination': 1.5,
         'age_days': 1.5,
         'distance_km': 1.5,
         'is_waxing': true
       },
-      'next_phases': <String, dynamic>{}
+      'next_phases': <String, dynamic>{
+        'new_moon': '2026-01-01T12:00:00Z',
+        'first_quarter': '2026-01-01T12:00:00Z',
+        'full_moon': '2026-01-01T12:00:00Z',
+        'last_quarter': '2026-01-01T12:00:00Z'
+      }
     },
     contentType: 'application/json',
     kind: 'json',
@@ -455,9 +1058,9 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.natal.chart(ExperimentalNatalChartRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_composite': OperationCall(
     method: 'POST',
@@ -472,9 +1075,9 @@ final operationCalls = <String, OperationCall>{
       'person_a': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'person_b': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_progressions': OperationCall(
     method: 'POST',
@@ -488,9 +1091,9 @@ final operationCalls = <String, OperationCall>{
             .fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_secondary_progressions': OperationCall(
     method: 'POST',
@@ -504,9 +1107,9 @@ final operationCalls = <String, OperationCall>{
             .fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_solar_return': OperationCall(
     method: 'POST',
@@ -521,9 +1124,9 @@ final operationCalls = <String, OperationCall>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'solar_return_year': 1
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_synastry': OperationCall(
     method: 'POST',
@@ -538,9 +1141,9 @@ final operationCalls = <String, OperationCall>{
       'person_a': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'person_b': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_chart_transits': OperationCall(
     method: 'POST',
@@ -553,9 +1156,9 @@ final operationCalls = <String, OperationCall>{
         ExperimentalTransitChartRequest.fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_experimental_solar_return': OperationCall(
     method: 'POST',
@@ -570,9 +1173,9 @@ final operationCalls = <String, OperationCall>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'solar_return_year': 1
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_experimental_transits': OperationCall(
     method: 'POST',
@@ -585,9 +1188,9 @@ final operationCalls = <String, OperationCall>{
         .transits(ExperimentalTransitChartRequest.fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
   ),
   'v1_natal_report_credits': OperationCall(
     method: 'GET',
@@ -595,7 +1198,12 @@ final operationCalls = <String, OperationCall>{
     query: <String>[],
     body: null,
     call: (client) => client.natal.reportCredits(),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'user_id': 'x',
+      'report_credits_remaining': 1,
+      'auto_recharge_enabled': true,
+      'auto_recharge_threshold': 1
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -605,9 +1213,9 @@ final operationCalls = <String, OperationCall>{
     query: <String>[],
     body: null,
     call: (client) => client.natal.report(jobId: 'p 1'),
-    response: <String, dynamic>{},
+    response: <dynamic>[137, 80, 78, 71],
     contentType: 'application/json',
-    kind: 'json',
+    kind: 'content',
   ),
   'v1_numerology_alphabets': OperationCall(
     method: 'GET',
@@ -850,7 +1458,50 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{},
     call: (client) =>
         client.space.chart(SpaceChartRequest.fromJson(<String, dynamic>{})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'site': <String, dynamic>{
+        'key': 'x',
+        'name': 'x',
+        'world': 'x',
+        'lon': 1.5,
+        'lat': 1.5
+      },
+      'instant': <String, dynamic>{
+        'jd_ut': 1.5,
+        'jd_tt': 1.5,
+        'utc': 'x',
+        'time_basis': 'x'
+      },
+      'zodiac': 'x',
+      'house_system': 'x',
+      'planets': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'lon': 1.5,
+          'sign': 'x',
+          'sign_degree': 1.5,
+          'lat': 1.5,
+          'distance_au': 1.5,
+          'speed': 1.5,
+          'retrograde': true,
+          'house': 1
+        }
+      ],
+      'houses': <String, dynamic>{
+        'cusps': <dynamic>[
+          <String, dynamic>{
+            'house': 1,
+            'lon': 1.5,
+            'sign': 'x',
+            'sign_degree': 1.5
+          }
+        ],
+        'asc': <String, dynamic>{'lon': 1.5, 'sign': 'x', 'sign_degree': 1.5},
+        'mc': <String, dynamic>{'lon': 1.5, 'sign': 'x', 'sign_degree': 1.5},
+        'obliquity': 1.5
+      },
+      'engine': <String, dynamic>{'name': 'x', 'extension': 'x'}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -861,9 +1512,9 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{},
     call: (client) => client.space
         .chartSvg(SpaceChartSvgRequest.fromJson(<String, dynamic>{})),
-    response: <String, dynamic>{},
-    contentType: 'application/json',
-    kind: 'json',
+    response: 'text body',
+    contentType: 'image/svg+xml',
+    kind: 'text',
   ),
   'v1_transits_calculate': OperationCall(
     method: 'POST',
@@ -878,7 +1529,88 @@ final operationCalls = <String, OperationCall>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'current_city': 'x'
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'mode': 'x',
+      'transit_date': 'x',
+      'transit_planets': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'name': 'x',
+          'sign': 'x',
+          'pos': 1.5,
+          'abs_pos': 1.5,
+          'house': 1,
+          'retrograde': true,
+          'speed': 1.5
+        }
+      ],
+      'natal_planets': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'name': 'x',
+          'sign': 'x',
+          'sign_id': 'x',
+          'pos': 1.5,
+          'abs_pos': 1.5,
+          'retrograde': true
+        }
+      ],
+      'natal': <String, dynamic>{
+        'julian_day': 1.5,
+        'house_system': 'x',
+        'zodiac_type': 'x'
+      },
+      'aspects': <dynamic>[
+        <String, dynamic>{
+          'p1': 'x',
+          'p2': 'x',
+          'between': <String, dynamic>{'natal': 'x', 'transit': 'x'},
+          'type': 'x',
+          'orb': 1.5,
+          'deg': 1.5,
+          'is_major': true,
+          'is_applying': true
+        }
+      ],
+      'aspects_summary': <String, dynamic>{
+        'total': 1,
+        'major': 1,
+        'minor': 1,
+        'by_type': <String, dynamic>{
+          'opposition': 1,
+          'square': 1,
+          'conjunction': 1,
+          'sextile': 1,
+          'trine': 1
+        },
+        'exact': 1,
+        'applying': 1,
+        'separating': 1
+      },
+      'interpretation': <String, dynamic>{
+        'metadata': <String, dynamic>{
+          'key_count': 1,
+          'found_count': 1,
+          'missing_keys': <dynamic>['x']
+        },
+        'sections': <String, dynamic>{
+          'core_self': <dynamic>[<String, dynamic>{}],
+          'mind': <dynamic>[<String, dynamic>{}],
+          'love_relating': <dynamic>[<String, dynamic>{}],
+          'work_path': <dynamic>[<String, dynamic>{}],
+          'social_collective': <dynamic>[<String, dynamic>{}],
+          'karmic_healing': <dynamic>[<String, dynamic>{}]
+        },
+        'index': <String, dynamic>{
+          'placements': <dynamic>[
+            <String, dynamic>{'planet': 'x', 'key': 'x', 'type': 'x'}
+          ],
+          'aspects': <dynamic>[
+            <String, dynamic>{'p1': 'x', 'p2': 'x', 'type': 'x', 'key': 'x'}
+          ]
+        }
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -897,7 +1629,12 @@ final operationCalls = <String, OperationCall>{
         <String, dynamic>{'endpoint': 'chart', 'payload': <String, dynamic>{}}
       ]
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'count': 1,
+      'items': <dynamic>[
+        <String, dynamic>{'endpoint': 'x', 'success': true, 'status_code': 1}
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -920,7 +1657,68 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'ayanamsha': 'x',
+      'timezone_used': 'x',
+      'house_system': 'x',
+      'node_type': 'x',
+      'ascendant': <String, dynamic>{
+        'degree': 1.5,
+        'sign': 'x',
+        'nakshatra': <String, dynamic>{
+          'id': 1,
+          'name': 'x',
+          'pada': 1,
+          'lord': 'x'
+        }
+      },
+      'planets': <dynamic>[
+        <String, dynamic>{
+          'name': 'x',
+          'absolute_degree': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_in_sign': 1.5,
+          'house': 1,
+          'is_retrograde': true,
+          'nakshatra': 'x',
+          'nakshatra_id': 1,
+          'pada': 1,
+          'nakshatra_lord': 'x',
+          'vargas': <String, dynamic>{}
+        }
+      ],
+      'houses': <dynamic>[
+        <String, dynamic>{
+          'house': 1,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_cusp': 1.5
+        }
+      ],
+      'vimshottari_dasha': <dynamic>[
+        <String, dynamic>{
+          'level': 'x',
+          'lord': 'x',
+          'start': 'x',
+          'end': 'x',
+          'duration_years': 1.5
+        }
+      ],
+      'sade_sati': <String, dynamic>{
+        'active': true,
+        'description': 'x',
+        'reference_date': 'x',
+        'timezone': 'x',
+        'moon_sign': 'x',
+        'moon_sign_id': 1,
+        'saturn_sign': 'x',
+        'saturn_sign_id': 1,
+        'saturn_degree_in_sign': 1.5,
+        'saturn_absolute_degree': 1.5,
+        'saturn_is_retrograde': true
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -943,7 +1741,44 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'ayanamsha': 'x',
+      'timezone_used': 'x',
+      'ascendant': <String, dynamic>{
+        'degree': 1.5,
+        'sign': 'x',
+        'nakshatra': <String, dynamic>{
+          'id': 1,
+          'name': 'x',
+          'pada': 1,
+          'lord': 'x'
+        }
+      },
+      'planets': <dynamic>[
+        <String, dynamic>{
+          'name': 'x',
+          'absolute_degree': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_in_sign': 1.5,
+          'house': 1,
+          'is_retrograde': true,
+          'nakshatra': 'x',
+          'nakshatra_id': 1,
+          'pada': 1,
+          'nakshatra_lord': 'x',
+          'vargas': <String, dynamic>{}
+        }
+      ],
+      'houses': <dynamic>[
+        <String, dynamic>{
+          'house': 1,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_cusp': 1.5
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -964,7 +1799,13 @@ final operationCalls = <String, OperationCall>{
       'person2_moon_nakshatra': 1,
       'person2_moon_sign': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'scores': <String, dynamic>{},
+      'total_score': 1.5,
+      'max_score': 1.5,
+      'percentage': 1.5,
+      'recommendation': 'x'
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -987,7 +1828,18 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'moon_nakshatra': 'x',
+      'vimshottari_dasha': <dynamic>[
+        <String, dynamic>{
+          'level': 'x',
+          'lord': 'x',
+          'start': 'x',
+          'end': 'x',
+          'duration_years': 1.5
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1241,7 +2093,15 @@ final operationCalls = <String, OperationCall>{
         'minute': 1
       }
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'scores': <String, dynamic>{},
+      'total_score': 1.5,
+      'max_score': 1.5,
+      'percentage': 1.5,
+      'recommendation': 'x',
+      'p1_details': <String, dynamic>{'moon_sign': 'x', 'moon_nakshatra': 'x'},
+      'p2_details': <String, dynamic>{'moon_sign': 'x', 'moon_nakshatra': 'x'}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1252,7 +2112,19 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.vedic.panchangV1(PanchangRequestV1.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'tithi': <String, dynamic>{'number': 1, 'name': 'x', 'paksha': 'x'},
+      'nakshatra': <String, dynamic>{
+        'id': 1,
+        'name': 'x',
+        'pada': 1,
+        'lord': 'x'
+      },
+      'yoga': <String, dynamic>{'number': 1, 'name': 'x'},
+      'karana': <String, dynamic>{'number': 1, 'name': 'x'},
+      'weekday': 'x',
+      'rahu_kalam': <String, dynamic>{'start': 'x', 'end': 'x'}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1275,7 +2147,22 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'shadbala': <String, dynamic>{},
+      'ashtakavarga': <String, dynamic>{
+        'sarvashtakavarga': <dynamic>[1],
+        'bhinnashtakavarga': <String, dynamic>{
+          'Sun': <dynamic>[1],
+          'Moon': <dynamic>[1],
+          'Mars': <dynamic>[1],
+          'Mercury': <dynamic>[1],
+          'Jupiter': <dynamic>[1],
+          'Venus': <dynamic>[1],
+          'Saturn': <dynamic>[1]
+        },
+        'total_points': 1.5
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1367,7 +2254,7 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{'vargas': <String, dynamic>{}},
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1390,7 +2277,29 @@ final operationCalls = <String, OperationCall>{
       'hour': 1,
       'minute': 1
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'yogas': <dynamic>[
+        <String, dynamic>{
+          'name': 'x',
+          'type': 'x',
+          'present': true,
+          'description': 'x'
+        }
+      ],
+      'sade_sati': <String, dynamic>{
+        'active': true,
+        'description': 'x',
+        'reference_date': 'x',
+        'timezone': 'x',
+        'moon_sign': 'x',
+        'moon_sign_id': 1,
+        'saturn_sign': 'x',
+        'saturn_sign_id': 1,
+        'saturn_degree_in_sign': 1.5,
+        'saturn_absolute_degree': 1.5,
+        'saturn_is_retrograde': true
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1407,7 +2316,267 @@ final operationCalls = <String, OperationCall>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'city': 'x'
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'mode': 'x',
+        'bodies': <dynamic>['x'],
+        'angles': <dynamic>['x'],
+        'timezone': 'x'
+      },
+      'warnings': <dynamic>['x'],
+      'city': <String, dynamic>{
+        'name': 'x',
+        'country': 'x',
+        'state': 'x',
+        'lat': 1.5,
+        'lng': 1.5,
+        'timezone': 'x',
+        'population': 1
+      },
+      'overall_score': 1.5,
+      'focus_scores': <String, dynamic>{
+        'career': <String, dynamic>{
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ]
+        },
+        'romance': <String, dynamic>{
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ]
+        },
+        'home': <String, dynamic>{
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ]
+        },
+        'health': <String, dynamic>{
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ]
+        },
+        'spiritual': <String, dynamic>{
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ]
+        }
+      },
+      'city_visual_explanation': <String, dynamic>{
+        'primary_lines': <dynamic>[
+          <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5,
+            'line_id': 'x',
+            'is_close': true,
+            'visual_strength': 'x',
+            'source_focuses': <dynamic>['x']
+          }
+        ],
+        'nearest_lines': <dynamic>[
+          <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5,
+            'line_id': 'x',
+            'is_close': true,
+            'visual_strength': 'x',
+            'source_focuses': <dynamic>['x']
+          }
+        ],
+        'primary_parans': <dynamic>[
+          <String, dynamic>{
+            'id': 'x',
+            'body_a': 'x',
+            'event_a': 'x',
+            'body_b': 'x',
+            'event_b': 'x',
+            'distance_km': 1.5,
+            'is_close': true,
+            'visual_strength': 'x',
+            'source_focuses': <dynamic>['x']
+          }
+        ],
+        'relevant_crossings': <dynamic>[<String, dynamic>{}],
+        'map_line_ids': <dynamic>['x'],
+        'explanation_mode': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1422,7 +2591,113 @@ final operationCalls = <String, OperationCall>{
         .lines(AstrocartographyLinesRequest.fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'mode': 'x',
+        'bodies': <dynamic>['x'],
+        'angles': <dynamic>['x'],
+        'timezone': 'x',
+        'geometry_format': 'x',
+        'coordinate_reference_system': 'x',
+        'coordinate_order': 'x',
+        'sample_step_degrees': 1.5,
+        'line_sample_step_degrees': 1.5,
+        'crossing_count': 1,
+        'chart_family_count': 1
+      },
+      'warnings': <dynamic>['x'],
+      'lines': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'body': 'x',
+          'angle': 'x',
+          '_kind': 'x',
+          'geometry': <String, dynamic>{
+            'type': 'x',
+            'coordinates': <dynamic>[
+              <dynamic>[<String, dynamic>{}]
+            ]
+          },
+          'line_family': 'x',
+          'geometry_scope': 'x',
+          'endpoint_behavior': 'x',
+          'complete_geometry': true,
+          'world_wrapped': true,
+          'segment_count': 1,
+          'lat_range': <String, dynamic>{'min': 1.5, 'max': 1.5},
+          'lng_range': <String, dynamic>{'min': 1.5, 'max': 1.5}
+        }
+      ],
+      'chart_families': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'body': 'x',
+          'kind': 'x',
+          'angles': <dynamic>['x'],
+          'member_line_ids': <dynamic>['x'],
+          'geometry': <String, dynamic>{
+            'type': 'x',
+            'coordinates': <dynamic>[
+              <dynamic>[<String, dynamic>{}]
+            ]
+          },
+          'line_family': 'x',
+          'geometry_scope': 'x',
+          'endpoint_behavior': 'x',
+          'complete_geometry': true,
+          'world_wrapped': true,
+          'segment_count': 1,
+          'lat_range': <String, dynamic>{'min': 1.5, 'max': 1.5},
+          'lng_range': <String, dynamic>{'min': 1.5, 'max': 1.5}
+        }
+      ],
+      'crossings': <dynamic>[
+        <String, dynamic>{
+          'lat': 1.5,
+          'lng': 1.5,
+          'lines': <dynamic>[
+            <String, dynamic>{'id': 'x', 'body': 'x', 'angle': 'x'}
+          ],
+          'geometry': <String, dynamic>{
+            'type': 'x',
+            'coordinates': <dynamic>[1.5]
+          },
+          'nearest_city': <String, dynamic>{
+            'name': 'x',
+            'country': 'x',
+            'state': 'x',
+            'lat': 1.5,
+            'lng': 1.5,
+            'timezone': 'x',
+            'population': 1,
+            'distance_km': 1.5
+          },
+          'quality': <String, dynamic>{
+            'overall_score': 1.5,
+            'strongest_focus': 'x',
+            'strongest_focus_score': 1.5,
+            'secondary_focus': 'x',
+            'secondary_focus_score': 1.5,
+            'polarity': 'x',
+            'match_tier': 'x',
+            'focus_scores': <String, dynamic>{
+              'career': 1.5,
+              'health': 1.5,
+              'home': 1.5,
+              'romance': 1.5,
+              'spiritual': 1.5
+            }
+          },
+          'strongest_focus': 'x',
+          'secondary_focus': 'x',
+          'polarity': 'x',
+          'interpretation_short': 'x',
+          'interpretation_caution': 'x',
+          'benefit_keywords': <dynamic>['x'],
+          'risk_keywords': <dynamic>['x']
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1437,7 +2712,60 @@ final operationCalls = <String, OperationCall>{
         .parans(AstrocartographyParansRequest.fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'mode': 'x',
+        'bodies': <dynamic>['x'],
+        'events': <dynamic>['x'],
+        'timezone': 'x',
+        'paran_orb_deg': 1.5,
+        'paran_tail_deg': 1.5,
+        'count': 1
+      },
+      'warnings': <dynamic>['x'],
+      'parans': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'body_a': 'x',
+          'event_a': 'x',
+          'body_b': 'x',
+          'event_b': 'x',
+          'latitude': 1.5,
+          'orb_deg': 1.5,
+          'kind': 'x',
+          'geometry': <String, dynamic>{
+            'center_lat': 1.5,
+            'north_lat': 1.5,
+            'south_lat': 1.5,
+            'segments': <dynamic>[
+              <dynamic>[
+                <String, dynamic>{'lat': 1.5, 'lng': 1.5}
+              ]
+            ]
+          },
+          'nearest_cities': <dynamic>[
+            <String, dynamic>{
+              'name': 'x',
+              'country': 'x',
+              'state': 'x',
+              'lat': 1.5,
+              'lng': 1.5,
+              'timezone': 'x',
+              'population': 1,
+              'distance_km': 1.5
+            }
+          ],
+          'strength': 1.5,
+          'strongest_focus': 'x',
+          'secondary_focus': 'x',
+          'polarity': 'x',
+          'interpretation_short': 'x',
+          'interpretation_caution': 'x',
+          'benefit_keywords': <dynamic>['x'],
+          'risk_keywords': <dynamic>['x']
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1452,7 +2780,116 @@ final operationCalls = <String, OperationCall>{
         AstrocartographyRecommendationsRequest.fromJson(<String, dynamic>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'focus': 'x',
+        'mode': 'x',
+        'country_scope': 'x',
+        'bodies': <dynamic>['x'],
+        'angles': <dynamic>['x'],
+        'timezone': 'x',
+        'candidate_count': 1,
+        'scored_count': 1,
+        'signal_strength': 'x',
+        'confidence': 'x',
+        'match_tier': 'x',
+        'no_strong_matches': true
+      },
+      'warnings': <dynamic>['x'],
+      'results': <dynamic>[
+        <String, dynamic>{
+          'city': <String, dynamic>{
+            'name': 'x',
+            'country': 'x',
+            'lat': 1.5,
+            'lng': 1.5,
+            'timezone': 'x',
+            'population': 1
+          },
+          'score': 1.5,
+          'summary': 'x',
+          'top_factors': <dynamic>[
+            <String, dynamic>{
+              'body': 'x',
+              'angle': 'x',
+              'distance_km': 1.5,
+              'weight': 1.5,
+              'score': 1.5
+            }
+          ],
+          'nearest_favorable_distance_km': 1.5,
+          'nearest_challenging_distance_km': 1.5,
+          'nearest_favorable_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'nearest_challenging_line': <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'distance_km': 1.5
+          },
+          'line_score': 1.5,
+          'paran_score': 1.5,
+          'relocation_score': 1.5,
+          'top_parans': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'body_a': 'x',
+              'event_a': 'x',
+              'body_b': 'x',
+              'event_b': 'x',
+              'latitude': 1.5,
+              'distance_km': 1.5,
+              'score': 1.5
+            }
+          ],
+          'rank': 1,
+          'city_visual_explanation': <String, dynamic>{
+            'primary_lines': <dynamic>[
+              <String, dynamic>{
+                'body': 'x',
+                'angle': 'x',
+                'distance_km': 1.5,
+                'line_id': 'x',
+                'is_close': true,
+                'visual_strength': 'x',
+                'source_focuses': <dynamic>[]
+              }
+            ],
+            'nearest_lines': <dynamic>[
+              <String, dynamic>{
+                'body': 'x',
+                'angle': 'x',
+                'distance_km': 1.5,
+                'line_id': 'x',
+                'is_close': true,
+                'visual_strength': 'x',
+                'source_focuses': <dynamic>[]
+              }
+            ],
+            'primary_parans': <dynamic>[
+              <String, dynamic>{
+                'id': 'x',
+                'body_a': 'x',
+                'event_a': 'x',
+                'body_b': 'x',
+                'event_b': 'x',
+                'distance_km': 1.5,
+                'is_close': true,
+                'visual_strength': 'x',
+                'source_focuses': <dynamic>[]
+              }
+            ],
+            'relevant_crossings': <dynamic>[<String, dynamic>{}],
+            'map_line_ids': <dynamic>['x'],
+            'explanation_mode': 'x'
+          },
+          'signal_strength': 'x',
+          'match_tier': 'x'
+        }
+      ]
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1469,7 +2906,122 @@ final operationCalls = <String, OperationCall>{
       'natal': <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
       'city': 'x'
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'mode': 'x',
+        'timezone': 'x',
+        'house_system': 'x'
+      },
+      'warnings': <dynamic>['x'],
+      'city': <String, dynamic>{
+        'name': 'x',
+        'country': 'x',
+        'state': 'x',
+        'lat': 1.5,
+        'lng': 1.5,
+        'timezone': 'x',
+        'population': 1
+      },
+      'relocation_summary': <String, dynamic>{
+        'resolved_timezone': 'x',
+        'angles': <String, dynamic>{
+          'asc': 1.5,
+          'mc': 1.5,
+          'ic': 1.5,
+          'dc': 1.5
+        },
+        'angles_details': <String, dynamic>{},
+        'angular_planets': <dynamic>[
+          <String, dynamic>{
+            'body': 'x',
+            'angle': 'x',
+            'orb_deg': 1.5,
+            'house': 1
+          }
+        ],
+        'dominant_themes': <dynamic>['x'],
+        'summary_short': 'x',
+        'summary_caution': 'x'
+      },
+      'chart': <String, dynamic>{
+        'subject': <String, dynamic>{
+          'name': 'x',
+          'datetime': 'x',
+          'location': <String, dynamic>{
+            'city': 'x',
+            'lat': 1.5,
+            'lng': 1.5,
+            'timezone': 'x'
+          },
+          'settings': <String, dynamic>{
+            'house_system': 'x',
+            'julian_day': 1.5,
+            'julian_day_tt': 1.5,
+            'delta_t_days': 1.5,
+            'delta_t_seconds': 1.5,
+            'zodiac_type': 'x',
+            'time_known': true
+          }
+        },
+        'planets': <dynamic>[
+          <String, dynamic>{
+            'id': 'x',
+            'name': 'x',
+            'sign': 'x',
+            'sign_id': 'x',
+            'pos': 1.5,
+            'abs_pos': 1.5,
+            'retrograde': true,
+            'house': 1
+          }
+        ],
+        'aspects': <dynamic>[
+          <String, dynamic>{
+            'p1': 'x',
+            'p2': 'x',
+            'type': 'x',
+            'orb': 1.5,
+            'deg': 1.5,
+            'is_major': true,
+            'is_applying': true
+          }
+        ],
+        'aspects_summary': <String, dynamic>{
+          'total': 1,
+          'major': 1,
+          'minor': 1,
+          'by_type': <String, dynamic>{
+            'square': 1,
+            'trine': 1,
+            'sextile': 1,
+            'conjunction': 1
+          }
+        },
+        'confidence': <String, dynamic>{
+          'houses': 'x',
+          'angles': 'x',
+          'overall': 'x'
+        },
+        'houses': <dynamic>[
+          <String, dynamic>{
+            'house': 1,
+            'name': 'x',
+            'sign': 'x',
+            'sign_id': 'x',
+            'pos': 1.5,
+            'abs_pos': 1.5
+          }
+        ],
+        'angles': <String, dynamic>{
+          'asc': 1.5,
+          'mc': 1.5,
+          'ic': 1.5,
+          'dc': 1.5,
+          'vertex': 1.5
+        },
+        'angles_details': <String, dynamic>{}
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -1932,7 +3484,36 @@ final operationCalls = <String, OperationCall>{
       },
       'converse_secondary_progression': <String, dynamic>{'target_date': 'x'}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'system': 'secondary',
+        'zodiac_type': 'tropical',
+        'house_system': 'x',
+        'calculation_method': 'x',
+        'target_date': 'x',
+        'target_datetime': 'x',
+        'orb_deg': 1.5,
+        'generated_at': 'x'
+      },
+      'input': <String, dynamic>{
+        'birth_datetime': 'x',
+        'birth_location': <String, dynamic>{},
+        'include_angles': true,
+        'include_houses': true,
+        'include_aspects': true,
+        'include_speed': true,
+        'include_dignity': true,
+        'include_minor_aspects': true,
+        'include_stelliums': true,
+        'include_dominants': true,
+        'include_timeline': true
+      },
+      'progression_basis': <String, dynamic>{
+        'age_years_decimal': 1.5,
+        'natal_datetime_utc': 'x'
+      },
+      'progressed_chart': <String, dynamic>{'points': <String, dynamic>{}}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -2079,7 +3660,36 @@ final operationCalls = <String, OperationCall>{
       },
       'quaternary_progression': <String, dynamic>{'target_date': 'x'}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'system': 'secondary',
+        'zodiac_type': 'tropical',
+        'house_system': 'x',
+        'calculation_method': 'x',
+        'target_date': 'x',
+        'target_datetime': 'x',
+        'orb_deg': 1.5,
+        'generated_at': 'x'
+      },
+      'input': <String, dynamic>{
+        'birth_datetime': 'x',
+        'birth_location': <String, dynamic>{},
+        'include_angles': true,
+        'include_houses': true,
+        'include_aspects': true,
+        'include_speed': true,
+        'include_dignity': true,
+        'include_minor_aspects': true,
+        'include_stelliums': true,
+        'include_dominants': true,
+        'include_timeline': true
+      },
+      'progression_basis': <String, dynamic>{
+        'age_years_decimal': 1.5,
+        'natal_datetime_utc': 'x'
+      },
+      'progressed_chart': <String, dynamic>{'points': <String, dynamic>{}}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -2225,7 +3835,36 @@ final operationCalls = <String, OperationCall>{
       },
       'quotidian_progression': <String, dynamic>{'target_date': 'x'}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'system': 'secondary',
+        'zodiac_type': 'tropical',
+        'house_system': 'x',
+        'calculation_method': 'x',
+        'target_date': 'x',
+        'target_datetime': 'x',
+        'orb_deg': 1.5,
+        'generated_at': 'x'
+      },
+      'input': <String, dynamic>{
+        'birth_datetime': 'x',
+        'birth_location': <String, dynamic>{},
+        'include_angles': true,
+        'include_houses': true,
+        'include_aspects': true,
+        'include_speed': true,
+        'include_dignity': true,
+        'include_minor_aspects': true,
+        'include_stelliums': true,
+        'include_dominants': true,
+        'include_timeline': true
+      },
+      'progression_basis': <String, dynamic>{
+        'age_years_decimal': 1.5,
+        'natal_datetime_utc': 'x'
+      },
+      'progressed_chart': <String, dynamic>{'points': <String, dynamic>{}}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -2371,7 +4010,34 @@ final operationCalls = <String, OperationCall>{
       },
       'secondary_progression': <String, dynamic>{'target_date': 'x'}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'zodiac_type': 'tropical',
+        'house_system': 'x',
+        'target_date': 'x',
+        'target_datetime': 'x',
+        'orb_deg': 1.5,
+        'generated_at': 'x'
+      },
+      'input': <String, dynamic>{
+        'birth_datetime': 'x',
+        'birth_location': <String, dynamic>{},
+        'include_angles': true,
+        'include_houses': true,
+        'include_aspects': true,
+        'include_speed': true,
+        'include_dignity': true,
+        'include_minor_aspects': true,
+        'include_stelliums': true,
+        'include_dominants': true,
+        'include_timeline': true
+      },
+      'progression_basis': <String, dynamic>{
+        'age_years_decimal': 1.5,
+        'natal_datetime_utc': 'x'
+      },
+      'progressed_chart': <String, dynamic>{'points': <String, dynamic>{}}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -2517,7 +4183,36 @@ final operationCalls = <String, OperationCall>{
       },
       'tertiary_progression': <String, dynamic>{'target_date': 'x'}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'system': 'secondary',
+        'zodiac_type': 'tropical',
+        'house_system': 'x',
+        'calculation_method': 'x',
+        'target_date': 'x',
+        'target_datetime': 'x',
+        'orb_deg': 1.5,
+        'generated_at': 'x'
+      },
+      'input': <String, dynamic>{
+        'birth_datetime': 'x',
+        'birth_location': <String, dynamic>{},
+        'include_angles': true,
+        'include_houses': true,
+        'include_aspects': true,
+        'include_speed': true,
+        'include_dignity': true,
+        'include_minor_aspects': true,
+        'include_stelliums': true,
+        'include_dominants': true,
+        'include_timeline': true
+      },
+      'progression_basis': <String, dynamic>{
+        'age_years_decimal': 1.5,
+        'natal_datetime_utc': 'x'
+      },
+      'progressed_chart': <String, dynamic>{'points': <String, dynamic>{}}
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -2715,7 +4410,7 @@ final operationCalls = <String, OperationCall>{
     response: <String, dynamic>{
       'point': 'x',
       'sign': 'x',
-      'sign_id': 'x',
+      'sign_id': 'aries',
       'degree': 1.5,
       'abs_pos': 1.5,
       'house': 1
@@ -2733,7 +4428,7 @@ final operationCalls = <String, OperationCall>{
     response: <String, dynamic>{
       'point': 'x',
       'sign': 'x',
-      'sign_id': 'x',
+      'sign_id': 'aries',
       'degree': 1.5,
       'abs_pos': 1.5,
       'house': 1
@@ -2751,7 +4446,7 @@ final operationCalls = <String, OperationCall>{
     response: <String, dynamic>{
       'point': 'x',
       'sign': 'x',
-      'sign_id': 'x',
+      'sign_id': 'aries',
       'degree': 1.5,
       'abs_pos': 1.5,
       'house': 1
@@ -2769,7 +4464,7 @@ final operationCalls = <String, OperationCall>{
     response: <String, dynamic>{
       'point': 'x',
       'sign': 'x',
-      'sign_id': 'x',
+      'sign_id': 'aries',
       'degree': 1.5,
       'abs_pos': 1.5,
       'house': 1
@@ -3418,7 +5113,83 @@ final operationCalls = <String, OperationCall>{
         .personalV2(PersonalHoroscopeRequestV2.fromJson(<String, dynamic>{
       'birth': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{'date_resolved': 'x', 'version': 'x'},
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{
+            'dimension': 'x',
+            'type': 'x',
+            'reason': <String, dynamic>{'main': 'x'},
+            'drivers': <dynamic>[
+              <String, dynamic>{'type': 'x', 'key': 'x'}
+            ]
+          }
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x',
+        'personal': <String, dynamic>{
+          'transits_top': <dynamic>[
+            <String, dynamic>{
+              'transit_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'natal_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'aspect': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'orb_deg': 1.5,
+              'score': 1.5,
+              'is_applying': true
+            }
+          ],
+          'focus_areas': <dynamic>['x'],
+          'confidence_score': 1.5
+        },
+        'scores_meta': <String, dynamic>{
+          'overall_method': 'x',
+          'weights': <String, dynamic>{
+            'love': 1.5,
+            'career': 1.5,
+            'money': 1.5,
+            'health': 1.5
+          },
+          'rounding': 'x'
+        }
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -3428,7 +5199,64 @@ final operationCalls = <String, OperationCall>{
     query: <String>['sign'],
     body: null,
     call: (client) => client.horoscope.daily.signV2(sign: 'x'),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'date_resolved': 'x',
+          'version': 'x',
+          'lang': 'x',
+          'locale': 'x'
+        },
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{
+            'dimension': 'x',
+            'type': 'x',
+            'reason': <String, dynamic>{'main': 'x'},
+            'drivers': <dynamic>[
+              <String, dynamic>{'type': 'x', 'key': 'x'}
+            ]
+          }
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -5930,7 +7758,154 @@ final operationCalls = <String, OperationCall>{
         .personal(PersonalHoroscopeRequestV3.fromJson(<String, dynamic>{
       'birth': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'date_resolved': 'x',
+          'version': 'x',
+          'include_interpretation_blocks': true
+        },
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{
+            'dimension': 'x',
+            'type': 'x',
+            'reason': <String, dynamic>{'main': 'x'},
+            'drivers': <dynamic>[
+              <String, dynamic>{'type': 'x', 'key': 'x'}
+            ]
+          }
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'theme': 'x',
+          'keywords': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x',
+        'personal': <String, dynamic>{
+          'transits_top': <dynamic>[
+            <String, dynamic>{
+              'transit_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'natal_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'aspect': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'label': 'x',
+              'score': 1.5
+            }
+          ],
+          'focus_areas': <dynamic>['x'],
+          'confidence_score': 1.5,
+          'day_context': <String, dynamic>{
+            'active_windows': <dynamic>[],
+            'exact_hits': <dynamic>[],
+            'next_shift': <String, dynamic>{
+              'timestamp': 'x',
+              'label': 'x',
+              'type': 'x'
+            },
+            'dominant_topics': <dynamic>[],
+            'supportive_vs_challenging': <String, dynamic>{
+              'supportive': 1,
+              'challenging': 1
+            }
+          },
+          'active_windows': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'label': 'x',
+              'category': 'x',
+              'transit_planet': 'x',
+              'natal_point': 'x',
+              'aspect_type': 'x',
+              'pass_type': 'x',
+              'start': 'x',
+              'end': 'x',
+              'exact_hits': <dynamic>[],
+              'lookup_key': 'x',
+              'has_interpretation_block': true
+            }
+          ],
+          'exact_hits': <dynamic>[
+            <String, dynamic>{
+              'timestamp': 'x',
+              'label': 'x',
+              'category': 'x',
+              'aspect_type': 'x',
+              'transit_planet': 'x',
+              'natal_point': 'x',
+              'lookup_key': 'x',
+              'has_interpretation_block': true
+            }
+          ],
+          'next_shift': <String, dynamic>{
+            'timestamp': 'x',
+            'label': 'x',
+            'type': 'x'
+          },
+          'dominant_topics': <dynamic>[
+            <String, dynamic>{
+              'title': 'x',
+              'category': 'x',
+              'focus_type': 'x',
+              'score': 1.5,
+              'peak_datetime': 'x'
+            }
+          ],
+          'supportive_vs_challenging': <String, dynamic>{
+            'supportive': 1,
+            'challenging': 1
+          },
+          'insights_meta': <String, dynamic>{
+            'source': 'x',
+            'timeline_enabled': true,
+            'insights_enabled': true,
+            'interpretation_blocks_enabled': true,
+            'timeline_pass_count': 1,
+            'generated_fact_count': 1,
+            'range_start': 'x',
+            'range_end': 'x'
+          }
+        },
+        'scores_meta': <String, dynamic>{
+          'overall_method': 'x',
+          'weights': <String, dynamic>{
+            'love': 1.5,
+            'career': 1.5,
+            'money': 1.5,
+            'health': 1.5
+          },
+          'rounding': 'x'
+        }
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -5940,7 +7915,68 @@ final operationCalls = <String, OperationCall>{
     query: <String>['sign'],
     body: null,
     call: (client) => client.horoscope.daily.sign(sign: 'x'),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'date_resolved': 'x',
+          'timezone': 'x',
+          'lang': 'x',
+          'locale': 'x',
+          'type': 'x',
+          'style': 'x',
+          'version': 'x',
+          'compatibility_source': 'x'
+        },
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'date': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{
+            'dimension': 'x',
+            'type': 'x',
+            'reason': <String, dynamic>{'main': 'x'},
+            'drivers': <dynamic>[
+              <String, dynamic>{'type': 'x', 'key': 'x'}
+            ]
+          }
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x']
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x'
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -5955,7 +7991,195 @@ final operationCalls = <String, OperationCall>{
         .personal(WeeklyPersonalHoroscopeRequest.fromJson(<String, dynamic>{
       'birth': <String, dynamic>{'year': 1, 'month': 1, 'day': 1}
     })),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'meta': <String, dynamic>{
+        'request_id': 'x',
+        'generated_at': 'x',
+        'settings': <String, dynamic>{
+          'week_start': 'x',
+          'week_end': 'x',
+          'start_week_on': 'x',
+          'version': 'x',
+          'include_interpretation_blocks': true
+        },
+        'engine': <String, dynamic>{'name': 'x', 'version': 'x'}
+      },
+      'data': <String, dynamic>{
+        'sign': 'x',
+        'scores': <String, dynamic>{
+          'overall': 1,
+          'love': 1,
+          'career': 1,
+          'money': 1,
+          'health': 1
+        },
+        'score_factors': <dynamic>[
+          <String, dynamic>{
+            'dimension': 'x',
+            'type': 'x',
+            'reason': <String, dynamic>{'main': 'x'},
+            'drivers': <dynamic>[
+              <String, dynamic>{'type': 'x', 'key': 'x'}
+            ]
+          }
+        ],
+        'lucky': <String, dynamic>{
+          'color': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'number': 1,
+          'time_window': <String, dynamic>{
+            'display': 'x',
+            'start': 'x',
+            'end': 'x',
+            'tz': 'x'
+          }
+        },
+        'content': <String, dynamic>{
+          'text': 'x',
+          'theme': 'x',
+          'keywords': <dynamic>['x'],
+          'supporting_insights': <dynamic>['x'],
+          'weekly_summary': 'x'
+        },
+        'astro': <String, dynamic>{
+          'moon_sign': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'moon_phase': <String, dynamic>{'key': 'x', 'label': 'x'},
+          'highlights': <dynamic>[
+            <String, dynamic>{'type': 'x', 'key': 'x', 'label': 'x'}
+          ]
+        },
+        'sign_label': 'x',
+        'personal': <String, dynamic>{
+          'transits_top': <dynamic>[
+            <String, dynamic>{
+              'transit_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'natal_planet': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'aspect': <String, dynamic>{'key': 'x', 'label': 'x'},
+              'label': 'x',
+              'score': 1.5,
+              'event_date': 'x',
+              'active_start': 'x',
+              'active_end': 'x',
+              'exact_hits': <dynamic>[]
+            }
+          ],
+          'focus_areas': <dynamic>['x'],
+          'confidence_score': 1.5,
+          'days': <dynamic>[
+            <String, dynamic>{
+              'date': 'x',
+              'weekday': 'x',
+              'scores': <String, dynamic>{
+                'overall': 1,
+                'love': 1,
+                'career': 1,
+                'money': 1,
+                'health': 1
+              },
+              'focus_areas': <dynamic>[],
+              'transits_top': <dynamic>[],
+              'day_context': <String, dynamic>{
+                'range_start': 'x',
+                'range_end': 'x',
+                'active_windows': <dynamic>[],
+                'exact_hits': <dynamic>[],
+                'next_shift': <String, dynamic>{
+                  'timestamp': 'x',
+                  'label': 'x',
+                  'type': 'x'
+                },
+                'dominant_topics': <dynamic>[],
+                'supportive_vs_challenging': <String, dynamic>{
+                  'supportive': 1,
+                  'challenging': 1
+                }
+              }
+            }
+          ],
+          'week_context': <String, dynamic>{
+            'range_start': 'x',
+            'range_end': 'x',
+            'active_windows': <dynamic>[],
+            'exact_hits': <dynamic>[],
+            'next_shift': <String, dynamic>{
+              'timestamp': 'x',
+              'label': 'x',
+              'type': 'x'
+            },
+            'dominant_topics': <dynamic>[],
+            'supportive_vs_challenging': <String, dynamic>{
+              'supportive': 1,
+              'challenging': 1
+            }
+          },
+          'active_windows': <dynamic>[
+            <String, dynamic>{
+              'id': 'x',
+              'label': 'x',
+              'category': 'x',
+              'transit_planet': 'x',
+              'natal_point': 'x',
+              'aspect_type': 'x',
+              'pass_type': 'x',
+              'start': 'x',
+              'end': 'x',
+              'exact_hits': <dynamic>[]
+            }
+          ],
+          'exact_hits': <dynamic>[
+            <String, dynamic>{
+              'timestamp': 'x',
+              'label': 'x',
+              'category': 'x',
+              'aspect_type': 'x',
+              'transit_planet': 'x',
+              'natal_point': 'x'
+            }
+          ],
+          'next_shift': <String, dynamic>{
+            'timestamp': 'x',
+            'label': 'x',
+            'type': 'x'
+          },
+          'dominant_topics': <dynamic>[
+            <String, dynamic>{
+              'title': 'x',
+              'category': 'x',
+              'focus_type': 'x',
+              'score': 1.5,
+              'peak_datetime': 'x'
+            }
+          ],
+          'supportive_vs_challenging': <String, dynamic>{
+            'supportive': 1,
+            'challenging': 1
+          },
+          'insights_meta': <String, dynamic>{
+            'source': 'x',
+            'timeline_enabled': true,
+            'insights_enabled': true,
+            'interpretation_blocks_enabled': true,
+            'period': 'x',
+            'timeline_segment_count': 1,
+            'timeline_pass_count': 1,
+            'generated_fact_count': 1,
+            'range_start': 'x',
+            'range_end': 'x'
+          }
+        },
+        'scores_meta': <String, dynamic>{
+          'overall_method': 'x',
+          'weights': <String, dynamic>{
+            'love': 1.5,
+            'career': 1.5,
+            'money': 1.5,
+            'health': 1.5
+          },
+          'daily_sample_count': 1,
+          'rounding': 'x'
+        },
+        'period': <String, dynamic>{'start': 'x', 'end': 'x', 'days': 1}
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -5966,7 +8190,50 @@ final operationCalls = <String, OperationCall>{
     body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
     call: (client) => client.natal.simple(SimpleNatalRequest.fromJson(
         <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
-    response: <String, dynamic>{},
+    response: <String, dynamic>{
+      'subject': <String, dynamic>{
+        'name': 'x',
+        'datetime': 'x',
+        'time_known': true,
+        'location': <String, dynamic>{
+          'city': 'x',
+          'lat': 1.5,
+          'lng': 1.5,
+          'timezone': 'x'
+        }
+      },
+      'summary': <String, dynamic>{'sun_sign': 'x', 'moon_sign': 'x'},
+      'planets': <dynamic>[
+        <String, dynamic>{
+          'id': 'x',
+          'name': 'x',
+          'sign': 'x',
+          'sign_id': 'x',
+          'degree': 1.5,
+          'absolute_degree': 1.5,
+          'retrograde': true
+        }
+      ],
+      'planets_by_name': <String, dynamic>{},
+      'houses': <dynamic>[
+        <String, dynamic>{
+          'house': 1,
+          'sign': 'x',
+          'sign_id': 'x',
+          'degree': 1.5,
+          'absolute_degree': 1.5
+        }
+      ],
+      'houses_by_number': <String, dynamic>{},
+      'angles': <String, dynamic>{},
+      'meta': <String, dynamic>{
+        'endpoint': 'x',
+        'zodiac_type': 'x',
+        'house_system': 'x',
+        'planet_count': 1,
+        'house_count': 1
+      }
+    },
     contentType: 'application/json',
     kind: 'json',
   ),
@@ -6334,7 +8601,8 @@ final contractCalls = <String, ContractCall>{
     final query = asJsonMap(sample['query']);
     return client.western.profections.annual(
         AnnualProfectionRequest.fromJson(asJsonMap(sample['body'])),
-        include: opt(query['include'], (v0) => asList<String>(v0, asString)));
+        include: opt(query['include'],
+            (v0) => asList<String>(v0, (v1) => req(v1, asString, () => ''))));
   },
   'v1_western_progressions_converse_secondary': (client, sample) {
     final query = asJsonMap(sample['query']);
@@ -6396,7 +8664,8 @@ final contractCalls = <String, ContractCall>{
     final query = asJsonMap(sample['query']);
     return client.western.progressions.secondary(
         SecondaryProgressionsRequest.fromJson(asJsonMap(sample['body'])),
-        include: opt(query['include'], (v0) => asList<String>(v0, asString)),
+        include: opt(query['include'],
+            (v0) => asList<String>(v0, (v1) => req(v1, asString, () => ''))),
         responseMode: opt(query['response_mode'], asString));
   },
   'v1_western_progressions_secondary_calendar': (client, sample) {
