@@ -1,0 +1,7 @@
+# Contract and live tests skip themselves unless PRISM_URL or
+# FREEASTRO_TEST_API_KEY is set; select them with `dart test -t <tag>`.
+tags:
+  contract:
+    timeout: 3x
+  live:
+    timeout: 2x

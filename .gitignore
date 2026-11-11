@@ -1,0 +1,7 @@
+.dart_tool/
+build/
+coverage/
+doc/api/
+.DS_Store
+prism.log
+pubspec.lock

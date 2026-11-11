@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets maintainers run CI on the bot-opened spec-sync/auto branch (pull requests opened
+  # with GITHUB_TOKEN do not trigger workflows): Actions -> CI -> Run workflow.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart run tool/generate.dart --check
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      # Unit, operation-coverage and generator tests; contract and live tests skip
+      # without PRISM_URL / FREEASTRO_TEST_API_KEY.
+      - run: dart test
+      - run: dart pub publish --dry-run
+
+  minimum-sdk:
+    # The library must keep compiling with the lowest SDK and dependency versions
+    # pubspec.yaml allows, and the tests must pass on the lowest SDK.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: "3.4.0"
+      - run: dart pub downgrade
+      - run: dart analyze lib example
+      # Downgraded dev dependencies (test runner) do not build on new SDKs; upgrade
+      # them back before running the tests.
+      - run: dart pub upgrade
+      - run: dart test test/client_test.dart test/operations_test.dart test/web_test.dart test/generator_test.dart
+
+  web:
+    # The library has no dart:io dependency; run the client tests compiled to JavaScript.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart test -p chrome test/web_test.dart
+
+  contract:
+    # Every SDK method against a Stoplight Prism mock of spec/freeastro.json.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: stable
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: dart pub get
+      - name: Spec tool tests
+        run: python -m unittest discover -s scripts -p "test_*.py"
+      - name: Contract tests
+        run: python scripts/with_prism.py -- dart test -t contract
+      - name: Prism log
+        if: failure()
+        run: tail -n 300 prism.log || true

@@ -1,0 +1,54 @@
+name: Release
+
+# Publishes freeastroapi to pub.dev when a v* tag is pushed (for example v0.1.1), using
+# pub.dev automated publishing (GitHub Actions OIDC, no token). One-time setup:
+#   1. Publish the first version by hand (`dart pub publish`): pub.dev only automates
+#      packages that already exist.
+#   2. On https://pub.dev/packages/freeastroapi/admin -> Automated publishing, enable
+#      "Publishing from GitHub Actions" with repository GabrielRw/freeastroapi-dart-sdk,
+#      tag pattern v{{version}}, and "Require GitHub Actions environment" = pub.dev.
+#   3. Create the `pub.dev` environment in the GitHub repository settings (optionally
+#      with required reviewers).
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Check the tag matches pubspec.yaml and lib/src/version.dart
+        run: |
+          version="$(sed -n 's/^version: *//p' pubspec.yaml)"
+          code="$(sed -n "s/^const String packageVersion = '\(.*\)';/\1/p" lib/src/version.dart)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ] || [ "$code" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME, pubspec $version and version.dart $code must match" >&2
+            exit 1
+          fi
+      - run: dart run tool/generate.dart --check
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
+  publish:
+    needs: test
+    permissions:
+      id-token: write # pub.dev authenticates the workflow with an OIDC token
+    # The official reusable workflow: validates (dry run), packages and publishes.
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+    with:
+      environment: pub.dev
+      use-flutter: false

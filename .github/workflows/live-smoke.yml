@@ -1,0 +1,44 @@
+name: Live smoke test
+
+# Five cheap read-only calls against production with the FREEASTRO_TEST_API_KEY secret
+# (geo search, moon phase, western sun sign, natal chart, vedic panchang). Skipped with a
+# notice when the secret is not set. Retries are off to protect the key's daily quota.
+
+on:
+  schedule:
+    - cron: "11 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FREEASTRO_TEST_API_KEY: ${{ secrets.FREEASTRO_TEST_API_KEY }}
+    steps:
+      - name: Check for the API key
+        id: key
+        run: |
+          if [ -z "$FREEASTRO_TEST_API_KEY" ]; then
+            echo "::notice title=Live smoke test skipped::Add the FREEASTRO_TEST_API_KEY repository secret to run it."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.key.outputs.present == 'true'
+        uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+        with:
+          sdk: stable
+      - if: steps.key.outputs.present == 'true'
+        run: dart pub get
+      - if: steps.key.outputs.present == 'true'
+        run: dart test -t live
