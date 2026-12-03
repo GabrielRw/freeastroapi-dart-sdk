@@ -61,7 +61,13 @@ jobs:
           dart format --output=none --set-exit-if-changed .
           dart analyze --fatal-infos
           dart test
+          # pub treats uncommitted checked-in files as a warning (exit 65), and the regenerated
+          # files are uncommitted here. A throwaway commit gives it a clean tree; the soft reset
+          # puts the changes back for create-pull-request.
+          git -c user.name=spec-sync -c user.email=spec-sync@users.noreply.github.com \
+            commit --quiet --no-verify -am "spec-sync: publish dry run"
           dart pub publish --dry-run
+          git reset --quiet --soft HEAD~1
 
       - name: Contract tests
         if: steps.diff.outputs.changed == 'true'
