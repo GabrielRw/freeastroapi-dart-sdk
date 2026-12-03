@@ -1646,16 +1646,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.calculateV1(
         VedicChartRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'ayanamsha': 'x',
@@ -1730,16 +1730,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.chartV1(
         BaseChartRequestV1.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'ayanamsha': 'x',
@@ -1817,16 +1817,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.dashaV1(
         DashaRequestV1.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'moon_nakshatra': 'x',
@@ -1851,16 +1851,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.dashaInsightsV1(
         DashaRequestV1.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'meta': <String, dynamic>{
@@ -1915,8 +1915,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     },
@@ -1925,8 +1925,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     })),
@@ -1995,8 +1995,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     },
@@ -2005,8 +2005,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     })),
@@ -2065,15 +2065,15 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       },
       'p2': <String, dynamic>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     },
     call: (client) =>
@@ -2082,15 +2082,15 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       },
       'p2': <String, dynamic>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     })),
     response: <String, dynamic>{
@@ -2136,16 +2136,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.strengthV1(
         BaseChartRequestV1.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'shadbala': <String, dynamic>{},
@@ -2174,8 +2174,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'transit_year': 1,
       'transit_month': 1,
       'transit_day': 1
@@ -2185,8 +2185,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'transit_year': 1,
       'transit_month': 1,
       'transit_day': 1
@@ -2243,16 +2243,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.vargasV1(
         VargaRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{'vargas': <String, dynamic>{}},
     contentType: 'application/json',
@@ -2266,16 +2266,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.yogasV1(
         BaseChartRequestV1.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'yogas': <dynamic>[
@@ -5268,16 +5268,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.calculate(
         CalculateRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'ayanamsha': 'x',
@@ -5340,16 +5340,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.chart(
         ChartRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'ascendant': <String, dynamic>{
@@ -5503,16 +5503,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.dasha(
         DashaRequestV2.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'moon_nakshatra': <String, dynamic>{
@@ -5572,16 +5572,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.dashaInsights(
         DashaRequestV2.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'meta': <String, dynamic>{
@@ -5636,8 +5636,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     },
@@ -5646,8 +5646,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     })),
@@ -5722,8 +5722,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     },
@@ -5732,8 +5732,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'range_start': 'x',
       'range_end': 'x'
     })),
@@ -5816,16 +5816,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.horoscope.dailyPersonal(
         DailyVedicHoroscopeRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'meta': <String, dynamic>{},
@@ -5944,15 +5944,15 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.kp(KPChartRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'system': <String, dynamic>{
@@ -6290,16 +6290,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.kpRender(
         KPChartRenderRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <dynamic>[137, 80, 78, 71],
     contentType: 'image/png',
@@ -6314,15 +6314,15 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       },
       'person2': <String, dynamic>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     },
     call: (client) =>
@@ -6331,15 +6331,15 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       },
       'person2': <String, dynamic>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     })),
     response: <String, dynamic>{
@@ -6425,8 +6425,8 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     },
     call: (client) => client.vedic.muhurat.personalizedSearch(
@@ -6437,8 +6437,8 @@ final operationCalls = <String, OperationCall>{
         'year': 1,
         'month': 1,
         'day': 1,
-        'hour': 1,
-        'minute': 1
+        'hour': 0,
+        'minute': 0
       }
     })),
     response: <String, dynamic>{
@@ -6524,16 +6524,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.panchang(
         PanchangRequestV2.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'date': 'x',
@@ -6640,16 +6640,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.strength(
         BaseChartRequestV2.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'shadbala': <String, dynamic>{},
@@ -6682,16 +6682,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.vargas(
         VargasRequest.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'vargas': <String, dynamic>{},
@@ -6718,8 +6718,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'divisions': <dynamic>[1]
     },
     call: (client) => client.vedic.visual
@@ -6727,8 +6727,8 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1,
+      'hour': 0,
+      'minute': 0,
       'divisions': <dynamic>[1]
     })),
     response: <dynamic>[137, 80, 78, 71],
@@ -6743,16 +6743,16 @@ final operationCalls = <String, OperationCall>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     },
     call: (client) => client.vedic.yogas(
         BaseChartRequestV2.fromJson(<String, dynamic>{
       'year': 1,
       'month': 1,
       'day': 1,
-      'hour': 1,
-      'minute': 1
+      'hour': 0,
+      'minute': 0
     })),
     response: <String, dynamic>{
       'yogas': <dynamic>[

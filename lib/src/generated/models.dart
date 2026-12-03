@@ -9137,22 +9137,22 @@ final class BaseChartRequestV1 implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -9283,22 +9283,22 @@ final class BaseChartRequestV2 implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -17396,22 +17396,22 @@ final class CalculateRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -19090,6 +19090,7 @@ final class ChartMetadata implements FreeAstroModel {
     required this.houseSystem,
     required this.nodeType,
     required this.timezoneUsed,
+    this.ephemeris,
     this.additionalProperties = const {},
   });
 
@@ -19105,6 +19106,8 @@ final class ChartMetadata implements FreeAstroModel {
         houseSystem: req(json['house_system'], asString, () => ''),
         nodeType: req(json['node_type'], asString, () => ''),
         timezoneUsed: req(json['timezone_used'], asString, () => ''),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
       );
 
@@ -19114,7 +19117,8 @@ final class ChartMetadata implements FreeAstroModel {
     'ayanamsha',
     'house_system',
     'node_type',
-    'timezone_used'
+    'timezone_used',
+    'ephemeris'
   };
 
   /// Endpoint Version.
@@ -19147,6 +19151,9 @@ final class ChartMetadata implements FreeAstroModel {
   /// JSON key: `timezone_used`.
   final String timezoneUsed;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   @override
   final Map<String, dynamic> additionalProperties;
 
@@ -19159,6 +19166,7 @@ final class ChartMetadata implements FreeAstroModel {
         'house_system': houseSystem,
         'node_type': nodeType,
         'timezone_used': timezoneUsed,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
   @override
@@ -19471,22 +19479,22 @@ final class ChartRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -26440,22 +26448,22 @@ final class DailyVedicHoroscopeRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -26974,6 +26982,7 @@ final class DashaMetadata implements FreeAstroModel {
     required this.houseSystem,
     required this.nodeType,
     required this.timezoneUsed,
+    this.ephemeris,
     required this.system,
     required this.levelsRequested,
     required this.referenceDate,
@@ -26993,6 +27002,8 @@ final class DashaMetadata implements FreeAstroModel {
         houseSystem: req(json['house_system'], asString, () => ''),
         nodeType: req(json['node_type'], asString, () => ''),
         timezoneUsed: req(json['timezone_used'], asString, () => ''),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         system: req(json['system'], asString, () => ''),
         levelsRequested: req(json['levels_requested'], asInt, () => 0),
         referenceDate: req(json['reference_date'], asString, () => ''),
@@ -27007,6 +27018,7 @@ final class DashaMetadata implements FreeAstroModel {
     'house_system',
     'node_type',
     'timezone_used',
+    'ephemeris',
     'system',
     'levels_requested',
     'reference_date',
@@ -27043,6 +27055,9 @@ final class DashaMetadata implements FreeAstroModel {
   /// JSON key: `timezone_used`.
   final String timezoneUsed;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   /// System.
   ///
   /// JSON key: `system`.
@@ -27075,6 +27090,7 @@ final class DashaMetadata implements FreeAstroModel {
         'house_system': houseSystem,
         'node_type': nodeType,
         'timezone_used': timezoneUsed,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
         'system': system,
         'levels_requested': levelsRequested,
         'reference_date': referenceDate,
@@ -27153,22 +27169,22 @@ final class DashaRequestV1 implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -27262,6 +27278,7 @@ final class DashaRequestV2 implements FreeAstroModel {
     this.referenceDate,
     this.levels,
     this.dashaMode,
+    this.boundaryPrecision,
     this.additionalProperties = const {},
   });
 
@@ -27287,6 +27304,7 @@ final class DashaRequestV2 implements FreeAstroModel {
         referenceDate: opt(json['reference_date'], asString),
         levels: opt(json['levels'], asInt),
         dashaMode: opt(json['dasha_mode'], asString),
+        boundaryPrecision: opt(json['boundary_precision'], asString),
         additionalProperties: unknownKeys(json, _keys),
       );
 
@@ -27306,7 +27324,8 @@ final class DashaRequestV2 implements FreeAstroModel {
     'node_type',
     'reference_date',
     'levels',
-    'dasha_mode'
+    'dasha_mode',
+    'boundary_precision'
   };
 
   /// Astronomical year of birth (0-2399; 0 = 1 BCE)
@@ -27316,22 +27335,22 @@ final class DashaRequestV2 implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -27389,6 +27408,11 @@ final class DashaRequestV2 implements FreeAstroModel {
   /// JSON key: `dasha_mode`. Defaults to `"classical"` when omitted. One of `classical`, `astrosage`.
   final String? dashaMode;
 
+  /// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+  ///
+  /// JSON key: `boundary_precision`. Defaults to `"date"` when omitted. One of `date`, `datetime`.
+  final String? boundaryPrecision;
+
   @override
   final Map<String, dynamic> additionalProperties;
 
@@ -27411,6 +27435,7 @@ final class DashaRequestV2 implements FreeAstroModel {
         if (referenceDate case final v?) 'reference_date': v,
         if (levels case final v?) 'levels': v,
         if (dashaMode case final v?) 'dasha_mode': v,
+        if (boundaryPrecision case final v?) 'boundary_precision': v,
       };
 
   @override
@@ -29570,6 +29595,68 @@ final class EphemerisGridCell implements FreeAstroModel {
 
   @override
   String toString() => 'EphemerisGridCell(${toJson()})';
+}
+
+/// Ephemeris engine that computed a response (calculation provenance).
+final class EphemerisInfo implements FreeAstroModel {
+  /// Creates a [EphemerisInfo].
+  const EphemerisInfo({
+    required this.provider,
+    required this.name,
+    required this.version,
+    this.data,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [EphemerisInfo] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory EphemerisInfo.fromJson(Map<String, dynamic> json) => EphemerisInfo(
+        provider: req(json['provider'], asString, () => ''),
+        name: req(json['name'], asString, () => ''),
+        version: req(json['version'], asString, () => ''),
+        data: opt(json['data'], asString),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{'provider', 'name', 'version', 'data'};
+
+  /// Provider.
+  ///
+  /// JSON key: `provider`.
+  final String provider;
+
+  /// Name.
+  ///
+  /// JSON key: `name`.
+  final String name;
+
+  /// Version.
+  ///
+  /// JSON key: `version`.
+  final String version;
+
+  /// Data.
+  ///
+  /// JSON key: `data`.
+  final String? data;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'provider': provider,
+        'name': name,
+        'version': version,
+        if (data case final v?) 'data': v,
+      };
+
+  @override
+  String toString() => 'EphemerisInfo(${toJson()})';
 }
 
 /// The `EphemerisMeta` object.
@@ -33958,12 +34045,12 @@ final class ExperimentalNatalChartRequest implements FreeAstroModel {
   /// JSON key: `chiron`. Defaults to `true` when omitted.
   final bool? chiron;
 
-  /// Chiron Invisible Door.
+  /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
   ///
   /// JSON key: `chiron_invisible_door`. Defaults to `false` when omitted.
   final bool? chironInvisibleDoor;
 
-  /// Chiron Visible Door.
+  /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
   ///
   /// JSON key: `chiron_visible_door`. Defaults to `false` when omitted.
   final bool? chironVisibleDoor;
@@ -34063,7 +34150,7 @@ final class ExperimentalNatalChartRequest implements FreeAstroModel {
   /// JSON key: `fixed_star_packs`.
   final List<String>? fixedStarPacks;
 
-  /// Include Features.
+  /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
   ///
   /// JSON key: `include_features`.
   final List<String>? includeFeatures;
@@ -36102,22 +36189,22 @@ final class GocharTimelineRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -45935,22 +46022,22 @@ final class KPChartRenderRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -46140,22 +46227,22 @@ final class KPChartRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -60097,12 +60184,12 @@ final class NatalChartRequest implements FreeAstroModel {
   /// JSON key: `chiron`. Defaults to `true` when omitted.
   final bool? chiron;
 
-  /// Chiron Invisible Door.
+  /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
   ///
   /// JSON key: `chiron_invisible_door`. Defaults to `false` when omitted.
   final bool? chironInvisibleDoor;
 
-  /// Chiron Visible Door.
+  /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
   ///
   /// JSON key: `chiron_visible_door`. Defaults to `false` when omitted.
   final bool? chironVisibleDoor;
@@ -60202,7 +60289,7 @@ final class NatalChartRequest implements FreeAstroModel {
   /// JSON key: `fixed_star_packs`.
   final List<String>? fixedStarPacks;
 
-  /// Include Features.
+  /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
   ///
   /// JSON key: `include_features`.
   final List<String>? includeFeatures;
@@ -62166,12 +62253,12 @@ final class NatalInsightsRequest implements FreeAstroModel {
   /// JSON key: `chiron`. Defaults to `true` when omitted.
   final bool? chiron;
 
-  /// Chiron Invisible Door.
+  /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
   ///
   /// JSON key: `chiron_invisible_door`. Defaults to `false` when omitted.
   final bool? chironInvisibleDoor;
 
-  /// Chiron Visible Door.
+  /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
   ///
   /// JSON key: `chiron_visible_door`. Defaults to `false` when omitted.
   final bool? chironVisibleDoor;
@@ -62271,7 +62358,7 @@ final class NatalInsightsRequest implements FreeAstroModel {
   /// JSON key: `fixed_star_packs`.
   final List<String>? fixedStarPacks;
 
-  /// Include Features.
+  /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
   ///
   /// JSON key: `include_features`.
   final List<String>? includeFeatures;
@@ -65101,22 +65188,22 @@ final class PanchangRequestV1 implements FreeAstroModel {
 
   /// Month.
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day.
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour.
   ///
-  /// JSON key: `hour`. Defaults to `12` when omitted.
+  /// JSON key: `hour`. Defaults to `12` when omitted. Range: min 0.0, max 23.0.
   final int? hour;
 
   /// Minute.
   ///
-  /// JSON key: `minute`. Defaults to `0` when omitted.
+  /// JSON key: `minute`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
   final int? minute;
 
   /// City.
@@ -65241,22 +65328,22 @@ final class PanchangRequestV2 implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -85487,6 +85574,7 @@ final class TransitInsightMeta implements FreeAstroModel {
     required this.includeHouses,
     required this.timelinePassCount,
     required this.generatedFactCount,
+    this.ephemeris,
     this.additionalProperties = const {},
   });
 
@@ -85507,6 +85595,8 @@ final class TransitInsightMeta implements FreeAstroModel {
         includeHouses: req(json['include_houses'], asBool, () => false),
         timelinePassCount: req(json['timeline_pass_count'], asInt, () => 0),
         generatedFactCount: req(json['generated_fact_count'], asInt, () => 0),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
       );
 
@@ -85520,7 +85610,8 @@ final class TransitInsightMeta implements FreeAstroModel {
     'time_known',
     'include_houses',
     'timeline_pass_count',
-    'generated_fact_count'
+    'generated_fact_count',
+    'ephemeris'
   };
 
   /// Endpoint.
@@ -85573,6 +85664,9 @@ final class TransitInsightMeta implements FreeAstroModel {
   /// JSON key: `generated_fact_count`.
   final int generatedFactCount;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   @override
   final Map<String, dynamic> additionalProperties;
 
@@ -85589,6 +85683,7 @@ final class TransitInsightMeta implements FreeAstroModel {
         'include_houses': includeHouses,
         'timeline_pass_count': timelinePassCount,
         'generated_fact_count': generatedFactCount,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
   @override
@@ -86678,6 +86773,7 @@ final class TransitSearchMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.ephemeris,
     this.additionalProperties = const {},
   });
 
@@ -86694,6 +86790,8 @@ final class TransitSearchMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
       );
 
@@ -86703,7 +86801,8 @@ final class TransitSearchMeta implements FreeAstroModel {
     'range_start',
     'range_end',
     'generated_at',
-    'resolved_time'
+    'resolved_time',
+    'ephemeris'
   };
 
   /// Endpoint.
@@ -86736,6 +86835,9 @@ final class TransitSearchMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   @override
   final Map<String, dynamic> additionalProperties;
 
@@ -86748,6 +86850,7 @@ final class TransitSearchMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
   @override
@@ -87823,6 +87926,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.ephemeris,
     required this.chartId,
     required this.generatedDocumentCount,
     required this.timelinePassCount,
@@ -87842,6 +87946,8 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         chartId: req(json['chart_id'], asString, () => ''),
         generatedDocumentCount:
             req(json['generated_document_count'], asInt, () => 0),
@@ -87856,6 +87962,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     'range_end',
     'generated_at',
     'resolved_time',
+    'ephemeris',
     'chart_id',
     'generated_document_count',
     'timeline_pass_count'
@@ -87891,6 +87998,9 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   /// Chart Id.
   ///
   /// JSON key: `chart_id`.
@@ -87918,6 +88028,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
         'chart_id': chartId,
         'generated_document_count': generatedDocumentCount,
         'timeline_pass_count': timelinePassCount,
@@ -88035,6 +88146,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.ephemeris,
     this.additionalProperties = const {},
   });
 
@@ -88051,6 +88163,8 @@ final class TransitTimelineMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
       );
 
@@ -88060,7 +88174,8 @@ final class TransitTimelineMeta implements FreeAstroModel {
     'range_start',
     'range_end',
     'generated_at',
-    'resolved_time'
+    'resolved_time',
+    'ephemeris'
   };
 
   /// Endpoint.
@@ -88093,6 +88208,9 @@ final class TransitTimelineMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   @override
   final Map<String, dynamic> additionalProperties;
 
@@ -88105,6 +88223,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
   @override
@@ -89978,22 +90097,22 @@ final class VargaRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -90071,6 +90190,7 @@ final class VargasMetadata implements FreeAstroModel {
     required this.houseSystem,
     required this.nodeType,
     required this.timezoneUsed,
+    this.ephemeris,
     required this.requestedDivisions,
     required this.supportedDivisions,
     required this.calibratedDivisions,
@@ -90089,6 +90209,8 @@ final class VargasMetadata implements FreeAstroModel {
         houseSystem: req(json['house_system'], asString, () => ''),
         nodeType: req(json['node_type'], asString, () => ''),
         timezoneUsed: req(json['timezone_used'], asString, () => ''),
+        ephemeris: opt(
+            json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         requestedDivisions: req(
             json['requested_divisions'],
             (v0) => asList<int>(v0, (v1) => req(v1, asInt, () => 0)),
@@ -90111,6 +90233,7 @@ final class VargasMetadata implements FreeAstroModel {
     'house_system',
     'node_type',
     'timezone_used',
+    'ephemeris',
     'requested_divisions',
     'supported_divisions',
     'calibrated_divisions'
@@ -90146,6 +90269,9 @@ final class VargasMetadata implements FreeAstroModel {
   /// JSON key: `timezone_used`.
   final String timezoneUsed;
 
+  /// JSON key: `ephemeris`.
+  final EphemerisInfo? ephemeris;
+
   /// Requested Divisions.
   ///
   /// JSON key: `requested_divisions`.
@@ -90173,6 +90299,7 @@ final class VargasMetadata implements FreeAstroModel {
         'house_system': houseSystem,
         'node_type': nodeType,
         'timezone_used': timezoneUsed,
+        if (ephemeris case final v?) 'ephemeris': v.toJson(),
         'requested_divisions': requestedDivisions,
         'supported_divisions': supportedDivisions,
         'calibrated_divisions': calibratedDivisions,
@@ -90260,22 +90387,22 @@ final class VargasRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
@@ -91986,22 +92113,22 @@ final class VedicChartRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -94495,22 +94622,22 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -97635,22 +97762,22 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// City name (optional)
@@ -98065,22 +98192,22 @@ final class VedicVisualChartRequest implements FreeAstroModel {
 
   /// Month of birth (1-12)
   ///
-  /// JSON key: `month`.
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
   final int month;
 
   /// Day of birth (1-31)
   ///
-  /// JSON key: `day`.
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
   final int day;
 
   /// Hour of birth (0-23)
   ///
-  /// JSON key: `hour`.
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
   final int hour;
 
   /// Minute of birth (0-59)
   ///
-  /// JSON key: `minute`.
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
 
   /// Second of birth (0-59)
