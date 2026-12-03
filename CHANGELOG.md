@@ -6,7 +6,7 @@
   `client.western.progressions.secondary`...). The latest API version gets
   the plain name and older versions a `V1`/`V2` suffix.
 - Typed responses for every operation: each JSON response decodes into a
-  generated model (975 component schemas), the progression endpoints into the
+  generated model (976 component schemas), the progression endpoints into the
   chart or table model they answered with, SVG/PNG chart renders and the
   report PDF into `FreeAstroContent`.
 - Lenient response decoding: a missing or `null` required field takes an empty
