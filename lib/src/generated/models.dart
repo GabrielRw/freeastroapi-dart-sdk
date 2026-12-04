@@ -89455,7 +89455,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
     required this.sign,
     required this.pos,
     required this.absPos,
-    required this.house,
+    this.house,
     required this.retrograde,
     required this.speed,
     this.variant,
@@ -89474,7 +89474,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         sign: req(json['sign'], asString, () => ''),
         pos: req(json['pos'], asDouble, () => 0.0),
         absPos: req(json['abs_pos'], asDouble, () => 0.0),
-        house: req(json['house'], asInt, () => 0),
+        house: opt(json['house'], asInt),
         retrograde: req(json['retrograde'], asBool, () => false),
         speed: req(json['speed'], asDouble, () => 0.0),
         variant: opt(json['variant'], asString),
@@ -89521,7 +89521,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
   /// House.
   ///
   /// JSON key: `house`.
-  final int house;
+  final int? house;
 
   /// Retrograde.
   ///
@@ -89549,7 +89549,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         'sign': sign,
         'pos': pos,
         'abs_pos': absPos,
-        'house': house,
+        if (house case final v?) 'house': v,
         'retrograde': retrograde,
         'speed': speed,
         if (variant case final v?) 'variant': v,
