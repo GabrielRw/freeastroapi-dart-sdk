@@ -432,10 +432,17 @@ final class HoroscopeDailyResource {
   /// Get daily horoscope for ALL signs. Optimized for caching/newsletters.
   ///
   /// `GET /api/v1/horoscope/daily/bulk`
+  ///
+  /// - `date`: YYYY-MM-DD or 'today'
+  /// - `timezone`: Timezone (deprecated, use tz_str)
+  /// - `tzStr` (`tz_str`): Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+  /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailyBulkResponse> bulk(
           {String? date,
           String? timezone,
           String? tzStr,
+          String? lang,
           String? locale,
           RequestOptions? options}) =>
       _transport.json<HoroscopeDailyBulkResponse>(
@@ -446,6 +453,7 @@ final class HoroscopeDailyResource {
           'date': date,
           'timezone': timezone,
           'tz_str': tzStr,
+          'lang': lang,
           'locale': locale
         },
         decode: (json) => HoroscopeDailyBulkResponse.fromJson(asJsonMap(json)),
@@ -481,7 +489,7 @@ final class HoroscopeDailyResource {
   /// - `date`: YYYY-MM-DD or 'today'
   /// - `timezone`: Timezone (deprecated, use tz_str)
   /// - `tzStr` (`tz_str`): Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignResponse> signV1(
           {required String sign,
@@ -535,7 +543,7 @@ final class HoroscopeDailyResource {
   /// `GET /api/v2/horoscope/daily/sign`
   ///
   /// - `sign`: Zodiac sign
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignV2Response> signV2(
           {required String sign,
@@ -589,7 +597,7 @@ final class HoroscopeDailyResource {
   /// - `date`: YYYY-MM-DD or 'today'
   /// - `timezone`: Timezone (deprecated, use tz_str)
   /// - `tzStr` (`tz_str`): Timezone string
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignV3Response> sign(
           {required String sign,
