@@ -1539,7 +1539,6 @@ final operationCalls = <String, OperationCall>{
           'sign': 'x',
           'pos': 1.5,
           'abs_pos': 1.5,
-          'house': 1,
           'retrograde': true,
           'speed': 1.5
         }
@@ -8340,6 +8339,7 @@ final contractCalls = <String, ContractCall>{
         date: opt(query['date'], asString),
         timezone: opt(query['timezone'], asString),
         tzStr: opt(query['tz_str'], asString),
+        lang: opt(query['lang'], asString),
         locale: opt(query['locale'], asString));
   },
   'v1_horoscope_daily_personal': (client, sample) {

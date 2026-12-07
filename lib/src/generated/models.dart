@@ -33970,7 +33970,7 @@ final class ExperimentalNatalChartRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -60109,7 +60109,7 @@ final class NatalChartRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -62178,7 +62178,7 @@ final class NatalInsightsRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -87926,6 +87926,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.orbPolicy,
     this.ephemeris,
     required this.chartId,
     required this.generatedDocumentCount,
@@ -87946,6 +87947,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        orbPolicy: opt(json['orb_policy'], asJsonMap),
         ephemeris: opt(
             json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         chartId: req(json['chart_id'], asString, () => ''),
@@ -87962,6 +87964,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     'range_end',
     'generated_at',
     'resolved_time',
+    'orb_policy',
     'ephemeris',
     'chart_id',
     'generated_document_count',
@@ -87998,6 +88001,11 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+  ///
+  /// JSON key: `orb_policy`.
+  final Map<String, dynamic>? orbPolicy;
+
   /// JSON key: `ephemeris`.
   final EphemerisInfo? ephemeris;
 
@@ -88028,6 +88036,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (orbPolicy case final v?) 'orb_policy': v,
         if (ephemeris case final v?) 'ephemeris': v.toJson(),
         'chart_id': chartId,
         'generated_document_count': generatedDocumentCount,
@@ -88146,6 +88155,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.orbPolicy,
     this.ephemeris,
     this.additionalProperties = const {},
   });
@@ -88163,6 +88173,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        orbPolicy: opt(json['orb_policy'], asJsonMap),
         ephemeris: opt(
             json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
@@ -88175,6 +88186,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
     'range_end',
     'generated_at',
     'resolved_time',
+    'orb_policy',
     'ephemeris'
   };
 
@@ -88208,6 +88220,11 @@ final class TransitTimelineMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+  ///
+  /// JSON key: `orb_policy`.
+  final Map<String, dynamic>? orbPolicy;
+
   /// JSON key: `ephemeris`.
   final EphemerisInfo? ephemeris;
 
@@ -88223,6 +88240,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (orbPolicy case final v?) 'orb_policy': v,
         if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
@@ -89455,7 +89473,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
     required this.sign,
     required this.pos,
     required this.absPos,
-    required this.house,
+    this.house,
     required this.retrograde,
     required this.speed,
     this.variant,
@@ -89474,7 +89492,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         sign: req(json['sign'], asString, () => ''),
         pos: req(json['pos'], asDouble, () => 0.0),
         absPos: req(json['abs_pos'], asDouble, () => 0.0),
-        house: req(json['house'], asInt, () => 0),
+        house: opt(json['house'], asInt),
         retrograde: req(json['retrograde'], asBool, () => false),
         speed: req(json['speed'], asDouble, () => 0.0),
         variant: opt(json['variant'], asString),
@@ -89521,7 +89539,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
   /// House.
   ///
   /// JSON key: `house`.
-  final int house;
+  final int? house;
 
   /// Retrograde.
   ///
@@ -89549,7 +89567,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         'sign': sign,
         'pos': pos,
         'abs_pos': absPos,
-        'house': house,
+        if (house case final v?) 'house': v,
         'retrograde': retrograde,
         'speed': speed,
         if (variant case final v?) 'variant': v,
