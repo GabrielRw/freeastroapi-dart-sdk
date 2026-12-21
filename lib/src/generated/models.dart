@@ -9083,6 +9083,7 @@ final class BaseChartRequestV1 implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -9105,6 +9106,7 @@ final class BaseChartRequestV1 implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -9121,6 +9123,7 @@ final class BaseChartRequestV1 implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -9154,6 +9157,11 @@ final class BaseChartRequestV1 implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -9201,6 +9209,7 @@ final class BaseChartRequestV1 implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -27110,6 +27119,7 @@ final class DashaRequestV1 implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -27133,6 +27143,7 @@ final class DashaRequestV1 implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -27151,6 +27162,7 @@ final class DashaRequestV1 implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -27186,6 +27198,11 @@ final class DashaRequestV1 implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -27243,6 +27260,7 @@ final class DashaRequestV1 implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -33970,7 +33988,7 @@ final class ExperimentalNatalChartRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -47713,6 +47731,968 @@ final class KPDashaTimelinePeriod implements FreeAstroModel {
   String toString() => 'KPDashaTimelinePeriod(${toJson()})';
 }
 
+/// The `KPHoraryDivision` object.
+final class KPHoraryDivision implements FreeAstroModel {
+  /// Creates a [KPHoraryDivision].
+  const KPHoraryDivision({
+    required this.number,
+    required this.startDegree,
+    required this.endDegree,
+    required this.spanDegrees,
+    required this.sign,
+    required this.signId,
+    required this.startDegreeInSign,
+    required this.startDms,
+    required this.signLord,
+    required this.nakshatra,
+    required this.nakshatraId,
+    required this.starLord,
+    required this.subLord,
+    required this.splitAtSignBoundary,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryDivision] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryDivision.fromJson(Map<String, dynamic> json) =>
+      KPHoraryDivision(
+        number: req(json['number'], asInt, () => 0),
+        startDegree: req(json['start_degree'], asDouble, () => 0.0),
+        endDegree: req(json['end_degree'], asDouble, () => 0.0),
+        spanDegrees: req(json['span_degrees'], asDouble, () => 0.0),
+        sign: req(json['sign'], asString, () => ''),
+        signId: req(json['sign_id'], asInt, () => 0),
+        startDegreeInSign:
+            req(json['start_degree_in_sign'], asDouble, () => 0.0),
+        startDms: req(json['start_dms'], asString, () => ''),
+        signLord: req(json['sign_lord'], asString, () => ''),
+        nakshatra: req(json['nakshatra'], asString, () => ''),
+        nakshatraId: req(json['nakshatra_id'], asInt, () => 0),
+        starLord: req(json['star_lord'], asString, () => ''),
+        subLord: req(json['sub_lord'], asString, () => ''),
+        splitAtSignBoundary:
+            req(json['split_at_sign_boundary'], asBool, () => false),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'number',
+    'start_degree',
+    'end_degree',
+    'span_degrees',
+    'sign',
+    'sign_id',
+    'start_degree_in_sign',
+    'start_dms',
+    'sign_lord',
+    'nakshatra',
+    'nakshatra_id',
+    'star_lord',
+    'sub_lord',
+    'split_at_sign_boundary'
+  };
+
+  /// Number.
+  ///
+  /// JSON key: `number`.
+  final int number;
+
+  /// Start Degree.
+  ///
+  /// JSON key: `start_degree`.
+  final double startDegree;
+
+  /// End Degree.
+  ///
+  /// JSON key: `end_degree`.
+  final double endDegree;
+
+  /// Span Degrees.
+  ///
+  /// JSON key: `span_degrees`.
+  final double spanDegrees;
+
+  /// Sign.
+  ///
+  /// JSON key: `sign`.
+  final String sign;
+
+  /// Sign Id.
+  ///
+  /// JSON key: `sign_id`.
+  final int signId;
+
+  /// Start Degree In Sign.
+  ///
+  /// JSON key: `start_degree_in_sign`.
+  final double startDegreeInSign;
+
+  /// Start Dms.
+  ///
+  /// JSON key: `start_dms`.
+  final String startDms;
+
+  /// Sign Lord.
+  ///
+  /// JSON key: `sign_lord`.
+  final String signLord;
+
+  /// Nakshatra.
+  ///
+  /// JSON key: `nakshatra`.
+  final String nakshatra;
+
+  /// Nakshatra Id.
+  ///
+  /// JSON key: `nakshatra_id`.
+  final int nakshatraId;
+
+  /// Star Lord.
+  ///
+  /// JSON key: `star_lord`.
+  final String starLord;
+
+  /// Sub Lord.
+  ///
+  /// JSON key: `sub_lord`.
+  final String subLord;
+
+  /// Split At Sign Boundary.
+  ///
+  /// JSON key: `split_at_sign_boundary`.
+  final bool splitAtSignBoundary;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'number': number,
+        'start_degree': startDegree,
+        'end_degree': endDegree,
+        'span_degrees': spanDegrees,
+        'sign': sign,
+        'sign_id': signId,
+        'start_degree_in_sign': startDegreeInSign,
+        'start_dms': startDms,
+        'sign_lord': signLord,
+        'nakshatra': nakshatra,
+        'nakshatra_id': nakshatraId,
+        'star_lord': starLord,
+        'sub_lord': subLord,
+        'split_at_sign_boundary': splitAtSignBoundary,
+      };
+
+  @override
+  String toString() => 'KPHoraryDivision(${toJson()})';
+}
+
+/// The `KPHoraryInfo` object.
+final class KPHoraryInfo implements FreeAstroModel {
+  /// Creates a [KPHoraryInfo].
+  const KPHoraryInfo({
+    required this.number,
+    required this.division,
+    required this.ascendantPoint,
+    required this.ascendantPolicy,
+    required this.ascendantDegree,
+    required this.cuspMethod,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryInfo] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryInfo.fromJson(Map<String, dynamic> json) => KPHoraryInfo(
+        number: req(json['number'], asInt, () => 0),
+        division: req(
+            json['division'],
+            (v0) => KPHoraryDivision.fromJson(asJsonMap(v0)),
+            () => KPHoraryDivision.fromJson(const <String, dynamic>{})),
+        ascendantPoint: req(json['ascendant_point'], asString, () => ''),
+        ascendantPolicy: req(json['ascendant_policy'], asString, () => ''),
+        ascendantDegree: req(json['ascendant_degree'], asDouble, () => 0.0),
+        cuspMethod: req(json['cusp_method'], asString, () => ''),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'number',
+    'division',
+    'ascendant_point',
+    'ascendant_policy',
+    'ascendant_degree',
+    'cusp_method'
+  };
+
+  /// Number.
+  ///
+  /// JSON key: `number`.
+  final int number;
+
+  /// JSON key: `division`.
+  final KPHoraryDivision division;
+
+  /// Ascendant Point.
+  ///
+  /// JSON key: `ascendant_point`.
+  final String ascendantPoint;
+
+  /// Ascendant Policy.
+  ///
+  /// JSON key: `ascendant_policy`.
+  final String ascendantPolicy;
+
+  /// Ascendant Degree.
+  ///
+  /// JSON key: `ascendant_degree`.
+  final double ascendantDegree;
+
+  /// Cusp Method.
+  ///
+  /// JSON key: `cusp_method`.
+  final String cuspMethod;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'number': number,
+        'division': division.toJson(),
+        'ascendant_point': ascendantPoint,
+        'ascendant_policy': ascendantPolicy,
+        'ascendant_degree': ascendantDegree,
+        'cusp_method': cuspMethod,
+      };
+
+  @override
+  String toString() => 'KPHoraryInfo(${toJson()})';
+}
+
+/// The `KPHoraryMetadata` object.
+final class KPHoraryMetadata implements FreeAstroModel {
+  /// Creates a [KPHoraryMetadata].
+  const KPHoraryMetadata({
+    required this.endpointVersion,
+    required this.rulesetVersion,
+    required this.calculationEngine,
+    required this.planetPositionPolicy,
+    required this.ayanamsha,
+    required this.houseSystem,
+    required this.houseCode,
+    required this.nodeType,
+    required this.timezoneUsed,
+    required this.julianDayUt,
+    required this.subdivisionBasis,
+    required this.subdivisionBoundaryPolicy,
+    required this.significatorPolicy,
+    required this.nodePolicy,
+    required this.horaryAscendantPolicy,
+    required this.horarySolver,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryMetadata] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryMetadata.fromJson(Map<String, dynamic> json) =>
+      KPHoraryMetadata(
+        endpointVersion: req(json['endpoint_version'], asString, () => ''),
+        rulesetVersion: req(json['ruleset_version'], asString, () => ''),
+        calculationEngine: req(json['calculation_engine'], asString, () => ''),
+        planetPositionPolicy:
+            req(json['planet_position_policy'], asString, () => ''),
+        ayanamsha: req(json['ayanamsha'], asString, () => ''),
+        houseSystem: req(json['house_system'], asString, () => ''),
+        houseCode: req(json['house_code'], asString, () => ''),
+        nodeType: req(json['node_type'], asString, () => ''),
+        timezoneUsed: req(json['timezone_used'], asString, () => ''),
+        julianDayUt: req(json['julian_day_ut'], asDouble, () => 0.0),
+        subdivisionBasis: req(json['subdivision_basis'], asString, () => ''),
+        subdivisionBoundaryPolicy:
+            req(json['subdivision_boundary_policy'], asString, () => ''),
+        significatorPolicy:
+            req(json['significator_policy'], asString, () => ''),
+        nodePolicy: req(json['node_policy'], asString, () => ''),
+        horaryAscendantPolicy:
+            req(json['horary_ascendant_policy'], asString, () => ''),
+        horarySolver: req(
+            json['horary_solver'],
+            (v0) => KPHorarySolver.fromJson(asJsonMap(v0)),
+            () => KPHorarySolver.fromJson(const <String, dynamic>{})),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'endpoint_version',
+    'ruleset_version',
+    'calculation_engine',
+    'planet_position_policy',
+    'ayanamsha',
+    'house_system',
+    'house_code',
+    'node_type',
+    'timezone_used',
+    'julian_day_ut',
+    'subdivision_basis',
+    'subdivision_boundary_policy',
+    'significator_policy',
+    'node_policy',
+    'horary_ascendant_policy',
+    'horary_solver'
+  };
+
+  /// Endpoint Version.
+  ///
+  /// JSON key: `endpoint_version`.
+  final String endpointVersion;
+
+  /// Ruleset Version.
+  ///
+  /// JSON key: `ruleset_version`.
+  final String rulesetVersion;
+
+  /// Calculation Engine.
+  ///
+  /// JSON key: `calculation_engine`.
+  final String calculationEngine;
+
+  /// Planet Position Policy.
+  ///
+  /// JSON key: `planet_position_policy`.
+  final String planetPositionPolicy;
+
+  /// Ayanamsha.
+  ///
+  /// JSON key: `ayanamsha`.
+  final String ayanamsha;
+
+  /// House System.
+  ///
+  /// JSON key: `house_system`.
+  final String houseSystem;
+
+  /// House Code.
+  ///
+  /// JSON key: `house_code`.
+  final String houseCode;
+
+  /// Node Type.
+  ///
+  /// JSON key: `node_type`.
+  final String nodeType;
+
+  /// Timezone Used.
+  ///
+  /// JSON key: `timezone_used`.
+  final String timezoneUsed;
+
+  /// Julian Day Ut.
+  ///
+  /// JSON key: `julian_day_ut`.
+  final double julianDayUt;
+
+  /// Subdivision Basis.
+  ///
+  /// JSON key: `subdivision_basis`.
+  final String subdivisionBasis;
+
+  /// Subdivision Boundary Policy.
+  ///
+  /// JSON key: `subdivision_boundary_policy`.
+  final String subdivisionBoundaryPolicy;
+
+  /// Significator Policy.
+  ///
+  /// JSON key: `significator_policy`.
+  final String significatorPolicy;
+
+  /// Node Policy.
+  ///
+  /// JSON key: `node_policy`.
+  final String nodePolicy;
+
+  /// Horary Ascendant Policy.
+  ///
+  /// JSON key: `horary_ascendant_policy`.
+  final String horaryAscendantPolicy;
+
+  /// JSON key: `horary_solver`.
+  final KPHorarySolver horarySolver;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'endpoint_version': endpointVersion,
+        'ruleset_version': rulesetVersion,
+        'calculation_engine': calculationEngine,
+        'planet_position_policy': planetPositionPolicy,
+        'ayanamsha': ayanamsha,
+        'house_system': houseSystem,
+        'house_code': houseCode,
+        'node_type': nodeType,
+        'timezone_used': timezoneUsed,
+        'julian_day_ut': julianDayUt,
+        'subdivision_basis': subdivisionBasis,
+        'subdivision_boundary_policy': subdivisionBoundaryPolicy,
+        'significator_policy': significatorPolicy,
+        'node_policy': nodePolicy,
+        'horary_ascendant_policy': horaryAscendantPolicy,
+        'horary_solver': horarySolver.toJson(),
+      };
+
+  @override
+  String toString() => 'KPHoraryMetadata(${toJson()})';
+}
+
+/// The `KPHoraryRequest` object.
+final class KPHoraryRequest implements FreeAstroModel {
+  /// Creates a [KPHoraryRequest].
+  const KPHoraryRequest({
+    required this.year,
+    required this.month,
+    required this.day,
+    required this.hour,
+    required this.minute,
+    this.second,
+    this.city,
+    this.lat,
+    this.lng,
+    this.tzStr,
+    this.ayanamsha,
+    this.houseSystem,
+    this.nodeType,
+    this.referenceDate,
+    required this.horaryNumber,
+    this.dashaLevels,
+    this.ascendantPoint,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryRequest] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryRequest.fromJson(Map<String, dynamic> json) =>
+      KPHoraryRequest(
+        year: req(json['year'], asInt, () => 0),
+        month: req(json['month'], asInt, () => 0),
+        day: req(json['day'], asInt, () => 0),
+        hour: req(json['hour'], asInt, () => 0),
+        minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
+        city: opt(json['city'], asString),
+        lat: opt(json['lat'], asDouble),
+        lng: opt(json['lng'], asDouble),
+        tzStr: opt(json['tz_str'], asString),
+        ayanamsha: opt(json['ayanamsha'], asString),
+        houseSystem: opt(json['house_system'], asString),
+        nodeType: opt(json['node_type'], asString),
+        referenceDate: opt(json['reference_date'], asString),
+        horaryNumber: req(json['horary_number'], asInt, () => 0),
+        dashaLevels: opt(json['dasha_levels'], asInt),
+        ascendantPoint: opt(json['ascendant_point'], asString),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'year',
+    'month',
+    'day',
+    'hour',
+    'minute',
+    'second',
+    'city',
+    'lat',
+    'lng',
+    'tz_str',
+    'ayanamsha',
+    'house_system',
+    'node_type',
+    'reference_date',
+    'horary_number',
+    'dasha_levels',
+    'ascendant_point'
+  };
+
+  /// Year the question was asked (0-2399; 0 = 1 BCE)
+  ///
+  /// JSON key: `year`.
+  final int year;
+
+  /// Month the question was asked (1-12)
+  ///
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
+  final int month;
+
+  /// Day the question was asked (1-31)
+  ///
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
+  final int day;
+
+  /// Hour the question was asked (0-23)
+  ///
+  /// JSON key: `hour`. Range: min 0.0, max 23.0.
+  final int hour;
+
+  /// Minute the question was asked (0-59)
+  ///
+  /// JSON key: `minute`. Range: min 0.0, max 59.0.
+  final int minute;
+
+  /// Second the question was asked (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
+
+  /// Place where the question was asked (optional if lat/lng are given)
+  ///
+  /// JSON key: `city`. Defaults to `""` when omitted.
+  final String? city;
+
+  /// Latitude
+  ///
+  /// JSON key: `lat`.
+  final double? lat;
+
+  /// Longitude
+  ///
+  /// JSON key: `lng`.
+  final double? lng;
+
+  /// Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
+  ///
+  /// JSON key: `tz_str`. Defaults to `"AUTO"` when omitted.
+  final String? tzStr;
+
+  /// KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+  ///
+  /// JSON key: `ayanamsha`. Defaults to `"kp"` when omitted.
+  final String? ayanamsha;
+
+  /// KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+  ///
+  /// JSON key: `house_system`. Defaults to `"placidus"` when omitted.
+  final String? houseSystem;
+
+  /// Node type (mean/true)
+  ///
+  /// JSON key: `node_type`. Defaults to `"mean"` when omitted.
+  final String? nodeType;
+
+  /// Date used to mark the active dasha periods. Defaults to the local date of the question.
+  ///
+  /// JSON key: `reference_date`.
+  final String? referenceDate;
+
+  /// KP horary number chosen by the querent (1-249). It fixes the Ascendant at the start degree of the matching KP sub; see GET /api/v2/vedic/kp/horary/table.
+  ///
+  /// JSON key: `horary_number`. Range: min 1.0, max 249.0.
+  final int horaryNumber;
+
+  /// Vimshottari depth from the question-moment Moon: 1=Maha, 2=+Antar, 3=+Pratyantar.
+  ///
+  /// JSON key: `dasha_levels`. Defaults to `3` when omitted. Range: min 1.0, max 3.0.
+  final int? dashaLevels;
+
+  /// Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+  ///
+  /// JSON key: `ascendant_point`. Defaults to `"start"` when omitted. One of `start`, `mid`.
+  final String? ascendantPoint;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'year': year,
+        'month': month,
+        'day': day,
+        'hour': hour,
+        'minute': minute,
+        if (second case final v?) 'second': v,
+        if (city case final v?) 'city': v,
+        if (lat case final v?) 'lat': v,
+        if (lng case final v?) 'lng': v,
+        if (tzStr case final v?) 'tz_str': v,
+        if (ayanamsha case final v?) 'ayanamsha': v,
+        if (houseSystem case final v?) 'house_system': v,
+        if (nodeType case final v?) 'node_type': v,
+        if (referenceDate case final v?) 'reference_date': v,
+        'horary_number': horaryNumber,
+        if (dashaLevels case final v?) 'dasha_levels': v,
+        if (ascendantPoint case final v?) 'ascendant_point': v,
+      };
+
+  @override
+  String toString() => 'KPHoraryRequest(${toJson()})';
+}
+
+/// The `KPHoraryResponse` object.
+final class KPHoraryResponse implements FreeAstroModel {
+  /// Creates a [KPHoraryResponse].
+  const KPHoraryResponse({
+    required this.system,
+    required this.horary,
+    required this.question,
+    required this.ayanamsha,
+    required this.angles,
+    required this.ascendant,
+    required this.planets,
+    required this.cusps,
+    required this.cuspalSubLordTable,
+    required this.planetSignificators,
+    required this.houseSignificators,
+    required this.rulingPlanets,
+    required this.dasha,
+    required this.metadata,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryResponse] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryResponse.fromJson(Map<String, dynamic> json) =>
+      KPHoraryResponse(
+        system: req(json['system'], (v0) => KPSystem.fromJson(asJsonMap(v0)),
+            () => KPSystem.fromJson(const <String, dynamic>{})),
+        horary: req(
+            json['horary'],
+            (v0) => KPHoraryInfo.fromJson(asJsonMap(v0)),
+            () => KPHoraryInfo.fromJson(const <String, dynamic>{})),
+        question: req(
+            json['question'],
+            (v0) => KPBirthContext.fromJson(asJsonMap(v0)),
+            () => KPBirthContext.fromJson(const <String, dynamic>{})),
+        ayanamsha: req(
+            json['ayanamsha'],
+            (v0) => KPAyanamsha.fromJson(asJsonMap(v0)),
+            () => KPAyanamsha.fromJson(const <String, dynamic>{})),
+        angles: req(json['angles'], (v0) => KPAngles.fromJson(asJsonMap(v0)),
+            () => KPAngles.fromJson(const <String, dynamic>{})),
+        ascendant: req(
+            json['ascendant'],
+            (v0) => KPAscendant.fromJson(asJsonMap(v0)),
+            () => KPAscendant.fromJson(const <String, dynamic>{})),
+        planets: req(
+            json['planets'],
+            (v0) => asList<KPPlanet>(
+                v0,
+                (v1) => req(v1, (v2) => KPPlanet.fromJson(asJsonMap(v2)),
+                    () => KPPlanet.fromJson(const <String, dynamic>{}))),
+            () => <KPPlanet>[]),
+        cusps: req(
+            json['cusps'],
+            (v0) => asList<KPCusp>(
+                v0,
+                (v1) => req(v1, (v2) => KPCusp.fromJson(asJsonMap(v2)),
+                    () => KPCusp.fromJson(const <String, dynamic>{}))),
+            () => <KPCusp>[]),
+        cuspalSubLordTable: req(
+            json['cuspal_sub_lord_table'],
+            (v0) => asList<KPCuspalSubLordRow>(
+                v0,
+                (v1) => req(
+                    v1,
+                    (v2) => KPCuspalSubLordRow.fromJson(asJsonMap(v2)),
+                    () => KPCuspalSubLordRow.fromJson(
+                        const <String, dynamic>{}))),
+            () => <KPCuspalSubLordRow>[]),
+        planetSignificators: req(
+            json['planet_significators'],
+            (v0) => asList<KPPlanetSignificator>(
+                v0,
+                (v1) => req(
+                    v1,
+                    (v2) => KPPlanetSignificator.fromJson(asJsonMap(v2)),
+                    () => KPPlanetSignificator.fromJson(
+                        const <String, dynamic>{}))),
+            () => <KPPlanetSignificator>[]),
+        houseSignificators: req(
+            json['house_significators'],
+            (v0) => asList<KPHouseSignificator>(
+                v0,
+                (v1) => req(
+                    v1,
+                    (v2) => KPHouseSignificator.fromJson(asJsonMap(v2)),
+                    () => KPHouseSignificator.fromJson(
+                        const <String, dynamic>{}))),
+            () => <KPHouseSignificator>[]),
+        rulingPlanets: req(
+            json['ruling_planets'],
+            (v0) => KPRulingPlanets.fromJson(asJsonMap(v0)),
+            () => KPRulingPlanets.fromJson(const <String, dynamic>{})),
+        dasha: req(
+            json['dasha'],
+            (v0) => KPDashaResponse.fromJson(asJsonMap(v0)),
+            () => KPDashaResponse.fromJson(const <String, dynamic>{})),
+        metadata: req(
+            json['metadata'],
+            (v0) => KPHoraryMetadata.fromJson(asJsonMap(v0)),
+            () => KPHoraryMetadata.fromJson(const <String, dynamic>{})),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'system',
+    'horary',
+    'question',
+    'ayanamsha',
+    'angles',
+    'ascendant',
+    'planets',
+    'cusps',
+    'cuspal_sub_lord_table',
+    'planet_significators',
+    'house_significators',
+    'ruling_planets',
+    'dasha',
+    'metadata'
+  };
+
+  /// JSON key: `system`.
+  final KPSystem system;
+
+  /// JSON key: `horary`.
+  final KPHoraryInfo horary;
+
+  /// JSON key: `question`.
+  final KPBirthContext question;
+
+  /// JSON key: `ayanamsha`.
+  final KPAyanamsha ayanamsha;
+
+  /// JSON key: `angles`.
+  final KPAngles angles;
+
+  /// JSON key: `ascendant`.
+  final KPAscendant ascendant;
+
+  /// Planets.
+  ///
+  /// JSON key: `planets`.
+  final List<KPPlanet> planets;
+
+  /// Cusps.
+  ///
+  /// JSON key: `cusps`.
+  final List<KPCusp> cusps;
+
+  /// Cuspal Sub Lord Table.
+  ///
+  /// JSON key: `cuspal_sub_lord_table`.
+  final List<KPCuspalSubLordRow> cuspalSubLordTable;
+
+  /// Planet Significators.
+  ///
+  /// JSON key: `planet_significators`.
+  final List<KPPlanetSignificator> planetSignificators;
+
+  /// House Significators.
+  ///
+  /// JSON key: `house_significators`.
+  final List<KPHouseSignificator> houseSignificators;
+
+  /// JSON key: `ruling_planets`.
+  final KPRulingPlanets rulingPlanets;
+
+  /// Vimshottari dasha from the Moon at the question moment. It keeps the /kp dasha shape, so birth_balance is the balance running at the question moment.
+  ///
+  /// JSON key: `dasha`.
+  final KPDashaResponse dasha;
+
+  /// JSON key: `metadata`.
+  final KPHoraryMetadata metadata;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'system': system.toJson(),
+        'horary': horary.toJson(),
+        'question': question.toJson(),
+        'ayanamsha': ayanamsha.toJson(),
+        'angles': angles.toJson(),
+        'ascendant': ascendant.toJson(),
+        'planets': [for (final e0 in planets) e0.toJson()],
+        'cusps': [for (final e0 in cusps) e0.toJson()],
+        'cuspal_sub_lord_table': [
+          for (final e0 in cuspalSubLordTable) e0.toJson()
+        ],
+        'planet_significators': [
+          for (final e0 in planetSignificators) e0.toJson()
+        ],
+        'house_significators': [
+          for (final e0 in houseSignificators) e0.toJson()
+        ],
+        'ruling_planets': rulingPlanets.toJson(),
+        'dasha': dasha.toJson(),
+        'metadata': metadata.toJson(),
+      };
+
+  @override
+  String toString() => 'KPHoraryResponse(${toJson()})';
+}
+
+/// The `KPHorarySolver` object.
+final class KPHorarySolver implements FreeAstroModel {
+  /// Creates a [KPHorarySolver].
+  const KPHorarySolver({
+    required this.trueObliquityDegrees,
+    required this.trueAyanamshaDegrees,
+    required this.tropicalAscendantDegrees,
+    required this.ascendantResidualArcseconds,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHorarySolver] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHorarySolver.fromJson(Map<String, dynamic> json) => KPHorarySolver(
+        trueObliquityDegrees:
+            req(json['true_obliquity_degrees'], asDouble, () => 0.0),
+        trueAyanamshaDegrees:
+            req(json['true_ayanamsha_degrees'], asDouble, () => 0.0),
+        tropicalAscendantDegrees:
+            req(json['tropical_ascendant_degrees'], asDouble, () => 0.0),
+        ascendantResidualArcseconds:
+            req(json['ascendant_residual_arcseconds'], asDouble, () => 0.0),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'true_obliquity_degrees',
+    'true_ayanamsha_degrees',
+    'tropical_ascendant_degrees',
+    'ascendant_residual_arcseconds'
+  };
+
+  /// True Obliquity Degrees.
+  ///
+  /// JSON key: `true_obliquity_degrees`.
+  final double trueObliquityDegrees;
+
+  /// True Ayanamsha Degrees.
+  ///
+  /// JSON key: `true_ayanamsha_degrees`.
+  final double trueAyanamshaDegrees;
+
+  /// Tropical Ascendant Degrees.
+  ///
+  /// JSON key: `tropical_ascendant_degrees`.
+  final double tropicalAscendantDegrees;
+
+  /// Ascendant Residual Arcseconds.
+  ///
+  /// JSON key: `ascendant_residual_arcseconds`.
+  final double ascendantResidualArcseconds;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'true_obliquity_degrees': trueObliquityDegrees,
+        'true_ayanamsha_degrees': trueAyanamshaDegrees,
+        'tropical_ascendant_degrees': tropicalAscendantDegrees,
+        'ascendant_residual_arcseconds': ascendantResidualArcseconds,
+      };
+
+  @override
+  String toString() => 'KPHorarySolver(${toJson()})';
+}
+
+/// The `KPHoraryTableResponse` object.
+final class KPHoraryTableResponse implements FreeAstroModel {
+  /// Creates a [KPHoraryTableResponse].
+  const KPHoraryTableResponse({
+    required this.count,
+    required this.defaultAscendantPoint,
+    required this.divisions,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [KPHoraryTableResponse] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory KPHoraryTableResponse.fromJson(Map<String, dynamic> json) =>
+      KPHoraryTableResponse(
+        count: req(json['count'], asInt, () => 0),
+        defaultAscendantPoint:
+            req(json['default_ascendant_point'], asString, () => ''),
+        divisions: req(
+            json['divisions'],
+            (v0) => asList<KPHoraryDivision>(
+                v0,
+                (v1) => req(
+                    v1,
+                    (v2) => KPHoraryDivision.fromJson(asJsonMap(v2)),
+                    () =>
+                        KPHoraryDivision.fromJson(const <String, dynamic>{}))),
+            () => <KPHoraryDivision>[]),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'count',
+    'default_ascendant_point',
+    'divisions'
+  };
+
+  /// Count.
+  ///
+  /// JSON key: `count`.
+  final int count;
+
+  /// Ascendant placement used when a horary request omits ascendant_point.
+  ///
+  /// JSON key: `default_ascendant_point`.
+  final String defaultAscendantPoint;
+
+  /// Divisions.
+  ///
+  /// JSON key: `divisions`.
+  final List<KPHoraryDivision> divisions;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'count': count,
+        'default_ascendant_point': defaultAscendantPoint,
+        'divisions': [for (final e0 in divisions) e0.toJson()],
+      };
+
+  @override
+  String toString() => 'KPHoraryTableResponse(${toJson()})';
+}
+
 /// The `KPHouseSignificator` object.
 final class KPHouseSignificator implements FreeAstroModel {
   /// Creates a [KPHouseSignificator].
@@ -48480,6 +49460,7 @@ final class KPRulingPlanets implements FreeAstroModel {
     required this.momentBasis,
     required this.timezoneUsed,
     required this.dayLord,
+    this.dayStart,
     required this.ascendant,
     required this.moon,
     required this.components,
@@ -48501,6 +49482,7 @@ final class KPRulingPlanets implements FreeAstroModel {
         momentBasis: req(json['moment_basis'], asString, () => ''),
         timezoneUsed: req(json['timezone_used'], asString, () => ''),
         dayLord: req(json['day_lord'], asString, () => ''),
+        dayStart: opt(json['day_start'], asString),
         ascendant: req(
             json['ascendant'],
             (v0) => KPRulingPoint.fromJson(asJsonMap(v0)),
@@ -48541,6 +49523,7 @@ final class KPRulingPlanets implements FreeAstroModel {
     'moment_basis',
     'timezone_used',
     'day_lord',
+    'day_start',
     'ascendant',
     'moon',
     'components',
@@ -48569,6 +49552,11 @@ final class KPRulingPlanets implements FreeAstroModel {
   ///
   /// JSON key: `day_lord`.
   final String dayLord;
+
+  /// Local sunrise that opened the Vedic day used for day_lord. Omitted when the Sun did not rise (polar night or midnight sun) and the civil weekday was used instead.
+  ///
+  /// JSON key: `day_start`.
+  final String? dayStart;
 
   /// JSON key: `ascendant`.
   final KPRulingPoint ascendant;
@@ -48611,6 +49599,7 @@ final class KPRulingPlanets implements FreeAstroModel {
         'moment_basis': momentBasis,
         'timezone_used': timezoneUsed,
         'day_lord': dayLord,
+        if (dayStart case final v?) 'day_start': v,
         'ascendant': ascendant.toJson(),
         'moon': moon.toJson(),
         'components': [for (final e0 in components) e0.toJson()],
@@ -60109,7 +61098,7 @@ final class NatalChartRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -62178,7 +63167,7 @@ final class NatalInsightsRequest implements FreeAstroModel {
   /// JSON key: `format`. Defaults to `"svg"` when omitted.
   final String? format;
 
-  /// Lang.
+  /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
   ///
   /// JSON key: `lang`. Defaults to `"en"` when omitted.
   final String? lang;
@@ -65140,6 +66129,7 @@ final class PanchangRequestV1 implements FreeAstroModel {
     required this.day,
     this.hour,
     this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -65160,6 +66150,7 @@ final class PanchangRequestV1 implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: opt(json['hour'], asInt),
         minute: opt(json['minute'], asInt),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -65174,6 +66165,7 @@ final class PanchangRequestV1 implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -65205,6 +66197,11 @@ final class PanchangRequestV1 implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
   final int? minute;
+
+  /// Second.
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City.
   ///
@@ -65242,6 +66239,7 @@ final class PanchangRequestV1 implements FreeAstroModel {
         'day': day,
         if (hour case final v?) 'hour': v,
         if (minute case final v?) 'minute': v,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -87926,6 +88924,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.orbPolicy,
     this.ephemeris,
     required this.chartId,
     required this.generatedDocumentCount,
@@ -87946,6 +88945,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        orbPolicy: opt(json['orb_policy'], asJsonMap),
         ephemeris: opt(
             json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         chartId: req(json['chart_id'], asString, () => ''),
@@ -87962,6 +88962,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
     'range_end',
     'generated_at',
     'resolved_time',
+    'orb_policy',
     'ephemeris',
     'chart_id',
     'generated_document_count',
@@ -87998,6 +88999,11 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+  ///
+  /// JSON key: `orb_policy`.
+  final Map<String, dynamic>? orbPolicy;
+
   /// JSON key: `ephemeris`.
   final EphemerisInfo? ephemeris;
 
@@ -88028,6 +89034,7 @@ final class TransitTimelineIndexMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (orbPolicy case final v?) 'orb_policy': v,
         if (ephemeris case final v?) 'ephemeris': v.toJson(),
         'chart_id': chartId,
         'generated_document_count': generatedDocumentCount,
@@ -88146,6 +89153,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
     required this.rangeEnd,
     required this.generatedAt,
     this.resolvedTime,
+    this.orbPolicy,
     this.ephemeris,
     this.additionalProperties = const {},
   });
@@ -88163,6 +89171,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
         rangeEnd: req(json['range_end'], asString, () => ''),
         generatedAt: req(json['generated_at'], asString, () => ''),
         resolvedTime: opt(json['resolved_time'], asJsonMap),
+        orbPolicy: opt(json['orb_policy'], asJsonMap),
         ephemeris: opt(
             json['ephemeris'], (v0) => EphemerisInfo.fromJson(asJsonMap(v0))),
         additionalProperties: unknownKeys(json, _keys),
@@ -88175,6 +89184,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
     'range_end',
     'generated_at',
     'resolved_time',
+    'orb_policy',
     'ephemeris'
   };
 
@@ -88208,6 +89218,11 @@ final class TransitTimelineMeta implements FreeAstroModel {
   /// JSON key: `resolved_time`.
   final Map<String, dynamic>? resolvedTime;
 
+  /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+  ///
+  /// JSON key: `orb_policy`.
+  final Map<String, dynamic>? orbPolicy;
+
   /// JSON key: `ephemeris`.
   final EphemerisInfo? ephemeris;
 
@@ -88223,6 +89238,7 @@ final class TransitTimelineMeta implements FreeAstroModel {
         'range_end': rangeEnd,
         'generated_at': generatedAt,
         if (resolvedTime case final v?) 'resolved_time': v,
+        if (orbPolicy case final v?) 'orb_policy': v,
         if (ephemeris case final v?) 'ephemeris': v.toJson(),
       };
 
@@ -89455,7 +90471,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
     required this.sign,
     required this.pos,
     required this.absPos,
-    required this.house,
+    this.house,
     required this.retrograde,
     required this.speed,
     this.variant,
@@ -89474,7 +90490,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         sign: req(json['sign'], asString, () => ''),
         pos: req(json['pos'], asDouble, () => 0.0),
         absPos: req(json['abs_pos'], asDouble, () => 0.0),
-        house: req(json['house'], asInt, () => 0),
+        house: opt(json['house'], asInt),
         retrograde: req(json['retrograde'], asBool, () => false),
         speed: req(json['speed'], asDouble, () => 0.0),
         variant: opt(json['variant'], asString),
@@ -89521,7 +90537,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
   /// House.
   ///
   /// JSON key: `house`.
-  final int house;
+  final int? house;
 
   /// Retrograde.
   ///
@@ -89549,7 +90565,7 @@ final class TransitsCalculateTransitPlanet implements FreeAstroModel {
         'sign': sign,
         'pos': pos,
         'abs_pos': absPos,
-        'house': house,
+        if (house case final v?) 'house': v,
         'retrograde': retrograde,
         'speed': speed,
         if (variant case final v?) 'variant': v,
@@ -90040,6 +91056,7 @@ final class VargaRequest implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -90062,6 +91079,7 @@ final class VargaRequest implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -90080,6 +91098,7 @@ final class VargaRequest implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -90114,6 +91133,11 @@ final class VargaRequest implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -90166,6 +91190,7 @@ final class VargaRequest implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -92040,6 +93065,7 @@ final class VedicChartRequest implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -92068,6 +93094,7 @@ final class VedicChartRequest implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -92091,6 +93118,7 @@ final class VedicChartRequest implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -92130,6 +93158,11 @@ final class VedicChartRequest implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -92207,6 +93240,7 @@ final class VedicChartRequest implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -94546,6 +95580,7 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -94575,6 +95610,7 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -94599,6 +95635,7 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -94639,6 +95676,11 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -94721,6 +95763,7 @@ final class VedicGocharTimelineRequest implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
@@ -97690,6 +98733,7 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
     required this.day,
     required this.hour,
     required this.minute,
+    this.second,
     this.city,
     this.lat,
     this.lng,
@@ -97718,6 +98762,7 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
         day: req(json['day'], asInt, () => 0),
         hour: req(json['hour'], asInt, () => 0),
         minute: req(json['minute'], asInt, () => 0),
+        second: opt(json['second'], asInt),
         city: opt(json['city'], asString),
         lat: opt(json['lat'], asDouble),
         lng: opt(json['lng'], asDouble),
@@ -97740,6 +98785,7 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
     'day',
     'hour',
     'minute',
+    'second',
     'city',
     'lat',
     'lng',
@@ -97779,6 +98825,11 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
   ///
   /// JSON key: `minute`. Range: min 0.0, max 59.0.
   final int minute;
+
+  /// Second of birth (0-59)
+  ///
+  /// JSON key: `second`. Defaults to `0` when omitted. Range: min 0.0, max 59.0.
+  final int? second;
 
   /// City name (optional)
   ///
@@ -97856,6 +98907,7 @@ final class VedicTransitInsightsRequest implements FreeAstroModel {
         'day': day,
         'hour': hour,
         'minute': minute,
+        if (second case final v?) 'second': v,
         if (city case final v?) 'city': v,
         if (lat case final v?) 'lat': v,
         if (lng case final v?) 'lng': v,
