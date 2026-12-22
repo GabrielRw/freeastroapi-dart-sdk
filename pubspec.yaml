@@ -2,7 +2,7 @@ name: freeastroapi
 description: >-
   Official Dart and Flutter client for FreeAstroAPI: natal charts, Vedic
   astrology, horoscopes, synastry, transits, moon phases and numerology.
-version: 0.1.0
+version: 0.2.0
 homepage: https://www.freeastroapi.com
 repository: https://github.com/GabrielRw/freeastroapi-dart-sdk
 issue_tracker: https://github.com/GabrielRw/freeastroapi-dart-sdk/issues
