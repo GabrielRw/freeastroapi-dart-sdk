@@ -1,3 +1,12 @@
+## 0.2.0
+
+- Sync with the production API (144 operations, 983 schemas).
+- Add KP horary: `vedic.kpHorary` (chart from a 1-249 number) and `vedic.kpHoraryTable` (the 249 divisions).
+- **Type change:** `house` in `v1_transits_calculate` transit planets is now `int?` (was `int`), as the API can return `null`.
+- Add `second` to most Vedic v1 requests.
+- Add `orb_policy` to transit timeline metadata and `day_start` to the KP ruling planets.
+- Add `lang` to the bulk daily horoscope; `locale` is now a deprecated alias.
+
 ## 0.1.0
 
 - Initial release: a typed method for each of the 142 operations in the
