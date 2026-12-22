@@ -1539,7 +1539,6 @@ final operationCalls = <String, OperationCall>{
           'sign': 'x',
           'pos': 1.5,
           'abs_pos': 1.5,
-          'house': 1,
           'retrograde': true,
           'speed': 1.5
         }
@@ -6282,6 +6281,416 @@ final operationCalls = <String, OperationCall>{
     contentType: 'application/json',
     kind: 'json',
   ),
+  'v2_vedic_kp_horary': OperationCall(
+    method: 'POST',
+    path: '/api/v2/vedic/kp/horary',
+    query: <String>[],
+    body: <String, dynamic>{
+      'year': 1,
+      'month': 1,
+      'day': 1,
+      'hour': 0,
+      'minute': 0,
+      'horary_number': 1
+    },
+    call: (client) => client.vedic.kpHorary(
+        KPHoraryRequest.fromJson(<String, dynamic>{
+      'year': 1,
+      'month': 1,
+      'day': 1,
+      'hour': 0,
+      'minute': 0,
+      'horary_number': 1
+    })),
+    response: <String, dynamic>{
+      'system': <String, dynamic>{
+        'id': 'x',
+        'name': 'x',
+        'ruleset_version': 'x'
+      },
+      'horary': <String, dynamic>{
+        'number': 1,
+        'division': <String, dynamic>{
+          'number': 1,
+          'start_degree': 1.5,
+          'end_degree': 1.5,
+          'span_degrees': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'start_degree_in_sign': 1.5,
+          'start_dms': 'x',
+          'sign_lord': 'x',
+          'nakshatra': 'x',
+          'nakshatra_id': 1,
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'split_at_sign_boundary': true
+        },
+        'ascendant_point': 'x',
+        'ascendant_policy': 'x',
+        'ascendant_degree': 1.5,
+        'cusp_method': 'x'
+      },
+      'question': <String, dynamic>{
+        'local_datetime': 'x',
+        'timezone_used': 'x',
+        'lat': 1.5,
+        'lng': 1.5
+      },
+      'ayanamsha': <String, dynamic>{
+        'id': 'x',
+        'name': 'x',
+        'value_degrees': 1.5
+      },
+      'angles': <String, dynamic>{
+        'ascendant': 1.5,
+        'midheaven': 1.5,
+        'armc': 1.5,
+        'vertex': 1.5
+      },
+      'ascendant': <String, dynamic>{
+        'absolute_degree': 1.5,
+        'sign': 'x',
+        'sign_id': 1,
+        'degree_in_sign': 1.5,
+        'sign_lord': 'x',
+        'nakshatra': <String, dynamic>{
+          'id': 1,
+          'name': 'x',
+          'pada': 1,
+          'lord': 'x',
+          'start_degree': 1.5,
+          'end_degree': 1.5,
+          'progress': 1.5
+        },
+        'star_lord': 'x',
+        'sub_lord': 'x',
+        'sub_sub_lord': 'x',
+        'subdivision': <String, dynamic>{
+          'sub': <String, dynamic>{
+            'lord': 'x',
+            'sequence_index': 1,
+            'start_degree': 1.5,
+            'end_degree': 1.5,
+            'span_degrees': 1.5,
+            'progress': 1.5,
+            'offset_degrees': 1.5
+          },
+          'sub_sub': <String, dynamic>{
+            'lord': 'x',
+            'sequence_index': 1,
+            'start_degree': 1.5,
+            'end_degree': 1.5,
+            'span_degrees': 1.5,
+            'progress': 1.5,
+            'offset_degrees': 1.5
+          },
+          'boundary_policy': 'x'
+        },
+        'house': 1
+      },
+      'planets': <dynamic>[
+        <String, dynamic>{
+          'absolute_degree': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_in_sign': 1.5,
+          'sign_lord': 'x',
+          'nakshatra': <String, dynamic>{
+            'id': 1,
+            'name': 'x',
+            'pada': 1,
+            'lord': 'x',
+            'start_degree': 1.5,
+            'end_degree': 1.5,
+            'progress': 1.5
+          },
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'sub_sub_lord': 'x',
+          'subdivision': <String, dynamic>{
+            'sub': <String, dynamic>{
+              'lord': 'x',
+              'sequence_index': 1,
+              'start_degree': 1.5,
+              'end_degree': 1.5,
+              'span_degrees': 1.5,
+              'progress': 1.5,
+              'offset_degrees': 1.5
+            },
+            'sub_sub': <String, dynamic>{
+              'lord': 'x',
+              'sequence_index': 1,
+              'start_degree': 1.5,
+              'end_degree': 1.5,
+              'span_degrees': 1.5,
+              'progress': 1.5,
+              'offset_degrees': 1.5
+            },
+            'boundary_policy': 'x'
+          },
+          'name': 'x',
+          'house': 1,
+          'is_retrograde': true,
+          'speed_longitude': 1.5
+        }
+      ],
+      'cusps': <dynamic>[
+        <String, dynamic>{
+          'absolute_degree': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'degree_in_sign': 1.5,
+          'sign_lord': 'x',
+          'nakshatra': <String, dynamic>{
+            'id': 1,
+            'name': 'x',
+            'pada': 1,
+            'lord': 'x',
+            'start_degree': 1.5,
+            'end_degree': 1.5,
+            'progress': 1.5
+          },
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'sub_sub_lord': 'x',
+          'subdivision': <String, dynamic>{
+            'sub': <String, dynamic>{
+              'lord': 'x',
+              'sequence_index': 1,
+              'start_degree': 1.5,
+              'end_degree': 1.5,
+              'span_degrees': 1.5,
+              'progress': 1.5,
+              'offset_degrees': 1.5
+            },
+            'sub_sub': <String, dynamic>{
+              'lord': 'x',
+              'sequence_index': 1,
+              'start_degree': 1.5,
+              'end_degree': 1.5,
+              'span_degrees': 1.5,
+              'progress': 1.5,
+              'offset_degrees': 1.5
+            },
+            'boundary_policy': 'x'
+          },
+          'house': 1,
+          'cusp_degree': 1.5,
+          'next_cusp_degree': 1.5,
+          'span_degrees': 1.5,
+          'occupants': <dynamic>['x']
+        }
+      ],
+      'cuspal_sub_lord_table': <dynamic>[
+        <String, dynamic>{
+          'house': 1,
+          'cusp_degree': 1.5,
+          'sign': 'x',
+          'sign_lord': 'x',
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'sub_sub_lord': 'x'
+        }
+      ],
+      'planet_significators': <dynamic>[
+        <String, dynamic>{
+          'planet': 'x',
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'levels': <String, dynamic>{
+            'level_1_star_lord_occupancy': <dynamic>[1],
+            'level_2_planet_occupancy': <dynamic>[1],
+            'level_3_star_lord_ownership': <dynamic>[1],
+            'level_4_planet_ownership': <dynamic>[1]
+          },
+          'significator_houses': <dynamic>[1]
+        }
+      ],
+      'house_significators': <dynamic>[
+        <String, dynamic>{
+          'house': 1,
+          'levels': <String, dynamic>{
+            'level_1_star_lord_occupancy': <dynamic>['x'],
+            'level_2_planet_occupancy': <dynamic>['x'],
+            'level_3_star_lord_ownership': <dynamic>['x'],
+            'level_4_planet_ownership': <dynamic>['x']
+          },
+          'significators': <dynamic>['x']
+        }
+      ],
+      'ruling_planets': <String, dynamic>{
+        'moment': 'x',
+        'moment_basis': 'x',
+        'timezone_used': 'x',
+        'day_lord': 'x',
+        'ascendant': <String, dynamic>{
+          'absolute_degree': 1.5,
+          'sign_lord': 'x',
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'sub_sub_lord': 'x'
+        },
+        'moon': <String, dynamic>{
+          'absolute_degree': 1.5,
+          'sign_lord': 'x',
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'sub_sub_lord': 'x'
+        },
+        'components': <dynamic>[
+          <String, dynamic>{'role': 'x', 'planet': 'x'}
+        ],
+        'ordered_unique': <dynamic>['x'],
+        'ranked_by_repetition': <dynamic>[
+          <String, dynamic>{
+            'planet': 'x',
+            'occurrences': 1,
+            'roles': <dynamic>['x']
+          }
+        ],
+        'selection_order': <dynamic>['x'],
+        'day_lord_policy': 'x'
+      },
+      'dasha': <String, dynamic>{
+        'moon_nakshatra': <String, dynamic>{
+          'id': 1,
+          'name': 'x',
+          'pada': 1,
+          'lord': 'x'
+        },
+        'birth_balance': <String, dynamic>{
+          'lord': 'x',
+          'actual_start': 'x',
+          'birth_date': 'x',
+          'end': 'x',
+          'full_duration_years': 1.5,
+          'elapsed_years': 1.5,
+          'remaining_years': 1.5,
+          'elapsed_fraction': 1.5,
+          'remaining_fraction': 1.5
+        },
+        'active_periods': <dynamic>[
+          <String, dynamic>{
+            'level': 'x',
+            'lord': 'x',
+            'start': 'x',
+            'end': 'x',
+            'duration_years': 1.5,
+            'elapsed_years': 1.5,
+            'remaining_years': 1.5,
+            'progress_fraction': 1.5,
+            'elapsed_days': 1,
+            'remaining_days': 1,
+            'path': <dynamic>['x']
+          }
+        ],
+        'timeline': <dynamic>[
+          <String, dynamic>{
+            'level': 'x',
+            'lord': 'x',
+            'start': 'x',
+            'end': 'x',
+            'duration_years': 1.5
+          }
+        ],
+        'metadata': <String, dynamic>{
+          'endpoint_version': 'x',
+          'ruleset_version': 'x',
+          'system': 'x',
+          'levels_requested': 1,
+          'reference_date': 'x',
+          'ayanamsha': 'x',
+          'house_system': 'x',
+          'node_type': 'x',
+          'timezone_used': 'x',
+          'moon_degree_policy': 'x'
+        },
+        'kp_context': <String, dynamic>{
+          'active_periods': <dynamic>[
+            <String, dynamic>{
+              'level': 'x',
+              'lord': 'x',
+              'start': 'x',
+              'end': 'x',
+              'duration_years': 1.5,
+              'elapsed_years': 1.5,
+              'remaining_years': 1.5,
+              'progress_fraction': 1.5,
+              'elapsed_days': 1,
+              'remaining_days': 1,
+              'path': <dynamic>[],
+              'significator_houses': <dynamic>[],
+              'significator_levels': <String, dynamic>{
+                'level_1_star_lord_occupancy': <dynamic>[],
+                'level_2_planet_occupancy': <dynamic>[],
+                'level_3_star_lord_ownership': <dynamic>[],
+                'level_4_planet_ownership': <dynamic>[]
+              }
+            }
+          ],
+          'lord_significators': <String, dynamic>{},
+          'calculation_basis': 'x'
+        }
+      },
+      'metadata': <String, dynamic>{
+        'endpoint_version': 'x',
+        'ruleset_version': 'x',
+        'calculation_engine': 'x',
+        'planet_position_policy': 'x',
+        'ayanamsha': 'x',
+        'house_system': 'x',
+        'house_code': 'x',
+        'node_type': 'x',
+        'timezone_used': 'x',
+        'julian_day_ut': 1.5,
+        'subdivision_basis': 'x',
+        'subdivision_boundary_policy': 'x',
+        'significator_policy': 'x',
+        'node_policy': 'x',
+        'horary_ascendant_policy': 'x',
+        'horary_solver': <String, dynamic>{
+          'true_obliquity_degrees': 1.5,
+          'true_ayanamsha_degrees': 1.5,
+          'tropical_ascendant_degrees': 1.5,
+          'ascendant_residual_arcseconds': 1.5
+        }
+      }
+    },
+    contentType: 'application/json',
+    kind: 'json',
+  ),
+  'v2_vedic_kp_horary_table': OperationCall(
+    method: 'GET',
+    path: '/api/v2/vedic/kp/horary/table',
+    query: <String>[],
+    body: null,
+    call: (client) => client.vedic.kpHoraryTable(),
+    response: <String, dynamic>{
+      'count': 1,
+      'default_ascendant_point': 'x',
+      'divisions': <dynamic>[
+        <String, dynamic>{
+          'number': 1,
+          'start_degree': 1.5,
+          'end_degree': 1.5,
+          'span_degrees': 1.5,
+          'sign': 'x',
+          'sign_id': 1,
+          'start_degree_in_sign': 1.5,
+          'start_dms': 'x',
+          'sign_lord': 'x',
+          'nakshatra': 'x',
+          'nakshatra_id': 1,
+          'star_lord': 'x',
+          'sub_lord': 'x',
+          'split_at_sign_boundary': true
+        }
+      ]
+    },
+    contentType: 'application/json',
+    kind: 'json',
+  ),
   'v2_vedic_kp_render': OperationCall(
     method: 'POST',
     path: '/api/v2/vedic/kp/render',
@@ -8340,6 +8749,7 @@ final contractCalls = <String, ContractCall>{
         date: opt(query['date'], asString),
         timezone: opt(query['timezone'], asString),
         tzStr: opt(query['tz_str'], asString),
+        lang: opt(query['lang'], asString),
         locale: opt(query['locale'], asString));
   },
   'v1_horoscope_daily_personal': (client, sample) {
@@ -8856,6 +9266,13 @@ final contractCalls = <String, ContractCall>{
   },
   'v2_vedic_kp': (client, sample) {
     return client.vedic.kp(KPChartRequest.fromJson(asJsonMap(sample['body'])));
+  },
+  'v2_vedic_kp_horary': (client, sample) {
+    return client.vedic
+        .kpHorary(KPHoraryRequest.fromJson(asJsonMap(sample['body'])));
+  },
+  'v2_vedic_kp_horary_table': (client, sample) {
+    return client.vedic.kpHoraryTable();
   },
   'v2_vedic_kp_render': (client, sample) {
     return client.vedic

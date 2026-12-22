@@ -54,7 +54,7 @@ abstract class _Resources {
   /// The `transits` operations (1 in total).
   final TransitsResource transits;
 
-  /// The `vedic` operations (36 in total).
+  /// The `vedic` operations (38 in total).
   final VedicResource vedic;
 
   /// The `western` operations (62 in total).
@@ -432,10 +432,17 @@ final class HoroscopeDailyResource {
   /// Get daily horoscope for ALL signs. Optimized for caching/newsletters.
   ///
   /// `GET /api/v1/horoscope/daily/bulk`
+  ///
+  /// - `date`: YYYY-MM-DD or 'today'
+  /// - `timezone`: Timezone (deprecated, use tz_str)
+  /// - `tzStr` (`tz_str`): Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+  /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailyBulkResponse> bulk(
           {String? date,
           String? timezone,
           String? tzStr,
+          String? lang,
           String? locale,
           RequestOptions? options}) =>
       _transport.json<HoroscopeDailyBulkResponse>(
@@ -446,6 +453,7 @@ final class HoroscopeDailyResource {
           'date': date,
           'timezone': timezone,
           'tz_str': tzStr,
+          'lang': lang,
           'locale': locale
         },
         decode: (json) => HoroscopeDailyBulkResponse.fromJson(asJsonMap(json)),
@@ -481,7 +489,7 @@ final class HoroscopeDailyResource {
   /// - `date`: YYYY-MM-DD or 'today'
   /// - `timezone`: Timezone (deprecated, use tz_str)
   /// - `tzStr` (`tz_str`): Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignResponse> signV1(
           {required String sign,
@@ -535,7 +543,7 @@ final class HoroscopeDailyResource {
   /// `GET /api/v2/horoscope/daily/sign`
   ///
   /// - `sign`: Zodiac sign
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignV2Response> signV2(
           {required String sign,
@@ -589,7 +597,7 @@ final class HoroscopeDailyResource {
   /// - `date`: YYYY-MM-DD or 'today'
   /// - `timezone`: Timezone (deprecated, use tz_str)
   /// - `tzStr` (`tz_str`): Timezone string
-  /// - `lang`: Interpretation language. Supported: en, fr, it, hi. Default: en
+  /// - `lang`: Interpretation language. Supported: en, fr, it, hi, ar. Default: en
   /// - `locale`: Deprecated alias for lang
   Future<HoroscopeDailySignV3Response> sign(
           {required String sign,
@@ -1865,6 +1873,38 @@ final class VedicResource {
         body: body,
         hasBody: true,
         decode: (json) => KPChartResponse.fromJson(asJsonMap(json)),
+        options: options,
+      );
+
+  /// Get KP Horary Chart from a 1-249 Number (v2).
+  ///
+  /// Return a Krishnamurti Paddhati horary (Prashna) chart.
+  ///
+  /// `POST /api/v2/vedic/kp/horary`
+  Future<KPHoraryResponse> kpHorary(KPHoraryRequest body,
+          {RequestOptions? options}) =>
+      _transport.json<KPHoraryResponse>(
+        'POST',
+        '/api/v2/vedic/kp/horary',
+        operationId: 'v2_vedic_kp_horary',
+        body: body,
+        hasBody: true,
+        decode: (json) => KPHoraryResponse.fromJson(asJsonMap(json)),
+        options: options,
+      );
+
+  /// List the 249 KP Horary Numbers (v2).
+  ///
+  /// Return the 249 KP horary divisions: 243 subs, with the six subs that
+  /// straddle a sign boundary split in two.
+  ///
+  /// `GET /api/v2/vedic/kp/horary/table`
+  Future<KPHoraryTableResponse> kpHoraryTable({RequestOptions? options}) =>
+      _transport.json<KPHoraryTableResponse>(
+        'GET',
+        '/api/v2/vedic/kp/horary/table',
+        operationId: 'v2_vedic_kp_horary_table',
+        decode: (json) => KPHoraryTableResponse.fromJson(asJsonMap(json)),
         options: options,
       );
 

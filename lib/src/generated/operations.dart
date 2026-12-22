@@ -743,6 +743,18 @@ const List<FreeAstroOperation> freeAstroOperations = [
       accessor: ['vedic', 'kp'],
       responseKind: 'json'),
   FreeAstroOperation(
+      operationId: 'v2_vedic_kp_horary',
+      method: 'POST',
+      path: '/api/v2/vedic/kp/horary',
+      accessor: ['vedic', 'kpHorary'],
+      responseKind: 'json'),
+  FreeAstroOperation(
+      operationId: 'v2_vedic_kp_horary_table',
+      method: 'GET',
+      path: '/api/v2/vedic/kp/horary/table',
+      accessor: ['vedic', 'kpHoraryTable'],
+      responseKind: 'json'),
+  FreeAstroOperation(
       operationId: 'v2_vedic_kp_render',
       method: 'POST',
       path: '/api/v2/vedic/kp/render',
