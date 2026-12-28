@@ -9394,6 +9394,9 @@ final class BaziChartAstroDebug implements FreeAstroModel {
     required this.resolvedTimezone,
     required this.timeStandard,
     required this.equationOfTimeMinutes,
+    required this.birthInstantUtc,
+    required this.solarTermReferenceTime,
+    required this.solarTermsTimezone,
     required this.solarTerms,
     this.additionalProperties = const {},
   });
@@ -9421,6 +9424,11 @@ final class BaziChartAstroDebug implements FreeAstroModel {
         timeStandard: req(json['time_standard'], asString, () => ''),
         equationOfTimeMinutes:
             req(json['equation_of_time_minutes'], asDouble, () => 0.0),
+        birthInstantUtc: req(json['birth_instant_utc'], asString, () => ''),
+        solarTermReferenceTime:
+            req(json['solar_term_reference_time'], asString, () => ''),
+        solarTermsTimezone:
+            req(json['solar_terms_timezone'], asString, () => ''),
         solarTerms: req(
             json['solar_terms'],
             (v0) => asMap<String>(v0, (v1) => req(v1, asString, () => '')),
@@ -9438,6 +9446,9 @@ final class BaziChartAstroDebug implements FreeAstroModel {
     'resolved_timezone',
     'time_standard',
     'equation_of_time_minutes',
+    'birth_instant_utc',
+    'solar_term_reference_time',
+    'solar_terms_timezone',
     'solar_terms'
   };
 
@@ -9486,6 +9497,21 @@ final class BaziChartAstroDebug implements FreeAstroModel {
   /// JSON key: `equation_of_time_minutes`.
   final double equationOfTimeMinutes;
 
+  /// Birth Instant Utc.
+  ///
+  /// JSON key: `birth_instant_utc`.
+  final String birthInstantUtc;
+
+  /// Solar Term Reference Time.
+  ///
+  /// JSON key: `solar_term_reference_time`.
+  final String solarTermReferenceTime;
+
+  /// Solar Terms Timezone.
+  ///
+  /// JSON key: `solar_terms_timezone`.
+  final String solarTermsTimezone;
+
   /// Solar Terms.
   ///
   /// JSON key: `solar_terms`.
@@ -9507,6 +9533,9 @@ final class BaziChartAstroDebug implements FreeAstroModel {
         'resolved_timezone': resolvedTimezone,
         'time_standard': timeStandard,
         'equation_of_time_minutes': equationOfTimeMinutes,
+        'birth_instant_utc': birthInstantUtc,
+        'solar_term_reference_time': solarTermReferenceTime,
+        'solar_terms_timezone': solarTermsTimezone,
         'solar_terms': solarTerms,
       };
 
@@ -10507,6 +10536,8 @@ final class BaziChartLuckCycle implements FreeAstroModel {
   /// Creates a [BaziChartLuckCycle].
   const BaziChartLuckCycle({
     required this.startAgeYears,
+    this.startAgeMonths,
+    this.startAgeDays,
     required this.isForward,
     required this.pillars,
     this.additionalProperties = const {},
@@ -10520,6 +10551,8 @@ final class BaziChartLuckCycle implements FreeAstroModel {
   factory BaziChartLuckCycle.fromJson(Map<String, dynamic> json) =>
       BaziChartLuckCycle(
         startAgeYears: req(json['start_age_years'], asInt, () => 0),
+        startAgeMonths: opt(json['start_age_months'], asInt),
+        startAgeDays: opt(json['start_age_days'], asInt),
         isForward: req(json['is_forward'], asBool, () => false),
         pillars: req(
             json['pillars'],
@@ -10534,12 +10567,28 @@ final class BaziChartLuckCycle implements FreeAstroModel {
         additionalProperties: unknownKeys(json, _keys),
       );
 
-  static const _keys = <String>{'start_age_years', 'is_forward', 'pillars'};
+  static const _keys = <String>{
+    'start_age_years',
+    'start_age_months',
+    'start_age_days',
+    'is_forward',
+    'pillars'
+  };
 
   /// Start Age Years.
   ///
   /// JSON key: `start_age_years`.
   final int startAgeYears;
+
+  /// Start Age Months.
+  ///
+  /// JSON key: `start_age_months`.
+  final int? startAgeMonths;
+
+  /// Start Age Days.
+  ///
+  /// JSON key: `start_age_days`.
+  final int? startAgeDays;
 
   /// Is Forward.
   ///
@@ -10558,6 +10607,8 @@ final class BaziChartLuckCycle implements FreeAstroModel {
   Map<String, dynamic> toJson() => <String, dynamic>{
         ...additionalProperties,
         'start_age_years': startAgeYears,
+        if (startAgeMonths case final v?) 'start_age_months': v,
+        if (startAgeDays case final v?) 'start_age_days': v,
         'is_forward': isForward,
         'pillars': [for (final e0 in pillars) e0.toJson()],
       };
@@ -11332,6 +11383,227 @@ final class BaziChartProfessionalProfessionalDebug implements FreeAstroModel {
 
   @override
   String toString() => 'BaziChartProfessionalProfessionalDebug(${toJson()})';
+}
+
+/// The `BaziChartRenderRequest` object.
+final class BaziChartRenderRequest implements FreeAstroModel {
+  /// Creates a [BaziChartRenderRequest].
+  const BaziChartRenderRequest({
+    required this.year,
+    required this.month,
+    required this.day,
+    this.hour,
+    this.minute,
+    this.lat,
+    this.lng,
+    this.city,
+    this.tzStr,
+    this.sex,
+    this.timeStandard,
+    this.calendar,
+    this.lang,
+    this.format,
+    this.view,
+    this.theme,
+    this.color,
+    this.columnOrder,
+    this.layout,
+    this.width,
+    this.pngQualityScale,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes a [BaziChartRenderRequest] from a JSON object.
+  ///
+  /// Never fails on a missing or `null` required field: it takes an empty
+  /// value of its type (`0`, `''`, `false`, an empty list or object).
+  /// Unknown fields are kept in [additionalProperties].
+  factory BaziChartRenderRequest.fromJson(Map<String, dynamic> json) =>
+      BaziChartRenderRequest(
+        year: req(json['year'], asInt, () => 0),
+        month: req(json['month'], asInt, () => 0),
+        day: req(json['day'], asInt, () => 0),
+        hour: opt(json['hour'], asInt),
+        minute: opt(json['minute'], asInt),
+        lat: opt(json['lat'], asDouble),
+        lng: opt(json['lng'], asDouble),
+        city: opt(json['city'], asString),
+        tzStr: opt(json['tz_str'], asString),
+        sex: opt(json['sex'], asString),
+        timeStandard: opt(json['time_standard'], asString),
+        calendar: opt(json['calendar'], asString),
+        lang: opt(json['lang'], asString),
+        format: opt(json['format'], asString),
+        view: opt(json['view'], asString),
+        theme: opt(json['theme'], asString),
+        color: opt(json['color'], asBool),
+        columnOrder: opt(json['column_order'], asString),
+        layout: opt(json['layout'], asString),
+        width: opt(json['width'], asInt),
+        pngQualityScale: opt(json['png_quality_scale'], asDouble),
+        additionalProperties: unknownKeys(json, _keys),
+      );
+
+  static const _keys = <String>{
+    'year',
+    'month',
+    'day',
+    'hour',
+    'minute',
+    'lat',
+    'lng',
+    'city',
+    'tz_str',
+    'sex',
+    'time_standard',
+    'calendar',
+    'lang',
+    'format',
+    'view',
+    'theme',
+    'color',
+    'column_order',
+    'layout',
+    'width',
+    'png_quality_scale'
+  };
+
+  /// Year.
+  ///
+  /// JSON key: `year`. Range: min 1.0.
+  final int year;
+
+  /// Month.
+  ///
+  /// JSON key: `month`. Range: min 1.0, max 12.0.
+  final int month;
+
+  /// Day.
+  ///
+  /// JSON key: `day`. Range: min 1.0, max 31.0.
+  final int day;
+
+  /// Birth hour. Omit it when the birth time is unknown: the hour pillar is then left blank instead of being calculated from an assumed time.
+  ///
+  /// JSON key: `hour`.
+  final int? hour;
+
+  /// Birth minute. Requires hour; defaults to 0.
+  ///
+  /// JSON key: `minute`.
+  final int? minute;
+
+  /// Lat.
+  ///
+  /// JSON key: `lat`.
+  final double? lat;
+
+  /// Lng.
+  ///
+  /// JSON key: `lng`.
+  final double? lng;
+
+  /// City.
+  ///
+  /// JSON key: `city`.
+  final String? city;
+
+  /// Tz Str.
+  ///
+  /// JSON key: `tz_str`. Defaults to `"AUTO"` when omitted.
+  final String? tzStr;
+
+  /// Sex.
+  ///
+  /// JSON key: `sex`. Defaults to `"M"` when omitted. One of `M`, `F`.
+  final String? sex;
+
+  /// Time Standard.
+  ///
+  /// JSON key: `time_standard`. Defaults to `"civil"` when omitted. One of `civil`, `true_solar`, `true_solar_absolute`.
+  final String? timeStandard;
+
+  /// Calendar.
+  ///
+  /// JSON key: `calendar`. Defaults to `"gregorian"` when omitted. One of `gregorian`, `julian`.
+  final String? calendar;
+
+  /// Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+  ///
+  /// JSON key: `lang`. Defaults to `"en"` when omitted. One of `en`, `zh-Hans`, `zh-Hant`.
+  final String? lang;
+
+  /// Rendered output format.
+  ///
+  /// JSON key: `format`. Defaults to `"svg"` when omitted. One of `svg`, `png`.
+  final String? format;
+
+  /// Render the whole chart, only the four pillars, or only the luck pillars.
+  ///
+  /// JSON key: `view`. Defaults to `"full"` when omitted. One of `full`, `pillars`, `luck`.
+  final String? view;
+
+  /// Theme.
+  ///
+  /// JSON key: `theme`. Defaults to `"light"` when omitted. One of `light`, `dark`.
+  final String? theme;
+
+  /// Colour stems and branches by element. Off by default (monochrome).
+  ///
+  /// JSON key: `color`. Defaults to `false` when omitted.
+  final bool? color;
+
+  /// rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+  ///
+  /// JSON key: `column_order`. Defaults to `"rtl"` when omitted. One of `rtl`, `ltr`.
+  final String? columnOrder;
+
+  /// mobile is a narrower table with larger text, made for phone screens.
+  ///
+  /// JSON key: `layout`. Defaults to `"desktop"` when omitted. One of `desktop`, `mobile`.
+  final String? layout;
+
+  /// Image width in pixels: 960 for desktop and 390 for mobile by default. The height follows.
+  ///
+  /// JSON key: `width`.
+  final int? width;
+
+  /// Raster scale used only when format is png.
+  ///
+  /// JSON key: `png_quality_scale`. Defaults to `2.0` when omitted. Range: min 0.5, max 4.0.
+  final double? pngQualityScale;
+
+  @override
+  final Map<String, dynamic> additionalProperties;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        ...additionalProperties,
+        'year': year,
+        'month': month,
+        'day': day,
+        if (hour case final v?) 'hour': v,
+        if (minute case final v?) 'minute': v,
+        if (lat case final v?) 'lat': v,
+        if (lng case final v?) 'lng': v,
+        if (city case final v?) 'city': v,
+        if (tzStr case final v?) 'tz_str': v,
+        if (sex case final v?) 'sex': v,
+        if (timeStandard case final v?) 'time_standard': v,
+        if (calendar case final v?) 'calendar': v,
+        if (lang case final v?) 'lang': v,
+        if (format case final v?) 'format': v,
+        if (view case final v?) 'view': v,
+        if (theme case final v?) 'theme': v,
+        if (color case final v?) 'color': v,
+        if (columnOrder case final v?) 'column_order': v,
+        if (layout case final v?) 'layout': v,
+        if (width case final v?) 'width': v,
+        if (pngQualityScale case final v?) 'png_quality_scale': v,
+      };
+
+  @override
+  String toString() => 'BaziChartRenderRequest(${toJson()})';
 }
 
 /// The `BaziChartResponse` object.

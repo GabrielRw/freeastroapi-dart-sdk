@@ -70,6 +70,12 @@ const List<FreeAstroOperation> freeAstroOperations = [
       accessor: ['chinese', 'bazi'],
       responseKind: 'json'),
   FreeAstroOperation(
+      operationId: 'v1_chinese_bazi_chart',
+      method: 'POST',
+      path: '/api/v1/chinese/bazi/chart',
+      accessor: ['chinese', 'baziChart'],
+      responseKind: 'content'),
+  FreeAstroOperation(
       operationId: 'v1_chinese_bazi_dictionary',
       method: 'GET',
       path: '/api/v1/chinese/bazi/dictionary',
