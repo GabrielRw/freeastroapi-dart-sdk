@@ -180,6 +180,17 @@ final operationCalls = <String, OperationCall>{
     contentType: 'application/json',
     kind: 'json',
   ),
+  'v1_chinese_bazi_chart': OperationCall(
+    method: 'POST',
+    path: '/api/v1/chinese/bazi/chart',
+    query: <String>[],
+    body: <String, dynamic>{'year': 1, 'month': 1, 'day': 1},
+    call: (client) => client.chinese.baziChart(BaziChartRenderRequest.fromJson(
+        <String, dynamic>{'year': 1, 'month': 1, 'day': 1})),
+    response: <dynamic>[137, 80, 78, 71],
+    contentType: 'image/png',
+    kind: 'content',
+  ),
   'v1_chinese_bazi_dictionary': OperationCall(
     method: 'GET',
     path: '/api/v1/chinese/bazi/dictionary',
@@ -8657,6 +8668,10 @@ final contractCalls = <String, ContractCall>{
   },
   'v1_chinese_bazi': (client, sample) {
     return client.chinese.bazi(BaziRequest.fromJson(asJsonMap(sample['body'])));
+  },
+  'v1_chinese_bazi_chart': (client, sample) {
+    return client.chinese
+        .baziChart(BaziChartRenderRequest.fromJson(asJsonMap(sample['body'])));
   },
   'v1_chinese_bazi_dictionary': (client, sample) {
     final query = asJsonMap(sample['query']);

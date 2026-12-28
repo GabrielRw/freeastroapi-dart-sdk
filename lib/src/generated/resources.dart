@@ -24,7 +24,7 @@ abstract class _Resources {
   /// The `ai` operations (1 in total).
   final AiResource ai;
 
-  /// The `chinese` operations (9 in total).
+  /// The `chinese` operations (10 in total).
   final ChineseResource chinese;
 
   /// The `ephemeris` operations (2 in total).
@@ -108,6 +108,25 @@ final class ChineseResource {
         body: body,
         hasBody: true,
         decode: (json) => BaziChartResponse.fromJson(asJsonMap(json)),
+        options: options,
+      );
+
+  /// Render BaZi Chart (SVG/PNG).
+  ///
+  /// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+  ///
+  /// `POST /api/v1/chinese/bazi/chart`
+  ///
+  /// Returns the body with its content type; the API answers with one of `image/png`, `image/svg+xml`.
+  Future<FreeAstroContent> baziChart(BaziChartRenderRequest body,
+          {RequestOptions? options}) =>
+      _transport.content(
+        'POST',
+        '/api/v1/chinese/bazi/chart',
+        operationId: 'v1_chinese_bazi_chart',
+        body: body,
+        hasBody: true,
+        accept: 'image/png, image/svg+xml',
         options: options,
       );
 
